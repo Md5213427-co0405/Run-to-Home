@@ -1476,6 +1476,64 @@ small {
     width: 100%;
   }
 }
+
+#home-settings > .option-label {
+  margin: 15px 0 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(128, 145, 160, 0.24);
+}
+
+#home-settings > .scene-options,
+#home-settings > .home-color-options,
+#home-settings > .theme-options {
+  padding: 10px;
+  border: 1px solid rgba(128, 145, 160, 0.22);
+  border-radius: 14px;
+}
+
+#home-settings > .scene-options {
+  background: linear-gradient(135deg, rgba(92, 200, 255, 0.12), rgba(92, 200, 255, 0.035));
+}
+
+#home-settings > .home-color-options {
+  background: linear-gradient(135deg, rgba(244, 180, 0, 0.14), rgba(228, 87, 46, 0.035));
+}
+
+#home-settings > .theme-options {
+  background: rgba(128, 145, 160, 0.07);
+}
+
+#home-settings > .home-color-picker {
+  padding: 9px 10px;
+  border: 1px solid rgba(244, 180, 0, 0.28);
+  border-radius: 12px;
+  background: rgba(244, 180, 0, 0.08);
+}
+
+@media (max-width: 520px) {
+  #home-settings .settings-head {
+    padding-right: 60px;
+  }
+
+  #home-settings .settings-head > div:first-child {
+    min-width: 0;
+    flex: 1 1 160px;
+  }
+
+  #home-settings .settings-actions {
+    margin-right: 48px;
+  }
+
+  #home-settings .settings-actions button:not(.settings-close) {
+    min-height: 40px;
+    white-space: nowrap;
+  }
+
+  #home-settings .settings-close {
+    top: 10px;
+    right: 10px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1634,6 +1692,8 @@ const CHAPTERS=[
  {number:2,title:'Midnight Wilds',start:100,end:110,description:'Duck the bomber birds, outrun the wilds, and reach home before dawn.'}
 ];
 function chapterForLevel(levelIndex){return CHAPTERS.find(chapter=>levelIndex>=chapter.start&&levelIndex<chapter.end)||CHAPTERS[CHAPTERS.length-1]}
+function chapterUnlocked(chapter){return chapter.start===0||chapter.number===2||S.un>chapter.start}
+function levelUnlocked(levelIndex){const chapter=chapterForLevel(levelIndex);return chapter.number===1?levelIndex<S.un:levelIndex-chapter.start<S.u2}
 const HEROES=[
  {id:'classic',name:'Milo',skin:'#f1c27d',hair:'#3b2a20',shirt:'#2f6fb5',pants:'#2b3a5c',tagline:'Brave, bouncy, and ready to roll.'},
  {id:'explorer',name:'Zara',skin:'#bd795d',hair:'#342739',shirt:'#e4572e',pants:'#6554a4',girl:true,hairStyle:'ponytail',accent:'#ffd166',tagline:'Quick-thinking explorer with fearless energy.'},
@@ -1656,7 +1716,7 @@ const HOME_COLORS=[
 ];
 const LT=['Oops! Try again','Ouch! That hurt','So close!','Not this time!','Whoops! Watch your step','Almost had it!'],WT={1:['Level cleared!','You made it!'],2:['Great job!','Well played!'],3:['Perfect run!','Flawless!']};
 const pick=a=>a[Math.random()*a.length|0];
-let P,S={st:'menu',lv:0,tm:0,deaths:0,best:Array(LV.length).fill(0),sr:Array(LV.length).fill(0),un:1,sh:0,character:'classic',background:'meadow',theme:'system',homeColor:'default'},T=[],PL=[],CO=[],H0={},PT=[],FW=[],GB=[],keys={l:0,r:0,j:0},mute=false,K=1,hudRight=W-14,autoPauseTimer=0,pointerAway=false,mobileFullscreenOwned=false;
+let P,S={st:'menu',lv:0,tm:0,deaths:0,best:Array(LV.length).fill(0),sr:Array(LV.length).fill(0),un:1,u2:1,c2:false,sh:0,character:'classic',background:'meadow',theme:'system',homeColor:'default'},T=[],PL=[],CO=[],H0={},PT=[],FW=[],GB=[],keys={l:0,r:0,j:0},mute=false,K=1,hudRight=W-14,autoPauseTimer=0,pointerAway=false,mobileFullscreenOwned=false;
 const keyboardKeys={l:0,r:0,j:0},touchPointers=new Map();
 function syncKeys(){for(const k of ['l','r','j'])keys[k]=Boolean(keyboardKeys[k]||Array.from(touchPointers.values()).includes(k));
  if(typeof padEl!=='undefined')padEl.querySelectorAll('button[data-k]').forEach(b=>b.classList.toggle('down',Boolean(keys[b.dataset.k])))}
@@ -1679,12 +1739,16 @@ function canvasKey(e){
 function setTouchInput(id,k){touchPointers.set(id,k);syncKeys()}
 function releaseTouchInput(id){touchPointers.delete(id);syncKeys()}
 function resetInputs(){keyboardKeys.l=keyboardKeys.r=keyboardKeys.j=0;touchPointers.clear();syncKeys()}
-try{const d=JSON.parse(localStorage.getItem('gc1')||'null');if(d){S.best=d.b||S.best;S.un=d.u||1;S.sr=d.s||S.sr;S.character=d.c||S.character;S.background=d.bg||S.background;S.theme=d.th||S.theme;S.homeColor=d.hc||S.homeColor;mute=!!d.m}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem('gc1')||'null');if(d){S.best=d.b||S.best;S.un=d.u||1;S.u2=d.u2||1;S.c2=!!d.c2;S.sr=d.s||S.sr;S.character=d.c||S.character;S.background=d.bg||S.background;S.theme=d.th||S.theme;S.homeColor=d.hc||S.homeColor;mute=!!d.m}}catch(e){}
 S.best=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.best[i])?S.best[i]:0);
 S.sr=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.sr[i])?S.sr[i]:0);
-S.un=Math.max(1,Math.min(LV.length,S.un));
-const completedLevel=S.sr.reduce((last,stars,i)=>stars>0?i+1:last,0);
-S.un=Math.max(S.un,Math.min(LV.length,completedLevel+1));
+const chapterOne=CHAPTERS[0],chapterTwo=CHAPTERS[1],chapterTwoLength=chapterTwo.end-chapterTwo.start;
+S.un=Math.max(1,Math.min(chapterOne.end,S.un));
+S.u2=Math.max(1,Math.min(chapterTwoLength,S.u2));
+const completedChapterOne=S.sr.slice(chapterOne.start,chapterOne.end).reduce((last,stars,i)=>stars>0?i+1:last,0);
+const completedChapterTwo=S.sr.slice(chapterTwo.start,chapterTwo.end).reduce((last,stars,i)=>stars>0?i+1:last,0);
+S.un=Math.max(S.un,Math.min(chapterOne.end,completedChapterOne+1));
+S.u2=Math.max(S.u2,Math.min(chapterTwoLength,completedChapterTwo+1));
 if(!HEROES.some(hero=>hero.id===S.character))S.character='classic';
 if(!SCENES.some(scene=>scene.id===S.background))S.background='meadow';
 if(!['system','light','dark'].includes(S.theme))S.theme='system';
@@ -1708,7 +1772,7 @@ function applyHomeColor(){
  ov.style.setProperty('--home-ink',luminance<.42?'#f5f7fa':'#1d2b36');
 }
 applyTheme();
-const save=()=>{try{localStorage.setItem('gc1',JSON.stringify({b:S.best,u:S.un,s:S.sr,m:mute,c:S.character,bg:S.background,th:S.theme,hc:S.homeColor}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('gc1',JSON.stringify({b:S.best,u:S.un,u2:S.u2,c2:S.c2,s:S.sr,m:mute,c:S.character,bg:S.background,th:S.theme,hc:S.homeColor}))}catch(e){}};
 const total=()=>S.best.reduce((a,b)=>a+b,0);
 const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 /* ---------- sound ---------- */
@@ -1723,7 +1787,7 @@ const burst=(x,y,n,c,sp)=>{for(let i=0;i<n;i++)PT.push({x,y,vx:(Math.random()-.5
 const popTxt=(x,y,tx)=>PT.push({x,y,vx:0,vy:-.8,l:40,tx});
 function stepFx(){for(const p of PT){p.x+=p.vx;p.y+=p.vy;if(!p.tx)p.vy+=.15;p.l--}PT=PT.filter(p=>p.l>0);if(S.sh>0)S.sh*=.88}
 function start(i,pv){
- const d=LV[i];S.lv=i;S.st=pv?'prev':'play';S.tm=300;PT=[];FW=[];GB=[];S.sh=0;S.door=0;S.returnRun=false;S.donkey=null;S.pitFall=false;resetInputs();fsB.hidden=false;document.body.classList.add('mobile-game');requestMobilePlayMode();
+ const d=LV[i];S.lv=i;S.c2=i>=CHAPTERS[1].start;save();S.st=pv?'prev':'play';S.tm=300;PT=[];FW=[];GB=[];S.sh=0;S.door=0;S.returnRun=false;S.donkey=null;S.pitFall=false;resetInputs();fsB.hidden=false;document.body.classList.add('mobile-game');requestMobilePlayMode();
  P={x:40,y:G-26,w:16,h:26,vx:0,vy:0,on:true,f:1,ph:0,jp:0,jb:0,coy:0};
  PL=d.p.map(a=>({x:a[0],y:a[1],w:a[2],h:a[3],cr:a[4],tm:0,fall:0,vy:0}));
  T=d.t.map(t=>Object.assign({},t,t.k=='saw'?{cx:t.x1,d:1}:{},t.k=='goose'?{cx:t.x1,d:1}:{},t.k=='vent'?{phase:t.phase||0,active:false,warning:false}:{},t.k=='drop'?{y:40,vy:0,s:0}:{},t.k=='pop'?{up:0}:{},t.k=='monster'?{timer:t.delay||90,attackIndex:0,attack:'stomp',dir:1,warning:false,active:false,attackLeft:0}:{},t.k=='blade'?{cx:t.x1,d:1,angle:0}:{},t.k=='pit'?{cx:t.x1,d:1,phase:t.phase||0,open:false,warning:false}:{},t.k=='loop'?{angle:0}:{},t.k=='bird'?{cx:t.x1,d:1,timer:t.delay||90,bombs:[]}:{},t.k=='wolf'?{cx:t.x,timer:t.delay||90,warning:false,lungeLeft:0,pounced:false}:{},t.k=='ghost'?{cx:t.x,timer:t.delay||90,warning:false,active:false,attackLeft:0}:{}));
@@ -1890,9 +1954,12 @@ const confetti=()=>'<div class="conf">'+Array.from({length:18},(_,i)=>`<i style=
 function win(){
  S.st='win';const n=CO.filter(c=>c.got).length,last=S.lv==LV.length-1;
  const chapterComplete=CHAPTERS.find(chapter=>chapter.end-1===S.lv&&chapter.end<LV.length);
- const completionText=last?'You made it home before dawn! All '+LV.length+' levels cleared.':chapterComplete?chapterComplete.title+' complete! Chapter 2 is unlocked.':'Level '+(S.lv+1)+' complete. '+pick(WT[1+(n>=2?1:0)+(n>=3?1:0)]);
+ const completionText=last?'You made it home before dawn! All '+LV.length+' levels cleared.':chapterComplete?chapterComplete.title+' complete! Chapter 2 Level 1 is ready to play.':'Level '+(S.lv+1)+' complete. '+pick(WT[1+(n>=2?1:0)+(n>=3?1:0)]);
  const sn=1+(n>=2?1:0)+(n>=3?1:0);
- S.best[S.lv]=Math.max(S.best[S.lv],n);S.sr[S.lv]=Math.max(S.sr[S.lv],sn);S.un=Math.max(S.un,Math.min(LV.length,S.lv+2));save();SFX.win();
+ S.best[S.lv]=Math.max(S.best[S.lv],n);S.sr[S.lv]=Math.max(S.sr[S.lv],sn);
+ if(S.lv<CHAPTERS[0].end)S.un=Math.max(S.un,Math.min(CHAPTERS[0].end,S.lv+2));
+ else S.u2=Math.max(S.u2,Math.min(CHAPTERS[1].end-CHAPTERS[1].start,S.lv-CHAPTERS[1].start+2));
+ save();SFX.win();
  const stars=[1,2,3].map(i=>`<span class="st${i<=sn?' on':''}">★</span>`).join('');
  show(`<div class="stage happy">${face('happy')}${confetti()}</div><div class="cbody"><h2>Congratulations!</h2><p>${completionText}</p><div class="badge">${stars}</div><p>Coins collected: <b>${n}/${CO.length}</b> &nbsp; Total coins: <b>${total()}</b></p><small>Stars: finish the level, collect 2 coins, collect all 3 coins.</small><div class="nav"><button data-a="menu">Exit</button><button data-a="again">Retry</button><button data-a="next"${last?' disabled':''}>Next Level</button></div></div>`,'two');
 }
@@ -1936,9 +2003,11 @@ function homeScreen(){
  const hero=HEROES.find(item=>item.id===S.character)||HEROES[0];
  const scene=SCENES.find(item=>item.id===S.background)||SCENES[0];
  const completed=S.sr.filter(stars=>stars>0).length;
- const continueIndex=Math.min(LV.length-1,Math.max(0,S.un-1));
+ const chapterOne=CHAPTERS[0],chapterTwo=CHAPTERS[1],chapterTwoLength=chapterTwo.end-chapterTwo.start;
+ const continueInChapterTwo=S.c2||S.un>=chapterOne.end;
+ const continueIndex=continueInChapterTwo?chapterTwo.start+Math.min(chapterTwoLength-1,S.u2-1):Math.min(chapterOne.end-1,Math.max(0,S.un-1));
  const continueChapter=chapterForLevel(continueIndex),continueLocalLevel=continueIndex-continueChapter.start+1;
- const continueLabel=completed===0?'Start Chapter 1 · Level 1':completed===LV.length?'Replay Chapter '+continueChapter.number+' · Level '+continueLocalLevel:'Continue Chapter '+continueChapter.number+' · Level '+continueLocalLevel;
+ const continueLabel=completed===0?'Start Chapter '+continueChapter.number+' · Level '+continueLocalLevel:completed===LV.length?'Replay Chapter '+continueChapter.number+' · Level '+continueLocalLevel:'Continue Chapter '+continueChapter.number+' · Level '+continueLocalLevel;
  const characters=HEROES.map(item=>`<button class="character-option${item.id===S.character?' selected':''}" data-a="character" data-value="${item.id}" aria-label="Choose ${item.name}" aria-pressed="${item.id===S.character}"><span class="avatar-dot" style="background:linear-gradient(145deg,${item.shirt},${item.pants})">${item.name[0]}</span>${item.name}</button>`).join('');
  const scenes=SCENES.map(item=>`<button class="scene-option${item.id===S.background?' selected':''}" data-a="background" data-value="${item.id}" aria-pressed="${item.id===S.background}"><span class="scene-preview" style="--scene-top:${item.top};--scene-bottom:${item.bottom}"></span>${item.name}</button>`).join('');
  const themes=[['system','System'],['light','Light'],['dark','Dark']].map(([value,label])=>`<button class="theme-option${S.theme===value?' selected':''}" data-a="theme" data-value="${value}" aria-pressed="${S.theme===value}">${label}</button>`).join('');
@@ -1947,7 +2016,7 @@ function homeScreen(){
  const percent=Math.round(completed/LV.length*100);
  const chapterCards=CHAPTERS.map((chapter,index)=>{
   const count=chapter.end-chapter.start,cleared=S.sr.slice(chapter.start,chapter.end).filter(stars=>stars>0).length;
-  const chapterPercent=Math.round(cleared/count*100),unlocked=index===0||S.un>chapter.start;
+  const chapterPercent=Math.round(cleared/count*100),unlocked=chapterUnlocked(chapter);
   return `<section class="chapter-tile${unlocked?'':' locked'}"><div class="chapter-card"><p class="home-eyebrow">CHAPTER ${chapter.number}${unlocked?'':' · LOCKED'}</p><h3>${chapter.title}</h3><p>${count} levels · ${cleared} completed</p><p class="chapter-description">${chapter.description}</p></div><div class="chapter-progress"><small>${chapterPercent}% complete</small><div class="progress-track"><div class="progress-fill" style="width:${chapterPercent}%"></div></div></div><button data-a="chapter" data-chapter="${index}">${unlocked?'Explore levels':'Preview chapter'}</button></section>`;
  }).join('');
  show(`<header class="home-header"><div class="home-brand"><div class="home-logo" aria-hidden="true">⌂</div><div><p class="home-eyebrow">YOUR NEXT LITTLE BIG ADVENTURE</p><h2>Run Home</h2><p class="home-subtitle">Pick a hero, dodge the surprises, and make it home.</p></div></div><button data-a="settings-toggle" aria-controls="home-settings" aria-expanded="${settingsOpen}">⚙ Settings</button></header><div class="home-main"><section class="home-panel"><div class="hero-stage" style="--scene-top:${scene.top};--scene-bottom:${scene.bottom}">${heroPortrait(hero)}<div class="hero-caption"><p class="home-eyebrow">YOUR RUNNER</p><h3>${hero.name}</h3><p>${hero.tagline}</p></div></div><p class="option-label">Choose your character</p><div class="character-options">${characters}</div></section><aside class="home-side"><div><p class="home-eyebrow">THE WAY HOME IS NEVER BORING</p><h3>One more jump.<br>One more surprise.</h3><p>Every level brings a new twist. Learn the traps, grab the coins, and find your way to the little house.</p><div class="home-feature-list"><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">✦</span><span>${LV.length} hand-built levels</span></div><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">⚡</span><span>Traps that keep you guessing</span></div><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">★</span><span>Coins, stars &amp; happy victories</span></div></div></div><div class="home-controls"><span>MOVE</span><kbd>←</kbd><kbd>→</kbd><span>JUMP</span><kbd>SPACE</kbd><span>or</span><kbd>↑</kbd></div></aside></div><section class="home-chapter"><div class="chapter-card"><p class="home-eyebrow">CHAPTER 1</p><h3>Run Home</h3><p>${LV.length} levels · ${completed} completed</p></div><div class="chapter-progress"><small>${percent}% complete</small><div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div></div><button data-a="chapter">Choose level</button><button class="primary" data-a="continue">${continueLabel}</button></section><div id="home-settings" class="settings-backdrop" data-a="settings-backdrop" role="dialog" aria-modal="true" aria-label="Settings"${settingsOpen?'':' hidden'}><div class="settings-sheet home-panel"><div class="home-header settings-head"><div><h3 class="settings-title">Settings</h3><p class="settings-help">Make the game feel like yours.</p></div><div class="settings-actions"><button data-a="sound" aria-label="Toggle sound">${mute?'🔇 Sound off':'🔊 Sound on'}</button><button class="settings-close" data-a="settings-close" aria-label="Close settings">×</button></div></div><p class="option-label">Background scene</p><div class="scene-options">${scenes}</div><p class="option-label">Home background color</p><div class="home-color-options">${homeColors}</div><label class="home-color-picker"><span>Choose RGB color</span><input type="color" data-a="home-color-custom" aria-label="Custom RGB home background color" value="${customColor}"><output>${customColor.toUpperCase()}</output></label><p class="option-label">Display theme</p><div class="theme-options">${themes}</div></div></div>`, 'home-view');
@@ -1963,16 +2032,16 @@ function chapterScreen(chapterIndex=0){
  const levelCount=chapter.end-chapter.start;
  const completed=S.sr.slice(chapter.start,chapter.end).filter(stars=>stars>0).length;
  const percent=Math.round(completed/levelCount*100);
- const unlocked=chapter.start===0||S.un>chapter.start;
- const tabs=CHAPTERS.map((item,index)=>`<button data-a="chapter" data-chapter="${index}" aria-pressed="${index===chapterIndex}">Chapter ${item.number}${index>0&&S.un<=item.start?' · Locked':''}</button>`).join('');
+ const unlocked=chapterUnlocked(chapter);
+ const tabs=CHAPTERS.map((item,index)=>`<button data-a="chapter" data-chapter="${index}" aria-pressed="${index===chapterIndex}">Chapter ${item.number}${chapterUnlocked(item)?'':' · Locked'}</button>`).join('');
  const levels=LV.slice(chapter.start,chapter.end).map((_,offset)=>{
   const i=chapter.start+offset;
-  const unlocked=i<S.un,stars=S.sr[i];
+  const unlocked=levelUnlocked(i),stars=S.sr[i];
   const progress=stars?'★'.repeat(stars)+'☆'.repeat(3-stars):unlocked?'Ready':'Locked';
   const localLevel=offset+1;
   return `<button data-a="lv" data-i="${i}" ${unlocked?'':'disabled'} aria-label="Chapter ${chapter.number}, level ${localLevel}: ${LEVEL_NAMES[i]}, ${unlocked?'unlocked':'locked'}"><span class="level-number">${String(localLevel).padStart(2,'0')}</span><span class="level-name">${LEVEL_NAMES[i]}</span><span class="level-stars">${progress}</span></button>`;
  }).join('');
- show(`<button class="chapter-close" data-a="home" aria-label="Back to home">×</button><header class="chapter-header"><div><p class="home-eyebrow">CHAPTER ${chapter.number} · ADVENTURE MAP</p><h2>${chapter.title}</h2><p>${chapter.description}</p></div></header><div class="chapter-switcher">${tabs}</div><p class="chapter-stats">${completed} of ${levelCount} levels completed · ${total()} coins collected${unlocked?'':' · Clear Chapter 1 to unlock these levels.'}</p><div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div><div id="grid" class="chapter-grid">${levels}</div>`, 'chapter-view');
+ show(`<button class="chapter-close" data-a="home" aria-label="Back to home">×</button><header class="chapter-header"><div><p class="home-eyebrow">CHAPTER ${chapter.number} · ADVENTURE MAP</p><h2>${chapter.title}</h2><p>${chapter.description}</p></div></header><div class="chapter-switcher">${tabs}</div><p class="chapter-stats">${completed} of ${levelCount} levels completed · ${total()} coins collected${chapter.number===2?' · Level 1 is open; complete levels to unlock the next.':unlocked?'':' · Clear Chapter 1 to unlock these levels.'}</p><div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div><div id="grid" class="chapter-grid">${levels}</div>`, 'chapter-view');
 }
 function menu(){
  homeScreen();
@@ -2025,7 +2094,7 @@ ov.onclick=e=>{
  else if(a=='again')start(S.lv,false);
  else if(a=='menu'||a=='home')menu();
  else if(a=='chapter'){settingsOpen=false;chapterScreen(Number(b.dataset.chapter)||0)}
- else if(a=='continue'){settingsOpen=false;S.deaths=0;start(Math.min(LV.length-1,Math.max(0,S.un-1)),true)}
+ else if(a=='continue'){settingsOpen=false;S.deaths=0;const continueChapterTwo=S.c2||S.un>=CHAPTERS[0].end;const continueIndex=continueChapterTwo?CHAPTERS[1].start+Math.min(CHAPTERS[1].end-CHAPTERS[1].start-1,S.u2-1):Math.min(CHAPTERS[0].end-1,Math.max(0,S.un-1));start(continueIndex,true)}
  else if(a=='settings-toggle'){settingsOpen=true;homeScreen()}
  else if(a=='settings-close'){closeSettings()}
  else if(a=='character'){S.character=b.dataset.value;save();homeScreen()}
