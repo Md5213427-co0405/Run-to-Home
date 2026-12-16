@@ -1,2 +1,3 @@
 # Run-to-Home
-This is our second game
+This is our second game.
+Is game ko ek bar khel ke dekho aur batao ki ye game kaise aur kya tum ye game ko pura complete kiye...
