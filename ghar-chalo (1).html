@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Run Home</title>
-<meta name="claude:search" content="Run Home is a 2D trap platformer with 110 levels across two chapters. Walk and jump to reach home, collect coins, and earn stars. New chapter traps include bomber birds, a chasing wolf, and swooping ghosts. Every trap is labelled before each level, and the selected hero celebrates wins and cries on losses. Includes sound, pause, retry, fullscreen, and customizable home colors.">
+<meta name="claude:search" content="Run Home is a 2D trap platformer with 150 levels across two chapters. Walk and jump to reach home, collect coins, and earn stars. New chapter traps include bomber birds, a chasing wolf, and swooping ghosts. Every trap is labelled before each level, and the selected hero celebrates wins and cries on losses. Includes a full how-to-play guide, sound, pause, retry, fullscreen, and customizable home colors.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141d26">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -480,7 +480,7 @@ small {
   row-gap: 8px;
   flex-wrap: wrap;
   align-items: flex-start;
-  padding-right: 48px;
+  padding-right: 60px;
 }
 
 .settings-actions {
@@ -1477,6 +1477,17 @@ small {
   }
 }
 
+.home-continue .primary.is-floating {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+  width: min(360px, calc(100vw - 32px));
+  min-height: 52px;
+  transform: translateX(-50%);
+  box-shadow: 0 10px 28px rgba(10, 16, 22, 0.26);
+}
+
 #home-settings > .option-label {
   margin: 15px 0 8px;
   padding-top: 12px;
@@ -1521,7 +1532,7 @@ small {
   }
 
   #home-settings .settings-actions {
-    margin-right: 48px;
+    margin-right: 0;
   }
 
   #home-settings .settings-actions button:not(.settings-close) {
@@ -1532,6 +1543,130 @@ small {
   #home-settings .settings-close {
     top: 10px;
     right: 10px;
+  }
+}
+
+.home-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-header-actions .help-button {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 22px;
+}
+
+#ov.help-view {
+  padding: clamp(12px, 2.5vw, 28px);
+  background: radial-gradient(ellipse at top left, rgba(92, 200, 255, 0.18), transparent 52%), var(--bg);
+  color: var(--ink);
+  text-align: left;
+}
+
+#ov.help-view .card {
+  width: min(100%, 900px);
+  max-width: 900px;
+  max-height: 100%;
+  padding: clamp(16px, 3vw, 30px);
+  align-items: stretch;
+  overflow: auto;
+  border: 1px solid rgba(128, 145, 160, 0.35);
+  border-radius: 24px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(10, 16, 22, 0.24);
+  text-align: left;
+}
+
+.help-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.help-header h2 {
+  margin: 0;
+  font-size: clamp(26px, 5vw, 38px);
+}
+
+.help-header p {
+  margin: 5px 0 0;
+  opacity: 0.72;
+}
+
+.help-section {
+  padding: clamp(12px, 2vw, 18px);
+  border: 1px solid rgba(128, 145, 160, 0.24);
+  border-radius: 16px;
+  background: rgba(128, 145, 160, 0.06);
+}
+
+.help-section h3 {
+  margin: 0 0 10px;
+}
+
+.help-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+}
+
+.help-traps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.help-trap {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--panel);
+}
+
+.help-trap strong {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.help-trap p,
+.help-section > p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0.78;
+}
+
+.settings-description {
+  margin: -4px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.72;
+}
+
+@media (max-width: 520px) {
+  .home-header-actions {
+    gap: 5px;
+  }
+
+  .home-header-actions > button {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .home-header-actions .help-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .help-controls,
+  .help-traps {
+    grid-template-columns: 1fr;
   }
 }
 </style>
@@ -1684,12 +1819,56 @@ const LV=[
 ];
 const NAMES={spike:'Spikes',pop:'Hidden spikes',saw:'Saw',drop:'Falling block',goose:'HONKING GOOSE',vent:'Steam vent',monster:'GIANT MONSTER',blade:'Spinning blade',pit:'Moving pit',loop:'Magic jalebi',bird:'BOMBER BIRD',wolf:'WILD WOLF',ghost:'NIGHT GHOST'};
 const MONSTER_ATTACKS=['stomp','punch','kick'];
-const TIPS={spike:'Spikes are sharp. Jump a little earlier.',saw:'Wait for the saw to pass, then jump.',drop:'It falls when you get close. Jump over it or wait for it to land.',pop:'Hidden spikes pop up when you get near. Jump over them once they appear.',goose:'The goose is guarding its imaginary paycheck. Jump over it!',vent:'Wait for the steam to stop or jump over the vent.',monster:'Watch the monster warning. Jump its stomp, punch, or kick, then cross while it recovers.',blade:'The steel blade spins and patrols. Watch its position and jump clear of the teeth.',pit:'The moving pit opens on the floor. Watch for the warning and jump to safe ground.',loop:'This magic jalebi sends you back to START. Jump over its glowing ring.',bird:'Watch the red shadow on the ground. Keep moving or jump over the falling bomb.',bomb:'The bomber bird dropped a bomb. Move out of its shadow before it lands.',wolf:'The wild wolf stays behind and telegraphs its pounce. Jump when you see WOLF POUNCE!',ghost:'The ghost warns before its swoop. Keep moving and jump when it turns bright.',fall:'Mind the gap. Jump from the very edge.',donkey:'The donkey is right behind you. Keep moving and jumping back to START!'};
+const TIPS={spike:'Jump before you reach the spikes, then land on the clear ground beyond them.',saw:'Watch its back-and-forth path. Let it move away, then jump over it.',drop:'It falls when you get close. Stop at a safe distance, wait for it to land, then jump over the block.',pop:'Hidden spikes rise when you get near. Give them time to pop up, then jump across.',goose:'The goose patrols the path. Time your jump as it approaches and land beyond it.',vent:'The vent cycles on and off. Wait for the steam to stop, then cross, or jump over it while it is active.',monster:'Watch for its attack warning. Jump as the stomp, punch, or kick begins, then cross while it recovers.',blade:'The blade spins and patrols. Watch its position, wait for a clear opening, then jump past its teeth.',pit:'The moving pit opens and gives a warning. Jump across to solid ground; wait if it is already open.',loop:'This glowing jalebi sends you back to START if touched. Jump cleanly over its ring.',bird:'Watch the red shadow on the ground. Move out of the target area before the bomb lands, or jump over the blast.',bomb:'Move away from the bomb shadow as soon as it appears; do not wait underneath it.',wolf:'The wolf telegraphs its pounce. Save your jump for the WOLF POUNCE! warning and keep moving.',ghost:'The ghost warns before swooping. Jump when it turns bright and keep moving until it passes.',fall:'Mind the gap. Jump from the platform edge and aim for solid ground on the other side.',donkey:'The donkey chases from behind. Keep moving, jump over the traps, reach home, then run back to START!'};
 const LEVEL_NAMES=['First Steps','Gap Crossing','Saw Alley','Falling Blocks','Crumbling Trail','Double Trouble','Goose Crossing','Steam Meadow','Saw Bridge','Boiler Room','Tricky Crossing','Home Stretch','Stairway Snack Run','Copycat Canyon','Wobble-Step Way','Goose Toll Booth','Switchback Stairs','Steam & Saw Shuffle','Final Trap Remix','The Donkey Dash','Giant Footpath','Palm-Swipe Bridge','Heel-Toe Dash','Fist & Fire','Kickback Canyon','Three-Strike Alley','Safe-Step Arena','Colossus Switchback','Double Giant Gauntlet','The Colossus Run','Steel Spinner','Shifting Sinkhole','Jalebi Return','Groundbreaker','Twisted Trail','Twin Sinkholes','Metal Maze','Gyro Garden','Deep Drop Dash','Last Orbit','Meadow Mix-Up','Jalebi Junction','Blade Bridge','Monster Boiler','Sawtooth Crossing','Pitfall Forge','Steam-and-Shadow','Gearstorm Run','Two Giants, One Road','Grand Trap Gauntlet','Quiet Meadow','Saw Swing','Falling Leaves','Goose Garden','Steam Puff','Sunny Crossing','Gentle Spin','Homeward Trail','Garden Gate','Soft Landing','Breezy Bridge','Rolling Boardwalk','Friendly Giant','Spinner Meadow','Open-Air Pit','Goose and Saw','Steady Steps','Easy Crossing','Final Stroll','Homecoming','Tiny Meadow','Rolling Acorn','Falling Foliage','Goose Lane','Quiet Sinkhole','Whirling Meadow','Gentle Giant','Jalebi Shortcut','Twin Saws','Windmill Breeze','Sunny Meadow Hop','Warm Drop Run','Saw and Spinner','Double Hop','Friendly Giant Yard','Looping Garden','Moving Goose','Spinner Breeze','Goose and Pit','Steam and Saw','Monster Meadow','Rockfall Garden','Jalebi and Spinner','Pit and Saw','Hidden Giant','Goose Steam Run','Tame Pitfall','Giant and Saw','Jalebi Steam','Grand Homecoming'];
 LEVEL_NAMES.push('Moonrise Meadow','Bombs Away','Wolf at Your Heels','Owl Overhead','Nightfall Run','Last Light','Ghostly Garden','Haunted Homeward Trail','Moonlit Dash','Home Before Dawn');
+LEVEL_NAMES.push('Moonlit Spikes','Bomb Trail','Goose at Dusk','Sawtooth Moon','Falling Stars','Steam Signals','Pop-Up Path','Shifting Moonpit','Jalebi Glow','Gentle Giant After Dark','Wolf and Warning','Ghostly Saw','Bombs and Blocks','Goose Guard','Steam Over the Gap','Twin Moon Saws','Ghost Lane','Birdsong and Steam','Goose and Gravel','Blade in the Moonlight','Wolf at the Vent','Bombs over the Pit','Ghost and Spikes','Goose, Block, Go','Steam Spinner','Jalebi Shortcut at Night','Giant and Grinder','Bird and Goose','Haunted Crossing','Wolf on the Boardwalk','Birds-eye Blade','Ghostly Goose Chase','Two Moving Pits','Vent and Spike','Wolf and Falling Block','Pop-Up Blade Path','Bombs and Blades','Ghostly Steam','Giant over the Pit','Dawn Patrol');
+const CHAPTER_TWO_EXTRA_LEVELS=[
+ {p:[g(0,800)],t:[{k:'spike',x:245,w:40},{k:'spike',x:565,w:40}],c:[[120,315],[430,295],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'bird',x1:160,x2:650,y:72,s:1.05,period:155,delay:112}],c:[[115,315],[425,285],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'goose',x1:380,x2:490,s:.75}],c:[[120,315],[260,315],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'saw',x1:350,x2:465,r:16,s:.65}],c:[[130,315],[245,315],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'drop',x:390,w:42,h:30}],c:[[130,315],[250,315],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'vent',x:385,w:34,h:46,period:230,on:40,phase:172}],c:[[120,315],[250,315],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'pop',x:395,w:40}],c:[[120,315],[250,315],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'pit',x1:350,x2:420,w:48,s:.35,period:225,on:40,phase:170}],c:[[120,315],[250,315],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'loop',x:420,y:G-28,r:22,spin:.05}],c:[[120,315],[250,315],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'monster',x:425}],c:[[120,315],[250,315],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'wolf',x:8,s:3,delay:120},{k:'spike',x:640,w:38}],c:[[120,315],[350,315],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'ghost',x:2,s:3.1,delay:135},{k:'saw',x1:540,x2:560,r:15,s:.4}],c:[[120,315],[360,315],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'bird',x1:165,x2:645,y:76,s:1.05,period:160,delay:120},{k:'drop',x:540,w:40,h:30}],c:[[120,315],[360,315],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'goose',x1:300,x2:390,s:.75},{k:'blade',x1:580,x2:600,y:295,r:20,s:.4,spin:.15}],c:[[120,315],[470,315],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'pit',x1:285,x2:345,w:48,s:.3,period:230,on:40,phase:172},{k:'vent',x:555,w:32,h:44,period:235,on:38,phase:176}],c:[[120,315],[430,315],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'saw',x1:240,x2:305,r:15,s:.55},{k:'saw',x1:535,x2:600,r:15,s:.55}],c:[[120,315],[410,315],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'ghost',x:0,s:3,delay:140},{k:'spike',x:640,w:38}],c:[[120,315],[360,315],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'bird',x1:180,x2:635,y:73,s:1.1,period:165,delay:125},{k:'vent',x:535,w:32,h:44,period:240,on:38,phase:180}],c:[[120,315],[360,315],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'goose',x1:250,x2:340,s:.7},{k:'drop',x:565,w:40,h:30}],c:[[120,315],[420,315],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'blade',x1:320,x2:360,y:295,r:21,s:.4,spin:.16},{k:'saw',x1:575,x2:635,r:15,s:.5}],c:[[120,315],[470,315],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'wolf',x:8,s:2.9,delay:135},{k:'vent',x:535,w:32,h:44,period:240,on:38,phase:180}],c:[[120,315],[360,315],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'bird',x1:170,x2:640,y:73,s:1.05,period:165,delay:130},{k:'pit',x1:535,x2:585,w:44,s:.3,period:230,on:38,phase:174}],c:[[120,315],[360,315],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'ghost',x:0,s:3,delay:145},{k:'spike',x:640,w:38}],c:[[120,315],[360,315],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'goose',x1:235,x2:315,s:.7},{k:'drop',x:485,w:40,h:30},{k:'spike',x:665,w:36}],c:[[120,315],[390,315],[570,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'vent',x:270,w:32,h:44,period:240,on:38,phase:180},{k:'blade',x1:545,x2:575,y:295,r:20,s:.4,spin:.15}],c:[[120,315],[410,315],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'loop',x:300,y:G-28,r:22,spin:.05},{k:'spike',x:590,w:38}],c:[[120,315],[440,315],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'monster',x:310},{k:'saw',x1:580,x2:635,r:15,s:.5}],c:[[120,315],[480,315],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'bird',x1:165,x2:635,y:73,s:1.05,period:170,delay:135},{k:'goose',x1:510,x2:585,s:.65}],c:[[120,315],[360,315],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'ghost',x:0,s:3,delay:145},{k:'pit',x1:520,x2:575,w:44,s:.3,period:235,on:38,phase:178}],c:[[120,315],[360,315],[710,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'wolf',x:8,s:2.8,delay:145},{k:'spike',x:640,w:38}],c:[[120,315],[360,315],[710,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'bird',x1:160,x2:630,y:72,s:1.1,period:170,delay:140},{k:'blade',x1:560,x2:580,y:295,r:19,s:.4,spin:.15}],c:[[120,315],[360,315],[710,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'ghost',x:0,s:3,delay:150},{k:'goose',x1:535,x2:600,s:.65}],c:[[120,315],[360,315],[710,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'pit',x1:220,x2:270,w:44,s:.28,period:240,on:38,phase:180},{k:'pit',x1:515,x2:565,w:44,s:.28,period:240,on:38,phase:60}],c:[[120,315],[390,315],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'vent',x:300,w:32,h:44,period:240,on:38,phase:180},{k:'spike',x:575,w:38}],c:[[120,315],[450,315],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'wolf',x:8,s:2.8,delay:150},{k:'drop',x:555,w:40,h:30}],c:[[120,315],[360,315],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'pop',x:280,w:40},{k:'blade',x1:560,x2:580,y:295,r:20,s:.4,spin:.15}],c:[[120,315],[440,315],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'bird',x1:160,x2:630,y:72,s:1.05,period:170,delay:140},{k:'saw',x1:535,x2:595,r:15,s:.5}],c:[[120,315],[360,315],[710,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'ghost',x:0,s:3,delay:150},{k:'vent',x:550,w:32,h:44,period:240,on:38,phase:180}],c:[[120,315],[360,315],[710,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'monster',x:295},{k:'pit',x1:555,x2:605,w:44,s:.28,period:240,on:38,phase:65}],c:[[120,315],[440,315],[720,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'bird',x1:160,x2:630,y:70,s:1.1,period:165,delay:135},{k:'ghost',x:0,s:2.9,delay:180}],c:[[120,315],[390,315],[720,315]],home:765,night:true}
+];
+LV.push(...CHAPTER_TWO_EXTRA_LEVELS);
 const CHAPTERS=[
  {number:1,title:'Run Home',start:0,end:100,description:'A cheerful trail of traps, coins, and surprises.'},
- {number:2,title:'Midnight Wilds',start:100,end:110,description:'Duck the bomber birds, outrun the wilds, and reach home before dawn.'}
+ {number:2,title:'Midnight Wilds',start:100,end:150,description:'50 moonlit levels: duck the bomber birds, outrun the wilds, and reach home before dawn.'}
 ];
 function chapterForLevel(levelIndex){return CHAPTERS.find(chapter=>levelIndex>=chapter.start&&levelIndex<chapter.end)||CHAPTERS[CHAPTERS.length-1]}
 function chapterUnlocked(chapter){return chapter.start===0||chapter.number===2||S.un>chapter.start}
@@ -1971,7 +2150,7 @@ function show(h,cls){
  ov.innerHTML='<div class="card">'+h+'</div>';
  ov.className='on '+(cls||'');
  skipB.hidden=true;
- fsB.hidden=cls=='home-view'||cls=='chapter-view';
+ fsB.hidden=cls=='home-view'||cls=='chapter-view'||cls=='help-view';
 }
 function heroPortrait(hero,mood='neutral'){
  const happy=mood==='happy',sad=mood==='sad';
@@ -2019,10 +2198,14 @@ function homeScreen(){
   const chapterPercent=Math.round(cleared/count*100),unlocked=chapterUnlocked(chapter);
   return `<section class="chapter-tile${unlocked?'':' locked'}"><div class="chapter-card"><p class="home-eyebrow">CHAPTER ${chapter.number}${unlocked?'':' · LOCKED'}</p><h3>${chapter.title}</h3><p>${count} levels · ${cleared} completed</p><p class="chapter-description">${chapter.description}</p></div><div class="chapter-progress"><small>${chapterPercent}% complete</small><div class="progress-track"><div class="progress-fill" style="width:${chapterPercent}%"></div></div></div><button data-a="chapter" data-chapter="${index}">${unlocked?'Explore levels':'Preview chapter'}</button></section>`;
  }).join('');
- show(`<header class="home-header"><div class="home-brand"><div class="home-logo" aria-hidden="true">⌂</div><div><p class="home-eyebrow">YOUR NEXT LITTLE BIG ADVENTURE</p><h2>Run Home</h2><p class="home-subtitle">Pick a hero, dodge the surprises, and make it home.</p></div></div><button data-a="settings-toggle" aria-controls="home-settings" aria-expanded="${settingsOpen}">⚙ Settings</button></header><div class="home-main"><section class="home-panel"><div class="hero-stage" style="--scene-top:${scene.top};--scene-bottom:${scene.bottom}">${heroPortrait(hero)}<div class="hero-caption"><p class="home-eyebrow">YOUR RUNNER</p><h3>${hero.name}</h3><p>${hero.tagline}</p></div></div><p class="option-label">Choose your character</p><div class="character-options">${characters}</div></section><aside class="home-side"><div><p class="home-eyebrow">THE WAY HOME IS NEVER BORING</p><h3>One more jump.<br>One more surprise.</h3><p>Every level brings a new twist. Learn the traps, grab the coins, and find your way to the little house.</p><div class="home-feature-list"><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">✦</span><span>${LV.length} hand-built levels</span></div><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">⚡</span><span>Traps that keep you guessing</span></div><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">★</span><span>Coins, stars &amp; happy victories</span></div></div></div><div class="home-controls"><span>MOVE</span><kbd>←</kbd><kbd>→</kbd><span>JUMP</span><kbd>SPACE</kbd><span>or</span><kbd>↑</kbd></div></aside></div><section class="home-chapter"><div class="chapter-card"><p class="home-eyebrow">CHAPTER 1</p><h3>Run Home</h3><p>${LV.length} levels · ${completed} completed</p></div><div class="chapter-progress"><small>${percent}% complete</small><div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div></div><button data-a="chapter">Choose level</button><button class="primary" data-a="continue">${continueLabel}</button></section><div id="home-settings" class="settings-backdrop" data-a="settings-backdrop" role="dialog" aria-modal="true" aria-label="Settings"${settingsOpen?'':' hidden'}><div class="settings-sheet home-panel"><div class="home-header settings-head"><div><h3 class="settings-title">Settings</h3><p class="settings-help">Make the game feel like yours.</p></div><div class="settings-actions"><button data-a="sound" aria-label="Toggle sound">${mute?'🔇 Sound off':'🔊 Sound on'}</button><button class="settings-close" data-a="settings-close" aria-label="Close settings">×</button></div></div><p class="option-label">Background scene</p><div class="scene-options">${scenes}</div><p class="option-label">Home background color</p><div class="home-color-options">${homeColors}</div><label class="home-color-picker"><span>Choose RGB color</span><input type="color" data-a="home-color-custom" aria-label="Custom RGB home background color" value="${customColor}"><output>${customColor.toUpperCase()}</output></label><p class="option-label">Display theme</p><div class="theme-options">${themes}</div></div></div>`, 'home-view');
+ show(`<header class="home-header"><div class="home-brand"><div class="home-logo" aria-hidden="true">⌂</div><div><p class="home-eyebrow">YOUR NEXT LITTLE BIG ADVENTURE</p><h2>Run Home</h2><p class="home-subtitle">Pick a hero, dodge the surprises, and make it home.</p></div></div><div class="home-header-actions"><button class="help-button" data-a="help" aria-label="How to play" title="How to play">?</button><button data-a="settings-toggle" aria-controls="home-settings" aria-expanded="${settingsOpen}">⚙ Settings</button></div></header><div class="home-main"><section class="home-panel"><div class="hero-stage" style="--scene-top:${scene.top};--scene-bottom:${scene.bottom}">${heroPortrait(hero)}<div class="hero-caption"><p class="home-eyebrow">YOUR RUNNER</p><h3>${hero.name}</h3><p>${hero.tagline}</p></div></div><p class="option-label">Choose your character</p><div class="character-options">${characters}</div></section><aside class="home-side"><div><p class="home-eyebrow">THE WAY HOME IS NEVER BORING</p><h3>One more jump.<br>One more surprise.</h3><p>Every level brings a new twist. Learn the traps, grab the coins, and find your way to the little house.</p><div class="home-feature-list"><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">✦</span><span>${LV.length} hand-built levels</span></div><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">⚡</span><span>Traps that keep you guessing</span></div><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">★</span><span>Coins, stars &amp; happy victories</span></div></div></div><div class="home-controls"><span>MOVE</span><kbd>←</kbd><kbd>→</kbd><span>JUMP</span><kbd>SPACE</kbd><span>or</span><kbd>↑</kbd></div></aside></div><section class="home-chapter"><div class="chapter-card"><p class="home-eyebrow">CHAPTER 1</p><h3>Run Home</h3><p>${LV.length} levels · ${completed} completed</p></div><div class="chapter-progress"><small>${percent}% complete</small><div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div></div><button data-a="chapter">Choose level</button><button class="primary" data-a="continue">${continueLabel}</button></section><div id="home-settings" class="settings-backdrop" data-a="settings-backdrop" role="dialog" aria-modal="true" aria-label="Settings"${settingsOpen?'':' hidden'}><div class="settings-sheet home-panel"><div class="home-header settings-head"><div><h3 class="settings-title">Settings</h3><p class="settings-help">Make the game feel like yours.</p></div><div class="settings-actions"><button data-a="sound" aria-label="${mute?'Turn sound on':'Turn sound off'}">${mute?'🔇 Sound off':'🔊 Sound on'}</button><button class="settings-close" data-a="settings-close" aria-label="Close settings">×</button></div></div><p class="option-label">Background scene</p><p class="settings-description">Changes the sky and landscape while you play.</p><div class="scene-options">${scenes}</div><p class="option-label">Home background color</p><p class="settings-description">Changes the menu background only; it does not change the in-game scene.</p><div class="home-color-options">${homeColors}</div><label class="home-color-picker"><span>Choose RGB color</span><input type="color" data-a="home-color-custom" aria-label="Custom RGB home background color" value="${customColor}"><output>${customColor.toUpperCase()}</output></label><p class="option-label">Display theme</p><div class="theme-options">${themes}</div></div></div>`, 'home-view');
  const chapterHost=ov.querySelector('.home-chapter');
  chapterHost.className='home-chapter-list';
  chapterHost.innerHTML=`${chapterCards}<section class="home-continue"><div><p class="home-eyebrow">READY WHEN YOU ARE</p><h3>${continueLabel}</h3><p>${completed} of ${LV.length} levels completed · ${percent}% overall</p></div><button class="primary" data-a="continue">${completed===LV.length?'Play again':'Continue adventure'}</button></section>`;
+ const homeCard=ov.querySelector('.card'),continueButton=ov.querySelector('.home-continue .primary');
+ const updateContinuePosition=()=>continueButton.classList.toggle('is-floating',homeCard.scrollTop<=8);
+ updateContinuePosition();
+ homeCard.addEventListener('scroll',updateContinuePosition,{passive:true});
  ov.classList.toggle('settings-open',settingsOpen);
  const sheet=ov.querySelector('.settings-sheet');if(sheet){sheet.scrollTop=keepScroll;if(!keepOpen)sheet.classList.add('pop')}
 }
@@ -2042,6 +2225,12 @@ function chapterScreen(chapterIndex=0){
   return `<button data-a="lv" data-i="${i}" ${unlocked?'':'disabled'} aria-label="Chapter ${chapter.number}, level ${localLevel}: ${LEVEL_NAMES[i]}, ${unlocked?'unlocked':'locked'}"><span class="level-number">${String(localLevel).padStart(2,'0')}</span><span class="level-name">${LEVEL_NAMES[i]}</span><span class="level-stars">${progress}</span></button>`;
  }).join('');
  show(`<button class="chapter-close" data-a="home" aria-label="Back to home">×</button><header class="chapter-header"><div><p class="home-eyebrow">CHAPTER ${chapter.number} · ADVENTURE MAP</p><h2>${chapter.title}</h2><p>${chapter.description}</p></div></header><div class="chapter-switcher">${tabs}</div><p class="chapter-stats">${completed} of ${levelCount} levels completed · ${total()} coins collected${chapter.number===2?' · Level 1 is open; complete levels to unlock the next.':unlocked?'':' · Clear Chapter 1 to unlock these levels.'}</p><div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div><div id="grid" class="chapter-grid">${levels}</div>`, 'chapter-view');
+}
+function helpScreen(){
+ S.st='help';settingsOpen=false;
+ const trapNames={bomb:'Falling bomb',fall:'Gaps and falling',donkey:'Donkey chase'};
+ const traps=Object.entries(TIPS).map(([key,tip])=>`<article class="help-trap"><strong>${NAMES[key]||trapNames[key]}</strong><p>${tip}</p></article>`).join('');
+ show(`<header class="help-header"><div><p class="home-eyebrow">RUN HOME FIELD GUIDE</p><h2>How to play this game!</h2><p>Learn the controls, read each warning, and make it safely home.</p></div><button data-a="home">Back</button></header><section class="help-section"><h3>Your goal</h3><p>Reach the little house at the right side of every level. Walk and jump over hazards. At the start of a level, trap names are shown for 5 seconds so you can plan your route. You can retry whenever you need to.</p></section><section class="help-section"><h3>Home and game buttons</h3><div class="help-controls"><p><strong>?:</strong> Opens this guide.</p><p><strong>Settings:</strong> Toggle sound and choose the game scene, menu color, or display theme.</p><p><strong>Character cards:</strong> Choose the runner you want to play.</p><p><strong>Explore levels / Choose level:</strong> Open a chapter map and select an unlocked level.</p><p><strong>Continue adventure:</strong> Start the next unlocked level.</p><p><strong>Skip:</strong> Hide the 5-second trap preview and begin playing.</p><p><strong>Fullscreen:</strong> Expand the game view.</p></div></section><section class="help-section"><h3>Controls</h3><div class="help-controls"><p><strong>Move:</strong> Left/Right arrows or A/D</p><p><strong>Jump:</strong> Up arrow, W, or Space</p><p><strong>Pause / resume:</strong> P or the pause button</p><p><strong>Retry:</strong> R or the retry button</p><p><strong>Sound:</strong> M or the sound button in Settings</p><p><strong>Touch:</strong> Use the on-screen arrows and jump button, or tap/drag across the game area.</p></div></section><section class="help-section"><h3>Coins and stars</h3><p>Collect coins as you run. Finish a level for 1 star, collect at least 2 coins for 2 stars, and collect all 3 coins for 3 stars. Finish levels in order to unlock the next one.</p></section><section class="help-section"><h3>Every trap and how to beat it</h3><div class="help-traps">${traps}</div></section>`, 'help-view');
 }
 function menu(){
  homeScreen();
@@ -2090,6 +2279,7 @@ ov.onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
  const a=b.dataset.a;SFX.click();
  if(a=='lv'){S.deaths=0;start(+b.dataset.i,true)}
+ else if(a=='help')helpScreen()
  else if(a=='next')nextLv();
  else if(a=='again')start(S.lv,false);
  else if(a=='menu'||a=='home')menu();
@@ -2134,7 +2324,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)scheduleAut
 addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(b)b.blur()});
 const map={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'j',KeyW:'j',Space:'j'};
 addEventListener('keydown',e=>{initAudio();
- if(e.code=='Escape'){if(S.st=='pause')resume();else if(S.st=='chapter')homeScreen();else pause();return}
+ if(e.code=='Escape'){if(S.st=='pause')resume();else if(S.st=='chapter'||S.st=='help')homeScreen();else pause();return}
  if(e.code=='KeyP'){S.st=='pause'?resume():pause();return}
  if(e.code=='KeyM'){toggleMute();return}
  if(e.code=='Enter'&&!(e.target&&e.target.tagName=='BUTTON')){if(S.st=='prev')go();else if(S.st=='lose')start(S.lv,false);else if(S.st=='win'&&S.lv<LV.length-1)nextLv();else if(S.st=='pause')resume();return}
