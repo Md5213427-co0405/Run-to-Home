@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Run Home</title>
-<meta name="claude:search" content="Run Home is a 2D trap platformer with 150 levels across two chapters. Walk and jump to reach home, collect coins, and earn stars. New chapter traps include bomber birds, a chasing wolf, and swooping ghosts. Every trap is labelled before each level, and the selected hero celebrates wins and cries on losses. Includes a full how-to-play guide, sound, pause, retry, fullscreen, and customizable home colors.">
+<meta name="claude:search" content="Run Home is a 2D trap platformer with 160 levels across two chapters. Walk and jump to reach home, collect coins, and earn stars. New chapter traps include bomber birds, a chasing wolf, and swooping ghosts. Every trap is labelled before each level, and the selected hero celebrates wins and cries on losses. Includes a full how-to-play guide, sound, pause, retry, fullscreen, and customizable home colors.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141d26">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1865,10 +1865,47 @@ const CHAPTER_TWO_EXTRA_LEVELS=[
  {p:[g(0,800)],t:[{k:'monster',x:295},{k:'pit',x1:555,x2:605,w:44,s:.28,period:240,on:38,phase:65}],c:[[120,315],[440,315],[720,315]],home:765,night:true},
  {p:[g(0,800)],t:[{k:'bird',x1:160,x2:630,y:70,s:1.1,period:165,delay:135},{k:'ghost',x:0,s:2.9,delay:180}],c:[[120,315],[390,315],[720,315]],home:765,night:true}
 ];
+const CHAPTER_TWO_DIFFICULTY_WAVE=[1.1,1.15,.92,1.08,.9,1.14,.94,1.1,.91,1.13];
+const CHAPTER_TWO_REINFORCEMENTS=['spike','saw','goose','drop','vent','pop','loop','pit','blade','monster'];
+const CHAPTER_TWO_REINFORCEMENT_SPOTS=[190,285,390,500,610];
+CHAPTER_TWO_EXTRA_LEVELS.forEach((level,index)=>{
+ const centers=level.t.map(trap=>typeof trap.x1==='number'&&typeof trap.x2==='number'?(trap.x1+trap.x2)/2:trap.x||0);
+ const spot=CHAPTER_TWO_REINFORCEMENT_SPOTS.reduce((best,candidate)=>{
+  const clearance=Math.min(...centers.map(center=>Math.abs(candidate-center)));
+  return clearance>best.clearance?{x:candidate,clearance}:best;
+ },{x:CHAPTER_TWO_REINFORCEMENT_SPOTS[0],clearance:-1});
+ if(spot.clearance<105)return;
+ const x=spot.x,k=CHAPTER_TWO_REINFORCEMENTS[index%CHAPTER_TWO_REINFORCEMENTS.length];
+ const extra=k==='spike'?{k,x,w:38}
+  :k==='saw'?{k,x1:x-32,x2:x+32,r:15,s:.55}
+   :k==='goose'?{k,x1:x-24,x2:x+24,s:.7}
+    :k==='drop'?{k,x,w:40,h:30}
+     :k==='vent'?{k,x,w:32,h:44,period:235,on:38,phase:170}
+      :k==='pop'?{k,x,w:38}
+       :k==='loop'?{k,x,y:G-28,r:21,spin:.05}
+        :k==='pit'?{k,x1:x-22,x2:x+22,w:42,s:.28,period:235,on:38,phase:170}
+         :k==='blade'?{k,x1:x-28,x2:x+28,y:295,r:20,s:.4,spin:.15}
+          :{k,x};
+ level.t.push(extra);
+});
+LEVEL_NAMES.push('Dawn Patrol: Bomb Run','The Wolf and the Gap','Ghostlight Crossing','Owl Flight','Sawtooth Sunrise','Steam Before Dawn','Wild Goose Chase','Haunted Switchback','The Last Night Run','First Light Finale');
+const CHAPTER_TWO_FINAL_LEVELS=[
+ {p:[g(0,800)],t:[{k:'bird',x1:160,x2:650,y:72,s:1.05,period:155,delay:112},{k:'spike',x:470,w:38}],c:[[120,315],[365,285],[700,315]],home:765,night:true},
+ {p:[g(0,315),g(390,410),[315,315,38,14],[350,295,38,14]],t:[{k:'wolf',x:8,s:2.9,delay:135},{k:'drop',x:555,w:40,h:30}],c:[[180,315],[430,270],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'ghost',x:0,s:3,delay:145},{k:'spike',x:355,w:38},{k:'goose',x1:570,x2:625,s:.65}],c:[[155,315],[455,285],[710,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'bird',x1:145,x2:645,y:70,s:1.1,period:160,delay:120},{k:'saw',x1:500,x2:555,r:15,s:.5}],c:[[120,315],[380,285],[710,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'pit',x1:215,x2:280,w:46,s:.3,period:230,on:38,phase:175},{k:'saw',x1:465,x2:530,r:15,s:.55},{k:'spike',x:650,w:36}],c:[[130,315],[365,285],[715,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'bird',x1:150,x2:635,y:72,s:1.05,period:165,delay:130},{k:'vent',x:475,w:32,h:44,period:235,on:38,phase:178}],c:[[120,315],[365,285],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'wolf',x:8,s:2.8,delay:145},{k:'goose',x1:410,x2:475,s:.7},{k:'spike',x:650,w:36}],c:[[120,315],[310,315],[545,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'ghost',x:0,s:3,delay:150},{k:'pit',x1:440,x2:505,w:44,s:.28,period:235,on:38,phase:178}],c:[[120,315],[320,315],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'bird',x1:150,x2:635,y:70,s:1.1,period:160,delay:130},{k:'wolf',x:8,s:2.8,delay:175},{k:'blade',x1:555,x2:590,y:295,r:19,s:.4,spin:.15}],c:[[120,315],[370,285],[700,315]],home:765,night:true},
+ {p:[g(0,800)],t:[{k:'ghost',x:0,s:3,delay:155},{k:'spike',x:275,w:38},{k:'goose',x1:470,x2:535,s:.7},{k:'vent',x:655,w:32,h:44,period:235,on:38,phase:180}],c:[[120,315],[370,285],[715,315]],home:765,night:true}
+];
 LV.push(...CHAPTER_TWO_EXTRA_LEVELS);
+LV.push(...CHAPTER_TWO_FINAL_LEVELS);
 const CHAPTERS=[
  {number:1,title:'Run Home',start:0,end:100,description:'A cheerful trail of traps, coins, and surprises.'},
- {number:2,title:'Midnight Wilds',start:100,end:150,description:'50 moonlit levels: duck the bomber birds, outrun the wilds, and reach home before dawn.'}
+ {number:2,title:'Midnight Wilds',start:100,end:160,description:'60 moonlit levels: duck the bomber birds, outrun the wilds, and reach home before dawn.'}
 ];
 function chapterForLevel(levelIndex){return CHAPTERS.find(chapter=>levelIndex>=chapter.start&&levelIndex<chapter.end)||CHAPTERS[CHAPTERS.length-1]}
 function chapterUnlocked(chapter){return chapter.start===0||chapter.number===2||S.un>chapter.start}
@@ -1895,7 +1932,7 @@ const HOME_COLORS=[
 ];
 const LT=['Oops! Try again','Ouch! That hurt','So close!','Not this time!','Whoops! Watch your step','Almost had it!'],WT={1:['Level cleared!','You made it!'],2:['Great job!','Well played!'],3:['Perfect run!','Flawless!']};
 const pick=a=>a[Math.random()*a.length|0];
-let P,S={st:'menu',lv:0,tm:0,deaths:0,best:Array(LV.length).fill(0),sr:Array(LV.length).fill(0),un:1,u2:1,c2:false,sh:0,character:'classic',background:'meadow',theme:'system',homeColor:'default'},T=[],PL=[],CO=[],H0={},PT=[],FW=[],GB=[],keys={l:0,r:0,j:0},mute=false,K=1,hudRight=W-14,autoPauseTimer=0,pointerAway=false,mobileFullscreenOwned=false;
+let P,S={st:'menu',lv:0,tm:0,deaths:0,best:Array(LV.length).fill(0),sr:Array(LV.length).fill(0),un:1,u2:1,c2:false,d2:0,sh:0,character:'classic',background:'meadow',theme:'system',homeColor:'default'},T=[],PL=[],CO=[],H0={},PT=[],FW=[],GB=[],keys={l:0,r:0,j:0},mute=false,K=1,hudRight=W-14,autoPauseTimer=0,pointerAway=false,mobileFullscreenOwned=false;
 const keyboardKeys={l:0,r:0,j:0},touchPointers=new Map();
 function syncKeys(){for(const k of ['l','r','j'])keys[k]=Boolean(keyboardKeys[k]||Array.from(touchPointers.values()).includes(k));
  if(typeof padEl!=='undefined')padEl.querySelectorAll('button[data-k]').forEach(b=>b.classList.toggle('down',Boolean(keys[b.dataset.k])))}
@@ -1918,7 +1955,7 @@ function canvasKey(e){
 function setTouchInput(id,k){touchPointers.set(id,k);syncKeys()}
 function releaseTouchInput(id){touchPointers.delete(id);syncKeys()}
 function resetInputs(){keyboardKeys.l=keyboardKeys.r=keyboardKeys.j=0;touchPointers.clear();syncKeys()}
-try{const d=JSON.parse(localStorage.getItem('gc1')||'null');if(d){S.best=d.b||S.best;S.un=d.u||1;S.u2=d.u2||1;S.c2=!!d.c2;S.sr=d.s||S.sr;S.character=d.c||S.character;S.background=d.bg||S.background;S.theme=d.th||S.theme;S.homeColor=d.hc||S.homeColor;mute=!!d.m}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem('gc1')||'null');if(d){S.best=d.b||S.best;S.un=d.u||1;S.u2=d.u2||1;S.c2=!!d.c2;S.d2=d.d2===-1||d.d2===1?d.d2:0;S.sr=d.s||S.sr;S.character=d.c||S.character;S.background=d.bg||S.background;S.theme=d.th||S.theme;S.homeColor=d.hc||S.homeColor;mute=!!d.m}}catch(e){}
 S.best=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.best[i])?S.best[i]:0);
 S.sr=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.sr[i])?S.sr[i]:0);
 const chapterOne=CHAPTERS[0],chapterTwo=CHAPTERS[1],chapterTwoLength=chapterTwo.end-chapterTwo.start;
@@ -1951,7 +1988,7 @@ function applyHomeColor(){
  ov.style.setProperty('--home-ink',luminance<.42?'#f5f7fa':'#1d2b36');
 }
 applyTheme();
-const save=()=>{try{localStorage.setItem('gc1',JSON.stringify({b:S.best,u:S.un,u2:S.u2,c2:S.c2,s:S.sr,m:mute,c:S.character,bg:S.background,th:S.theme,hc:S.homeColor}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('gc1',JSON.stringify({b:S.best,u:S.un,u2:S.u2,c2:S.c2,d2:S.d2,s:S.sr,m:mute,c:S.character,bg:S.background,th:S.theme,hc:S.homeColor}))}catch(e){}};
 const total=()=>S.best.reduce((a,b)=>a+b,0);
 const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 /* ---------- sound ---------- */
@@ -1966,10 +2003,24 @@ const burst=(x,y,n,c,sp)=>{for(let i=0;i<n;i++)PT.push({x,y,vx:(Math.random()-.5
 const popTxt=(x,y,tx)=>PT.push({x,y,vx:0,vy:-.8,l:40,tx});
 function stepFx(){for(const p of PT){p.x+=p.vx;p.y+=p.vy;if(!p.tx)p.vy+=.15;p.l--}PT=PT.filter(p=>p.l>0);if(S.sh>0)S.sh*=.88}
 function start(i,pv){
- const d=LV[i];S.lv=i;S.c2=i>=CHAPTERS[1].start;save();S.st=pv?'prev':'play';S.tm=300;PT=[];FW=[];GB=[];S.sh=0;S.door=0;S.returnRun=false;S.donkey=null;S.pitFall=false;resetInputs();fsB.hidden=false;document.body.classList.add('mobile-game');requestMobilePlayMode();
+ const d=LV[i],waveOffset=i-CHAPTERS[1].start-10;
+ const baseScale=waveOffset>=0&&i<CHAPTERS[1].end-10?CHAPTER_TWO_DIFFICULTY_WAVE[waveOffset%CHAPTER_TWO_DIFFICULTY_WAVE.length]:1;
+ const adaptiveScale=S.d2===1?1.08:S.d2===-1?0.92:1;
+ const difficultyScale=Math.max(.85,Math.min(1.18,baseScale*adaptiveScale));
+ S.lv=i;S.c2=i>=CHAPTERS[1].start;save();S.st=pv?'prev':'play';S.tm=300;PT=[];FW=[];GB=[];S.sh=0;S.door=0;S.returnRun=false;S.donkey=null;S.pitFall=false;resetInputs();fsB.hidden=false;document.body.classList.add('mobile-game');requestMobilePlayMode();
  P={x:40,y:G-26,w:16,h:26,vx:0,vy:0,on:true,f:1,ph:0,jp:0,jb:0,coy:0};
  PL=d.p.map(a=>({x:a[0],y:a[1],w:a[2],h:a[3],cr:a[4],tm:0,fall:0,vy:0}));
- T=d.t.map(t=>Object.assign({},t,t.k=='saw'?{cx:t.x1,d:1}:{},t.k=='goose'?{cx:t.x1,d:1}:{},t.k=='vent'?{phase:t.phase||0,active:false,warning:false}:{},t.k=='drop'?{y:40,vy:0,s:0}:{},t.k=='pop'?{up:0}:{},t.k=='monster'?{timer:t.delay||90,attackIndex:0,attack:'stomp',dir:1,warning:false,active:false,attackLeft:0}:{},t.k=='blade'?{cx:t.x1,d:1,angle:0}:{},t.k=='pit'?{cx:t.x1,d:1,phase:t.phase||0,open:false,warning:false}:{},t.k=='loop'?{angle:0}:{},t.k=='bird'?{cx:t.x1,d:1,timer:t.delay||90,bombs:[]}:{},t.k=='wolf'?{cx:t.x,timer:t.delay||90,warning:false,lungeLeft:0,pounced:false}:{},t.k=='ghost'?{cx:t.x,timer:t.delay||90,warning:false,active:false,attackLeft:0}:{}));
+ T=d.t.map(t=>{
+  const trap=Object.assign({},t,t.k=='saw'?{cx:t.x1,d:1}:{},t.k=='goose'?{cx:t.x1,d:1}:{},t.k=='vent'?{phase:t.phase||0,active:false,warning:false}:{},t.k=='drop'?{y:40,vy:0,s:0}:{},t.k=='pop'?{up:0}:{},t.k=='monster'?{timer:t.delay||90,attackIndex:0,attack:'stomp',dir:1,warning:false,active:false,attackLeft:0}:{},t.k=='blade'?{cx:t.x1,d:1,angle:0}:{},t.k=='pit'?{cx:t.x1,d:1,phase:t.phase||0,open:false,warning:false}:{},t.k=='loop'?{angle:0}:{},t.k=='bird'?{cx:t.x1,d:1,timer:t.delay||90,bombs:[]}:{},t.k=='wolf'?{cx:t.x,timer:t.delay||90,warning:false,lungeLeft:0,pounced:false}:{},t.k=='ghost'?{cx:t.x,timer:t.delay||90,warning:false,active:false,attackLeft:0}:{});
+  if(i>=CHAPTERS[1].start){
+   if(typeof trap.s==='number')trap.s*=difficultyScale;
+   if(typeof trap.spin==='number')trap.spin*=difficultyScale;
+   if(typeof trap.period==='number')trap.period/=difficultyScale;
+   if(typeof trap.on==='number')trap.on*=difficultyScale;
+   if(typeof trap.delay==='number')trap.delay/=difficultyScale;
+  }
+  return trap;
+ });
  CO=d.c.map(c=>({x:c[0],y:c[1],got:0}));H0=d;
  ov.classList.remove('on');skipB.hidden=!pv;
 }
@@ -2132,15 +2183,21 @@ function face(m){
 const confetti=()=>'<div class="conf">'+Array.from({length:18},(_,i)=>`<i style="left:${(i*37+8)%96}%;background:${['#f4b400','#e4572e','#2e9e6b','#5cc8ff','#c06bff'][i%5]};animation-delay:${(i%7)*.25}s"></i>`).join('')+'</div>';
 function win(){
  S.st='win';const n=CO.filter(c=>c.got).length,last=S.lv==LV.length-1;
+ const attempts=S.deaths+1;
  const chapterComplete=CHAPTERS.find(chapter=>chapter.end-1===S.lv&&chapter.end<LV.length);
  const completionText=last?'You made it home before dawn! All '+LV.length+' levels cleared.':chapterComplete?chapterComplete.title+' complete! Chapter 2 Level 1 is ready to play.':'Level '+(S.lv+1)+' complete. '+pick(WT[1+(n>=2?1:0)+(n>=3?1:0)]);
  const sn=1+(n>=2?1:0)+(n>=3?1:0);
  S.best[S.lv]=Math.max(S.best[S.lv],n);S.sr[S.lv]=Math.max(S.sr[S.lv],sn);
  if(S.lv<CHAPTERS[0].end)S.un=Math.max(S.un,Math.min(CHAPTERS[0].end,S.lv+2));
- else S.u2=Math.max(S.u2,Math.min(CHAPTERS[1].end-CHAPTERS[1].start,S.lv-CHAPTERS[1].start+2));
+ else{
+  S.u2=Math.max(S.u2,Math.min(CHAPTERS[1].end-CHAPTERS[1].start,S.lv-CHAPTERS[1].start+2));
+  if(attempts>40)S.d2=-1;
+  else if(attempts<40)S.d2=1;
+ }
+ const adaptiveNotice=S.lv>=CHAPTERS[1].start?`<small>Cleared in ${attempts} ${attempts===1?'try':'tries'}. ${attempts>40?'The next level will be a little easier.':attempts<40?'The next level will be a little tougher.':'The next level keeps its current challenge.'}</small>`:'';
  save();SFX.win();
  const stars=[1,2,3].map(i=>`<span class="st${i<=sn?' on':''}">★</span>`).join('');
- show(`<div class="stage happy">${face('happy')}${confetti()}</div><div class="cbody"><h2>Congratulations!</h2><p>${completionText}</p><div class="badge">${stars}</div><p>Coins collected: <b>${n}/${CO.length}</b> &nbsp; Total coins: <b>${total()}</b></p><small>Stars: finish the level, collect 2 coins, collect all 3 coins.</small><div class="nav"><button data-a="menu">Exit</button><button data-a="again">Retry</button><button data-a="next"${last?' disabled':''}>Next Level</button></div></div>`,'two');
+ show(`<div class="stage happy">${face('happy')}${confetti()}</div><div class="cbody"><h2>Congratulations!</h2><p>${completionText}</p><div class="badge">${stars}</div><p>Coins collected: <b>${n}/${CO.length}</b> &nbsp; Total coins: <b>${total()}</b></p><small>Stars: finish the level, collect 2 coins, collect all 3 coins.</small>${adaptiveNotice}<div class="nav"><button data-a="menu">Exit</button><button data-a="again">Retry</button><button data-a="next"${last?' disabled':''}>Next Level</button></div></div>`,'two');
 }
 function lose(){
  S.st='lose';SFX.lose();
@@ -2178,6 +2235,7 @@ let settingsOpen=false;
 function homeScreen(){
  S.st='menu';endMobilePlayMode();
  applyHomeColor();
+ const oldHomeCard=ov.classList.contains('home-view')?ov.querySelector('.card'):null,keepHomeScroll=oldHomeCard?oldHomeCard.scrollTop:0;
  const oldSheet=ov.querySelector('.settings-sheet'),keepScroll=oldSheet?oldSheet.scrollTop:0,keepOpen=Boolean(oldSheet&&settingsOpen);
  const hero=HEROES.find(item=>item.id===S.character)||HEROES[0];
  const scene=SCENES.find(item=>item.id===S.background)||SCENES[0];
@@ -2203,6 +2261,7 @@ function homeScreen(){
  chapterHost.className='home-chapter-list';
  chapterHost.innerHTML=`${chapterCards}<section class="home-continue"><div><p class="home-eyebrow">READY WHEN YOU ARE</p><h3>${continueLabel}</h3><p>${completed} of ${LV.length} levels completed · ${percent}% overall</p></div><button class="primary" data-a="continue">${completed===LV.length?'Play again':'Continue adventure'}</button></section>`;
  const homeCard=ov.querySelector('.card'),continueButton=ov.querySelector('.home-continue .primary');
+ homeCard.scrollTop=keepHomeScroll;
  const updateContinuePosition=()=>continueButton.classList.toggle('is-floating',homeCard.scrollTop<=8);
  updateContinuePosition();
  homeCard.addEventListener('scroll',updateContinuePosition,{passive:true});
