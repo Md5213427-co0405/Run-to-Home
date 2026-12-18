@@ -333,7 +333,8 @@ small {
   padding: clamp(16px, 3vw, 30px);
   gap: 16px;
   align-items: stretch;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   border: 1px solid rgba(128, 145, 160, 0.35);
   border-radius: 24px;
   background: var(--panel);
@@ -1110,7 +1111,7 @@ small {
 #ov.home-view .card::before {
   position: absolute;
   top: -150px;
-  right: -80px;
+  right: 0;
   z-index: -1;
   width: 380px;
   height: 380px;
