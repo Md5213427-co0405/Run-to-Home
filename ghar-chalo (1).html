@@ -40,6 +40,7 @@
 html {
   width: 100%;
   height: 100%;
+  overflow-x: hidden;
   scroll-padding-top: env(safe-area-inset-top, 0px);
   overscroll-behavior: none;
 }
@@ -53,6 +54,7 @@ html {
 body {
   margin: 0;
   width: 100%;
+  max-width: 100%;
   height: 100%;
   min-height: 100svh;
   overflow: hidden;
@@ -65,10 +67,13 @@ body {
 #app {
   position: relative;
   width: 100%;
+  max-width: 100vw;
+  min-width: 0;
   height: 100vh;
   height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 h1,
@@ -150,14 +155,17 @@ button:disabled {
 #wrap {
   position: relative;
   width: 100%;
+  max-width: 100%;
   flex: 1;
   min-height: 0;
+  min-width: 0;
   overflow: hidden;
 }
 
 canvas {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: 100%;
   border-radius: 0;
   background: #b9dfe8;
@@ -289,6 +297,7 @@ small {
   position: fixed;
   inset: 0;
   z-index: 10;
+  max-width: 100vw;
   display: none;
   align-items: center;
   justify-content: center;
@@ -296,6 +305,7 @@ small {
   background: rgba(10, 16, 22, 0.74);
   color: #fff;
   text-align: center;
+  overflow-x: hidden;
   backdrop-filter: blur(3px);
 }
 
@@ -1703,7 +1713,7 @@ small {
 <button id="rotate" type="button">Tap to start in landscape. If your phone does not rotate automatically, turn it sideways.</button>
 <script>
 const cv=document.getElementById('c'),cx=cv.getContext('2d'),ov=document.getElementById('ov'),skipB=document.getElementById('skip'),wrap=document.getElementById('wrap'),ctl=document.getElementById('ctl'),sndB=document.getElementById('snd'),padEl=document.getElementById('pad'),rotateB=document.getElementById('rotate'),fsB=document.getElementById('fs');
-const W=800,H=450,G=335,F='"Lilita One","Trebuchet MS",sans-serif',coarsePointer=matchMedia('(pointer: coarse)');
+const W=800,H=450,G=335,RETURN_HOME_X=64,F='"Lilita One","Trebuchet MS",sans-serif',coarsePointer=matchMedia('(pointer: coarse)');
 const g=(x,w)=>[x,G,w,H-G];
 const LV=[
 {p:[g(0,800)],t:[{k:'spike',x:300,w:40},{k:'spike',x:520,w:40}],c:[[320,285],[420,335],[540,285]],home:740},
@@ -1820,6 +1830,7 @@ const LV=[
 const NAMES={spike:'Spikes',pop:'Hidden spikes',saw:'Saw',drop:'Falling block',goose:'HONKING GOOSE',vent:'Steam vent',monster:'GIANT MONSTER',blade:'Spinning blade',pit:'Moving pit',loop:'Magic jalebi',bird:'BOMBER BIRD',wolf:'WILD WOLF',ghost:'NIGHT GHOST'};
 const MONSTER_ATTACKS=['stomp','punch','kick'];
 const TIPS={spike:'Jump before you reach the spikes, then land on the clear ground beyond them.',saw:'Watch its back-and-forth path. Let it move away, then jump over it.',drop:'It falls when you get close. Stop at a safe distance, wait for it to land, then jump over the block.',pop:'Hidden spikes rise when you get near. Give them time to pop up, then jump across.',goose:'The goose patrols the path. Time your jump as it approaches and land beyond it.',vent:'The vent cycles on and off. Wait for the steam to stop, then cross, or jump over it while it is active.',monster:'Watch for its attack warning. Jump as the stomp, punch, or kick begins, then cross while it recovers.',blade:'The blade spins and patrols. Watch its position, wait for a clear opening, then jump past its teeth.',pit:'The moving pit opens and gives a warning. Jump across to solid ground; wait if it is already open.',loop:'This glowing jalebi sends you back to START if touched. Jump cleanly over its ring.',bird:'Watch the red shadow on the ground. Move out of the target area before the bomb lands, or jump over the blast.',bomb:'Move away from the bomb shadow as soon as it appears; do not wait underneath it.',wolf:'The wolf telegraphs its pounce. Save your jump for the WOLF POUNCE! warning and keep moving.',ghost:'The ghost warns before swooping. Jump when it turns bright and keep moving until it passes.',fall:'Mind the gap. Jump from the platform edge and aim for solid ground on the other side.',donkey:'The donkey chases from behind. Keep moving, jump over the traps, reach home, then run back to START!'};
+TIPS.donkey='Reach the HOME at the right, then follow the dotted RETURN HOME house back to START. When it becomes HOME, keep running left into the entrance to win.';
 const LEVEL_NAMES=['First Steps','Gap Crossing','Saw Alley','Falling Blocks','Crumbling Trail','Double Trouble','Goose Crossing','Steam Meadow','Saw Bridge','Boiler Room','Tricky Crossing','Home Stretch','Stairway Snack Run','Copycat Canyon','Wobble-Step Way','Goose Toll Booth','Switchback Stairs','Steam & Saw Shuffle','Final Trap Remix','The Donkey Dash','Giant Footpath','Palm-Swipe Bridge','Heel-Toe Dash','Fist & Fire','Kickback Canyon','Three-Strike Alley','Safe-Step Arena','Colossus Switchback','Double Giant Gauntlet','The Colossus Run','Steel Spinner','Shifting Sinkhole','Jalebi Return','Groundbreaker','Twisted Trail','Twin Sinkholes','Metal Maze','Gyro Garden','Deep Drop Dash','Last Orbit','Meadow Mix-Up','Jalebi Junction','Blade Bridge','Monster Boiler','Sawtooth Crossing','Pitfall Forge','Steam-and-Shadow','Gearstorm Run','Two Giants, One Road','Grand Trap Gauntlet','Quiet Meadow','Saw Swing','Falling Leaves','Goose Garden','Steam Puff','Sunny Crossing','Gentle Spin','Homeward Trail','Garden Gate','Soft Landing','Breezy Bridge','Rolling Boardwalk','Friendly Giant','Spinner Meadow','Open-Air Pit','Goose and Saw','Steady Steps','Easy Crossing','Final Stroll','Homecoming','Tiny Meadow','Rolling Acorn','Falling Foliage','Goose Lane','Quiet Sinkhole','Whirling Meadow','Gentle Giant','Jalebi Shortcut','Twin Saws','Windmill Breeze','Sunny Meadow Hop','Warm Drop Run','Saw and Spinner','Double Hop','Friendly Giant Yard','Looping Garden','Moving Goose','Spinner Breeze','Goose and Pit','Steam and Saw','Monster Meadow','Rockfall Garden','Jalebi and Spinner','Pit and Saw','Hidden Giant','Goose Steam Run','Tame Pitfall','Giant and Saw','Jalebi Steam','Grand Homecoming'];
 LEVEL_NAMES.push('Moonrise Meadow','Bombs Away','Wolf at Your Heels','Owl Overhead','Nightfall Run','Last Light','Ghostly Garden','Haunted Homeward Trail','Moonlit Dash','Home Before Dawn');
 LEVEL_NAMES.push('Moonlit Spikes','Bomb Trail','Goose at Dusk','Sawtooth Moon','Falling Stars','Steam Signals','Pop-Up Path','Shifting Moonpit','Jalebi Glow','Gentle Giant After Dark','Wolf and Warning','Ghostly Saw','Bombs and Blocks','Goose Guard','Steam Over the Gap','Twin Moon Saws','Ghost Lane','Birdsong and Steam','Goose and Gravel','Blade in the Moonlight','Wolf at the Vent','Bombs over the Pit','Ghost and Spikes','Goose, Block, Go','Steam Spinner','Jalebi Shortcut at Night','Giant and Grinder','Bird and Goose','Haunted Crossing','Wolf on the Boardwalk','Birds-eye Blade','Ghostly Goose Chase','Two Moving Pits','Vent and Spike','Wolf and Falling Block','Pop-Up Blade Path','Bombs and Blades','Ghostly Steam','Giant over the Pit','Dawn Patrol');
@@ -1888,6 +1899,8 @@ CHAPTER_TWO_EXTRA_LEVELS.forEach((level,index)=>{
           :{k,x};
  level.t.push(extra);
 });
+const CHAPTER_TWO_RETURN_LEVELS=[3,13,33];
+CHAPTER_TWO_RETURN_LEVELS.forEach(index=>CHAPTER_TWO_EXTRA_LEVELS[index].chase=true);
 LEVEL_NAMES.push('Dawn Patrol: Bomb Run','The Wolf and the Gap','Ghostlight Crossing','Owl Flight','Sawtooth Sunrise','Steam Before Dawn','Wild Goose Chase','Haunted Switchback','The Last Night Run','First Light Finale');
 const CHAPTER_TWO_FINAL_LEVELS=[
  {p:[g(0,800)],t:[{k:'bird',x1:160,x2:650,y:72,s:1.05,period:155,delay:112},{k:'spike',x:470,w:38}],c:[[120,315],[365,285],[700,315]],home:765,night:true},
@@ -2007,7 +2020,7 @@ function start(i,pv){
  const baseScale=waveOffset>=0&&i<CHAPTERS[1].end-10?CHAPTER_TWO_DIFFICULTY_WAVE[waveOffset%CHAPTER_TWO_DIFFICULTY_WAVE.length]:1;
  const adaptiveScale=S.d2===1?1.08:S.d2===-1?0.92:1;
  const difficultyScale=Math.max(.85,Math.min(1.18,baseScale*adaptiveScale));
- S.lv=i;S.c2=i>=CHAPTERS[1].start;save();S.st=pv?'prev':'play';S.tm=300;PT=[];FW=[];GB=[];S.sh=0;S.door=0;S.returnRun=false;S.donkey=null;S.pitFall=false;resetInputs();fsB.hidden=false;document.body.classList.add('mobile-game');requestMobilePlayMode();
+ S.lv=i;S.c2=i>=CHAPTERS[1].start;save();S.st=pv?'prev':'play';S.tm=300;PT=[];FW=[];GB=[];S.sh=0;S.door=0;S.returnRun=false;S.returnHomeReached=false;S.returnHomeReveal=0;S.donkey=null;S.pitFall=false;resetInputs();fsB.hidden=false;document.body.classList.add('mobile-game');requestMobilePlayMode();
  P={x:40,y:G-26,w:16,h:26,vx:0,vy:0,on:true,f:1,ph:0,jp:0,jb:0,coy:0};
  PL=d.p.map(a=>({x:a[0],y:a[1],w:a[2],h:a[3],cr:a[4],tm:0,fall:0,vy:0}));
  T=d.t.map(t=>{
@@ -2060,6 +2073,7 @@ function update(){
   return;
  }
  if(S.st!='play')return;
+ if(S.returnHomeReveal>0)S.returnHomeReveal--;
  for(const t of T)if(t.k=='pit'){
   t.cx+=t.s*t.d;if(t.cx>t.x2){t.cx=t.x2;t.d=-1}if(t.cx<t.x1){t.cx=t.x1;t.d=1}
   t.phase=(t.phase+1)%t.period;t.open=t.phase<t.on;t.warning=!t.open&&t.phase>=t.period-28;
@@ -2156,9 +2170,12 @@ function update(){
  }
  for(const c of CO)if(!c.got&&Math.hypot(P.x+8-c.x,P.y+13-c.y)<20){c.got=1;SFX.coin();burst(c.x,c.y,10,'#f4b400',3);popTxt(c.x,c.y-12,'+1')}
  if(H0.chase&&!S.returnRun&&Math.abs(P.x+8-H0.home)<18&&P.y+P.h>G-50&&P.y<G){
-  S.returnRun=true;P.x=H0.home-34;P.y=G-P.h;P.vx=0;P.vy=0;P.on=true;P.f=-1;resetInputs();S.donkey={x:P.x+42,wait:24};popTxt(P.x+8,G-72,'HOME! NOW RUN BACK!');return;
+  S.returnRun=true;P.x=H0.home-34;P.y=G-P.h;P.vx=0;P.vy=0;P.on=true;P.f=-1;resetInputs();S.donkey={x:P.x+42,wait:24};popTxt(P.x+8,G-72,'HOME! FIND THE HOUSE AT START!');return;
  }
- if(S.returnRun&&P.x<=44&&P.y+P.h>G-50&&P.y<G)return beginWin();
+ if(S.returnRun&&!S.returnHomeReached&&P.x<=RETURN_HOME_X+24&&P.y+P.h>G-50&&P.y<G){
+  S.returnHomeReached=true;S.returnHomeReveal=24;popTxt(RETURN_HOME_X,G-76,'HOME RESTORED! KEEP RUNNING LEFT!');return;
+ }
+ if(S.returnRun&&S.returnHomeReached&&S.returnHomeReveal<=0&&P.x<=24&&P.y+P.h>G-50&&P.y<G)return beginWin();
  if(!H0.chase&&Math.abs(P.x+8-H0.home)<18&&P.y+P.h>G-50&&P.y<G)beginWin();
 }
 function go(){S.st='play';skipB.hidden=true}
@@ -2172,8 +2189,9 @@ function launchFirework(x,y){
 function beginWin(){
  if(S.st!='play')return;
  S.st='celebrate';S.tm=150;S.door=0;FW=[];
- launchFirework(H0.home,G-75);
- launchFirework(H0.home-24,G-125);
+ const goalX=S.returnRun?RETURN_HOME_X:H0.home;
+ launchFirework(goalX,G-75);
+ launchFirework(goalX-24,G-125);
 }
 /* ---------- characters for result screens ---------- */
 function face(m){
@@ -2622,9 +2640,11 @@ function bg(){
   }
  }
 }
-function drawHome(){
- const hx=H0.home,top=G-58;
- cx.save();cx.translate(0,Math.sin(Date.now()/280)*3);
+function drawHomeAt(hx,duplicate=false){
+ const top=G-58;
+ cx.save();
+ if(duplicate){cx.globalAlpha=.72;cx.setLineDash([6,5])}
+ cx.translate(0,Math.sin(Date.now()/280)*3);
  cx.fillStyle='#f0c98e';cx.strokeStyle='#553b46';cx.lineWidth=3;
  cx.fillRect(hx-34,top+18,68,40);cx.strokeRect(hx-34,top+18,68,40);
  cx.fillStyle='#7b4fa3';cx.beginPath();cx.moveTo(hx-42,top+20);cx.lineTo(hx,top-5);cx.lineTo(hx+42,top+20);cx.closePath();cx.fill();cx.stroke();
@@ -2636,11 +2656,16 @@ function drawHome(){
  cx.beginPath();cx.moveTo(hx-14,G-34);cx.lineTo(freeX,G-34);cx.lineTo(freeX,G);cx.lineTo(hx-14,G);cx.closePath();cx.fill();cx.stroke();
  cx.strokeStyle='rgba(255,255,255,.9)';cx.beginPath();cx.moveTo(hx-11,G-31);cx.lineTo(freeX-2,G-31);cx.lineTo(freeX-2,G-4);cx.stroke();
  cx.fillStyle='#f4b400';cx.beginPath();cx.arc(freeX-4,G-18,1.8,0,Math.PI*2);cx.fill();
- cx.fillStyle='#1d2b36';cx.font='14px '+F;cx.textAlign='center';cx.fillText('HOME',hx,G+20);
- cx.fillStyle='#e4572e';cx.font='bold 15px '+F;cx.fillText('GOAL',hx,top-23);
- cx.beginPath();cx.moveTo(hx-7,top-18);cx.lineTo(hx+7,top-18);cx.lineTo(hx,top-7);cx.closePath();cx.fill();
+ cx.fillStyle=duplicate?'#315267':'#1d2b36';cx.font='bold 13px '+F;cx.textAlign='center';cx.fillText(duplicate?'RETURN HOME':'HOME',hx,G+20);
+ if(duplicate){
+  cx.fillStyle='#5cc8ff';cx.font='bold 14px '+F;cx.fillText('←',hx,top-18);
+ }else{
+  cx.fillStyle='#e4572e';cx.font='bold 15px '+F;cx.fillText('GOAL',hx,top-23);
+  cx.beginPath();cx.moveTo(hx-7,top-18);cx.lineTo(hx+7,top-18);cx.lineTo(hx,top-7);cx.closePath();cx.fill();
+ }
  cx.restore();
 }
+function drawHome(){drawHomeAt(S.returnRun?RETURN_HOME_X:H0.home,S.returnRun&&!S.returnHomeReached)}
 function draw(){
  cx.setTransform(K,0,0,cv.height/H,0,0);cx.clearRect(0,0,W,H);
  bg();
@@ -2680,13 +2705,13 @@ function draw(){
   cx.setLineDash([]);
   cx.fillStyle='rgba(29,43,54,.92)';cx.fillRect(200,40,400,58);cx.fillStyle='#fff';cx.font='22px '+F;cx.textAlign='center';
   cx.font='18px '+F;
-  cx.fillText(H0.chase?'Reach HOME, then sprint back to START!':'Move RIGHT + jump to reach HOME and win!',W/2,68);
+  cx.fillText(H0.chase?'Reach HOME, then find the dashed house at START!':'Move RIGHT + jump to reach HOME and win!',W/2,68);
   cx.fillStyle='#e4572e';cx.fillRect(210,78,380*S.tm/300,10);
  }
  const activeChapter=chapterForLevel(S.lv),chapterLevel=S.lv-activeChapter.start+1,hudColor=H0.night&&P.x>H0.home*.55?'#fff':'#1d2b36';
  cx.fillStyle=hudColor;cx.font='20px '+F;cx.textAlign='center';cx.fillText('CHAPTER '+activeChapter.number+' · '+chapterLevel+'/'+(activeChapter.end-activeChapter.start),W/2,28);
  cx.textAlign='right';cx.fillText('Coins '+CO.filter(c=>c.got).length+'/'+CO.length+'   Tries '+(S.deaths+1),hudRight,28);
- if(S.returnRun){cx.textAlign='center';cx.fillStyle='#e4572e';cx.font='18px '+F;cx.fillText('DONKEY ALERT! RUN LEFT TO START!',W/2,54)}
+ if(S.returnRun){cx.textAlign='center';cx.fillStyle='#e4572e';cx.font='16px '+F;cx.fillText(S.returnHomeReached?'HOME RESTORED! RUN LEFT INTO THE DOOR!':'DONKEY ALERT! FOLLOW THE DOTTED HOME LEFT!',W/2,54)}
  if(S.st=='dead'){cx.fillStyle='rgba(228,87,46,.22)';cx.fillRect(0,0,W,H)}
  for(const p of FW){cx.globalAlpha=Math.min(1,p.l/18);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fill()}
  cx.globalAlpha=1;
