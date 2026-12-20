@@ -2204,23 +2204,6 @@ small {
   color: #e2e8f0;
 }
 
-.ad-revive-btn {
-  width: 100%;
-  margin-top: 6px;
-  padding: 8px 14px;
-  border: 2px solid #f4b400;
-  border-radius: 10px;
-  background: linear-gradient(180deg, rgba(244, 180, 0, 0.22), rgba(244, 180, 0, 0.08));
-  color: #ffd166;
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.ad-revive-btn:hover:not(:disabled) {
-  background: #f4b400;
-  color: #1d2b36;
-}
-
 .chapter-tile {
   display: grid;
   min-width: 0;
@@ -3044,7 +3027,7 @@ const CHAPTER_TWO_LAST_LEVELS=CHAPTER_TWO_FINAL_LEVEL_INFO.map((level,levelIndex
 });
 LEVEL_NAMES.push(...CHAPTER_TWO_FINAL_LEVEL_INFO.map(level=>level.name));
 LV.push(...CHAPTER_TWO_LAST_LEVELS);
-// Chapter 3: 10 Timed "Rush Before Dawn" levels (L1-L3 easy, L4-L6 medium, L7-L10 hard!)
+// Chapter 3: 50 Timed "Rush Before Dawn" levels (gradually increasing difficulty!)
 const CHAPTER_THREE_INFO=[
  {name:'Morning Sprint',t:[{k:'spike',x:280,w:34},{k:'spike',x:540,w:34}]},
  {name:'Clockwork Meadow',t:[{k:'saw',x1:260,x2:380,r:16,s:1.2},{k:'spike',x:570,w:34}]},
@@ -3055,7 +3038,47 @@ const CHAPTER_THREE_INFO=[
  {name:'Giant Countdown',t:[{k:'spike',x:165,w:34},{k:'monster',x:410},{k:'flame',x:615,w:30,h:48,period:180,on:56,phase:110}]},
  {name:'Jalebi Speedrun',t:[{k:'crusher',x:185,w:30,h:44,period:190,on:44,phase:110},{k:'loop',x:370,y:G-28,r:21,spin:.06},{k:'blade',x1:530,x2:650,y:295,r:23,s:1.4,spin:.22}]},
  {name:'Wild Night Clock',t:[{k:'bird',x1:160,x2:620,y:74,s:1.15,period:155,delay:105},{k:'wolf',x:6,s:3.0,delay:115},{k:'pit',x1:330,x2:430,w:54,s:0.5,period:190,on:48,phase:115},{k:'spike',x:600,w:34}]},
- {name:'Dawn Final Rush',t:[{k:'ghost',x:2,s:3.1,delay:125},{k:'flame',x:200,w:28,h:48,period:180,on:52,phase:100},{k:'monster',x:430},{k:'blade',x1:590,x2:690,y:295,r:22,s:1.5,spin:.24}],night:true}
+ {name:'Dawn Final Rush',t:[{k:'ghost',x:2,s:3.1,delay:125},{k:'flame',x:200,w:28,h:48,period:180,on:52,phase:100},{k:'monster',x:430},{k:'blade',x1:590,x2:690,y:295,r:22,s:1.5,spin:.24}],night:true},
+ {name:'Taj Express Run',t:[{k:'spike',x:190,w:34},{k:'goose',x1:360,x2:480,s:1.25},{k:'saw',x1:580,x2:690,r:16,s:1.45}]},
+ {name:'Red Fort Dash',t:[{k:'drop',x:190,w:38,h:28},{k:'vent',x:385,w:34,h:48,period:195,on:50,phase:110},{k:'pop',x:600,w:36}]},
+ {name:'Qutub Tower Timer',t:[{k:'saw',x1:175,x2:285,r:16,s:1.4},{k:'pit',x1:390,x2:485,w:52,s:0.48,period:190,on:46,phase:120},{k:'drop',x:620,w:38,h:28}]},
+ {name:'Gateway Sprint',t:[{k:'spike',x:175,w:34},{k:'blade',x1:345,x2:465,y:295,r:23,s:1.4,spin:.22},{k:'vent',x:615,w:34,h:48,period:190,on:50,phase:125}]},
+ {name:'Jaipur Wind Dash',t:[{k:'goose',x1:175,x2:295,s:1.3},{k:'flame',x:420,w:30,h:48,period:185,on:52,phase:105},{k:'spike',x:625,w:34}]},
+ {name:'Kashmir Breeze Run',t:[{k:'pop',x:180,w:36},{k:'drop',x:355,w:38,h:28},{k:'crusher',x:555,w:30,h:44,period:185,on:44,phase:115}]},
+ {name:'Dubai Spire Rush',t:[{k:'saw',x1:170,x2:275,r:16,s:1.5},{k:'loop',x:405,y:G-28,r:20,spin:.065},{k:'blade',x1:565,x2:680,y:295,r:23,s:1.45,spin:.23}],night:true},
+ {name:'Paris Dusk Dash',t:[{k:'flame',x:180,w:30,h:48,period:180,on:50,phase:120},{k:'goose',x1:350,x2:470,s:1.35},{k:'pit',x1:575,x2:675,w:52,s:0.5,period:190,on:46,phase:105}],night:true},
+ {name:'Fuji Summit Timer',t:[{k:'spike',x:165,w:34},{k:'monster',x:395},{k:'saw',x1:590,x2:695,r:16,s:1.5}]},
+ {name:'Liberty Harbor Run',t:[{k:'crusher',x:175,w:30,h:44,period:185,on:44,phase:105},{k:'vent',x:365,w:34,h:48,period:185,on:48,phase:120},{k:'blade',x1:555,x2:675,y:295,r:23,s:1.5,spin:.24}],night:true},
+ {name:'Flame Corridor',t:[{k:'flame',x:170,w:30,h:48,period:175,on:50,phase:100},{k:'pop',x:340,w:36},{k:'flame',x:500,w:30,h:48,period:175,on:50,phase:45},{k:'spike',x:660,w:34}]},
+ {name:'Clockwork Pitfalls',t:[{k:'pit',x1:170,x2:265,w:52,s:0.5,period:185,on:46,phase:125},{k:'drop',x:395,w:38,h:28},{k:'pit',x1:535,x2:635,w:52,s:0.5,period:185,on:46,phase:60}]},
+ {name:'Twin Blade Clock',t:[{k:'blade',x1:165,x2:275,y:295,r:22,s:1.5,spin:.24},{k:'goose',x1:390,x2:485,s:1.4},{k:'blade',x1:580,x2:690,y:295,r:22,s:1.5,spin:.24}]},
+ {name:'Wolf & Flame Trial',t:[{k:'wolf',x:6,s:3.1,delay:110},{k:'flame',x:220,w:30,h:48,period:180,on:50,phase:115},{k:'saw',x1:410,x2:520,r:16,s:1.55},{k:'spike',x:655,w:34}],night:true},
+ {name:'Ghost & Crusher',t:[{k:'ghost',x:2,s:3.15,delay:115},{k:'crusher',x:210,w:30,h:44,period:180,on:44,phase:110},{k:'vent',x:410,w:34,h:48,period:180,on:48,phase:100},{k:'pop',x:625,w:36}],night:true},
+ {name:'Bomber Clock Run',t:[{k:'bird',x1:160,x2:630,y:72,s:1.2,period:150,delay:100},{k:'spike',x:230,w:34},{k:'loop',x:430,y:G-28,r:21,spin:.07},{k:'drop',x:625,w:38,h:28}],night:true},
+ {name:'Double Giant Rush',t:[{k:'monster',x:270},{k:'vent',x:460,w:34,h:48,period:180,on:48,phase:110},{k:'monster',x:620}]},
+ {name:'Midnight Blitz',t:[{k:'bird',x1:150,x2:640,y:70,s:1.25,period:148,delay:95},{k:'wolf',x:6,s:3.15,delay:115},{k:'flame',x:265,w:30,h:48,period:178,on:50,phase:100},{k:'blade',x1:510,x2:635,y:295,r:22,s:1.55,spin:.25}],night:true},
+ {name:'World Tour Gauntlet',t:[{k:'crusher',x:165,w:30,h:44,period:178,on:44,phase:115},{k:'pit',x1:305,x2:400,w:52,s:0.52,period:182,on:46,phase:105},{k:'monster',x:545},{k:'spike',x:695,w:32}],night:true},
+ {name:'Grand Dawn Marathon',t:[{k:'ghost',x:2,s:3.2,delay:120},{k:'bird',x1:160,x2:640,y:70,s:1.2,period:152,delay:105},{k:'flame',x:210,w:28,h:48,period:175,on:48,phase:100},{k:'monster',x:445},{k:'blade',x1:605,x2:705,y:295,r:22,s:1.6,spin:.26}],night:true},
+ {name:'Amber Spike Sprint',t:[{k:'spike',x:165,w:34},{k:'saw',x1:305,x2:425,r:16,s:1.58},{k:'vent',x:545,w:34,h:48,period:172,on:46,phase:110},{k:'pop',x:685,w:36}]},
+ {name:'Twin Vent Express',t:[{k:'vent',x:170,w:34,h:48,period:170,on:46,phase:95},{k:'goose',x1:320,x2:445,s:1.45},{k:'vent',x:555,w:34,h:48,period:170,on:46,phase:45},{k:'drop',x:685,w:38,h:28}]},
+ {name:'Rolling Saw Rush',t:[{k:'saw',x1:160,x2:265,r:16,s:1.62},{k:'drop',x:375,w:38,h:28},{k:'saw',x1:500,x2:610,r:16,s:1.65},{k:'spike',x:695,w:32}]},
+ {name:'Crimson Pit Clock',t:[{k:'pit',x1:160,x2:255,w:52,s:0.54,period:175,on:46,phase:115},{k:'flame',x:365,w:28,h:48,period:172,on:48,phase:90},{k:'pit',x1:505,x2:605,w:52,s:0.54,period:175,on:46,phase:50},{k:'pop',x:690,w:34}]},
+ {name:'Iron Crusher Alley',t:[{k:'crusher',x:165,w:30,h:44,period:170,on:44,phase:100},{k:'spike',x:310,w:34},{k:'crusher',x:450,w:30,h:44,period:170,on:44,phase:45},{k:'saw',x1:585,x2:695,r:16,s:1.62}]},
+ {name:'Loopback Timer',t:[{k:'loop',x:185,y:G-28,r:20,spin:.075},{k:'flame',x:320,w:28,h:48,period:170,on:46,phase:105},{k:'goose',x1:455,x2:565,s:1.48},{k:'blade',x1:620,x2:710,y:295,r:22,s:1.6,spin:.25}]},
+ {name:'Sky Bomber Dash',t:[{k:'bird',x1:150,x2:640,y:68,s:1.28,period:145,delay:90},{k:'pop',x:210,w:36},{k:'pit',x1:360,x2:455,w:52,s:0.54,period:174,on:46,phase:105},{k:'flame',x:595,w:28,h:48,period:170,on:46,phase:80}],night:true},
+ {name:'Silver Wolf Sprint',t:[{k:'wolf',x:6,s:3.2,delay:105},{k:'drop',x:195,w:38,h:28},{k:'saw',x1:340,x2:460,r:16,s:1.65},{k:'vent',x:580,w:34,h:48,period:168,on:46,phase:100}],night:true},
+ {name:'Phantom Spire Run',t:[{k:'ghost',x:2,s:3.22,delay:110},{k:'crusher',x:205,w:30,h:44,period:168,on:44,phase:95},{k:'loop',x:385,y:G-28,r:20,spin:.078},{k:'blade',x1:545,x2:675,y:295,r:22,s:1.62,spin:.26}],night:true},
+ {name:'Blazing Blade Lane',t:[{k:'flame',x:165,w:28,h:48,period:166,on:46,phase:95},{k:'blade',x1:305,x2:425,y:295,r:22,s:1.65,spin:.26},{k:'flame',x:535,w:28,h:48,period:166,on:46,phase:45},{k:'drop',x:675,w:38,h:28}],night:true},
+ {name:'Giant Gate Sprint',t:[{k:'spike',x:155,w:32},{k:'monster',x:355},{k:'pit',x1:525,x2:615,w:52,s:0.55,period:172,on:46,phase:110},{k:'spike',x:695,w:32}]},
+ {name:'Stormy Clockwork',t:[{k:'bird',x1:150,x2:650,y:66,s:1.3,period:142,delay:88},{k:'ghost',x:2,s:3.25,delay:108},{k:'vent',x:220,w:34,h:48,period:166,on:46,phase:95},{k:'saw',x1:390,x2:505,r:16,s:1.68},{k:'crusher',x:625,w:30,h:44,period:168,on:44,phase:80}],night:true},
+ {name:'Obsidian Hurdles',t:[{k:'pop',x:160,w:36},{k:'blade',x1:295,x2:405,y:295,r:22,s:1.68,spin:.27},{k:'pit',x1:510,x2:600,w:52,s:0.56,period:170,on:46,phase:95},{k:'flame',x:680,w:28,h:48,period:166,on:46,phase:60}],night:true},
+ {name:'Thunder Goose Chase',t:[{k:'wolf',x:6,s:3.25,delay:102},{k:'goose',x1:185,x2:305,s:1.52},{k:'monster',x:490},{k:'drop',x:675,w:38,h:28}],night:true},
+ {name:'Mirage Twin Traps',t:[{k:'crusher',x:160,w:30,h:44,period:166,on:44,phase:105},{k:'flame',x:300,w:28,h:48,period:164,on:46,phase:55},{k:'crusher',x:450,w:30,h:44,period:166,on:44,phase:40},{k:'blade',x1:585,x2:695,y:295,r:22,s:1.68,spin:.27}]},
+ {name:'Eclipse Bomber Blitz',t:[{k:'bird',x1:145,x2:655,y:66,s:1.32,period:138,delay:85},{k:'ghost',x:2,s:3.28,delay:102},{k:'spike',x:195,w:32},{k:'pit',x1:340,x2:435,w:52,s:0.56,period:168,on:46,phase:100},{k:'monster',x:610}],night:true},
+ {name:'Turbo Iron Corridor',t:[{k:'saw',x1:155,x2:260,r:16,s:1.72},{k:'vent',x:355,w:34,h:48,period:162,on:45,phase:90},{k:'saw',x1:480,x2:585,r:16,s:1.72},{k:'flame',x:675,w:28,h:48,period:162,on:46,phase:65}],night:true},
+ {name:'Nightfall Double Giant',t:[{k:'wolf',x:6,s:3.28,delay:100},{k:'monster',x:255},{k:'crusher',x:450,w:30,h:44,period:164,on:44,phase:100},{k:'monster',x:625}],night:true},
+ {name:'Solar Flare Gauntlet',t:[{k:'flame',x:155,w:28,h:48,period:160,on:45,phase:95},{k:'blade',x1:285,x2:395,y:295,r:22,s:1.72,spin:.28},{k:'loop',x:485,y:G-28,r:20,spin:.082},{k:'pit',x1:575,x2:665,w:52,s:0.58,period:166,on:46,phase:80},{k:'drop',x:705,w:36,h:28}],night:true},
+ {name:'Ultimate Dawn Sprint',t:[{k:'ghost',x:2,s:3.3,delay:98},{k:'bird',x1:145,x2:655,y:66,s:1.35,period:135,delay:82},{k:'flame',x:185,w:28,h:48,period:160,on:45,phase:92},{k:'monster',x:415},{k:'blade',x1:585,x2:695,y:295,r:22,s:1.75,spin:.28}],night:true}
 ];
 const CHAPTER_THREE_LEVELS=CHAPTER_THREE_INFO.map((item,idx)=>({
  p:[g(0,800)],
@@ -3063,8 +3086,8 @@ const CHAPTER_THREE_LEVELS=CHAPTER_THREE_INFO.map((item,idx)=>({
  c:[[120,315],[410,280],[700,315]],
  home:765,
  timed:true,
- night:Boolean(item.night||idx>=7),
- ch3Tier:idx<3?1:idx<6?2:3
+ night:Boolean(item.night||(idx>=7&&idx<10)),
+ ch3Tier:idx<3?1:idx<12?2:3
 }));
 LEVEL_NAMES.push(...CHAPTER_THREE_INFO.map(item=>item.name));
 LV.push(...CHAPTER_THREE_LEVELS);
@@ -3072,7 +3095,7 @@ TIPS.timeout='Time ran out! Keep sprinting forward and jump early to reach Home 
 const CHAPTERS=[
  {number:1,title:'Run Home',start:0,end:100,description:'A cheerful trail of traps, coins, and surprises.'},
  {number:2,title:'Midnight Wilds',start:100,end:200,description:'100 moonlit levels: outsmart the wilds, master the new traps, and survive the final gauntlet.'},
- {number:3,title:'Rush Before Dawn',start:200,end:210,description:'10 timed levels! Beat the countdown clock (with +10s bonus time) to reach Home!'}
+ {number:3,title:'Rush Before Dawn',start:200,end:250,description:'50 timed levels! Beat the countdown clock (with +10s bonus time) to reach Home!'}
 ];
 function chapterForLevel(levelIndex){return CHAPTERS.find(chapter=>levelIndex>=chapter.start&&levelIndex<chapter.end)||CHAPTERS[CHAPTERS.length-1]}
 function chapterUnlocked(chapter){return chapter.start===0||chapter.number===2||chapter.number===3||S.un>chapter.start}
@@ -3085,7 +3108,7 @@ function levelUnlocked(levelIndex){
 function isChapterComplete(chapter){return S.sr.slice(chapter.start,chapter.end).every(stars=>stars>0)}
 function chapterCompletionMessage(chapterOneComplete,chapterTwoComplete,chapterThreeComplete){
  if(chapterOneComplete&&chapterTwoComplete&&chapterThreeComplete)return'Wait for the new update!';
- if(chapterThreeComplete)return'All 10 Chapter 3 timed levels complete! Amazing speed!';
+ if(chapterThreeComplete)return'All 50 Chapter 3 timed levels complete! Amazing speed!';
  if(chapterOneComplete&&chapterTwoComplete)return'Chapters 1 & 2 cleared! Take on Chapter 3 Rush Before Dawn!';
  if(chapterOneComplete)return'Now you are ready to complete Chapter 2!';
  if(chapterTwoComplete)return'All 100 Chapter 2 levels complete! Now you are ready for Chapter 1!';
@@ -3154,7 +3177,17 @@ const ROADS=[
  {id:'airport',name:'Airport Runway',cost:80000,top:'#93c5fd',bottom:'#334155',desc:'Control tower, approach lights & soaring jet airplane!'},
  {id:'harbor',name:'Harbor Dock',cost:87000,top:'#38bdf8',bottom:'#1e3a5f',desc:'Shipping cranes, colorful cargo containers & sea dock.'},
  {id:'lavender',name:'Lavender Hills',cost:94000,top:'#e9d5ff',bottom:'#7e22ce',desc:'Rolling violet lavender fields & sunlit hillside cottage.'},
- {id:'space',name:'Galaxy Skyway',cost:100000,top:'#090a1f',bottom:'#312e81',desc:'Starfield, ringed planet, glowing nebula & zooming shuttle!'}
+ {id:'space',name:'Galaxy Skyway',cost:100000,top:'#090a1f',bottom:'#312e81',desc:'Starfield, ringed planet, glowing nebula & zooming shuttle!'},
+ {id:'tajmahal',name:'Taj Mahal · Agra',cost:110000,top:'#fde68a',bottom:'#fbcfe8',desc:'White marble domes, slender minarets & reflecting garden pool.'},
+ {id:'redfort',name:'Red Fort · Delhi',cost:122000,top:'#93c5fd',bottom:'#fca5a5',desc:'Grand red sandstone ramparts, domes & Indian Tricolor flag.'},
+ {id:'qutubminar',name:'Qutub Minar · Delhi',cost:135000,top:'#bae6fd',bottom:'#fed7aa',desc:'Soaring fluted victory tower, carved balconies & palms.'},
+ {id:'gateway',name:'Gateway of India',cost:150000,top:'#7dd3fc',bottom:'#fde68a',desc:'Mumbai triumphal arch beside the shimmering Arabian Sea.'},
+ {id:'hawamahal',name:'Hawa Mahal · Jaipur',cost:165000,top:'#fed7aa',bottom:'#f9a8d4',desc:'Pink honeycomb palace of winds & royal Jaipur skyline.'},
+ {id:'kashmir',name:'Kashmir Dal Lake',cost:180000,top:'#7dd3fc',bottom:'#d9f99d',desc:'Himalayan snow peaks, shikara boats & golden chinar trees.'},
+ {id:'burjkhalifa',name:'Burj Khalifa · Dubai',cost:200000,top:'#1e3a8a',bottom:'#f59e0b',desc:'World-tallest tapered spire gleaming above Dubai palms.'},
+ {id:'eiffel',name:'Eiffel Tower · Paris',cost:218000,top:'#312e81',bottom:'#f9a8d4',desc:'Glowing Parisian lattice tower & dusk boulevard lamps.'},
+ {id:'fuji',name:'Mount Fuji · Japan',cost:235000,top:'#bae6fd',bottom:'#fbcfe8',desc:'Snow-capped volcanic cone, red pagoda & tranquil lake.'},
+ {id:'statue',name:'Statue of Liberty',cost:250000,top:'#1e3a8a',bottom:'#60a5fa',desc:'NYC harbor icon with golden torch & glittering skyline.'}
 ];
 const roadById=id=>ROADS.find(r=>r.id===id)||ROADS[0];
 const isRoadUnlocked=id=>id==='road'||(Array.isArray(S.unlockedRoads)&&S.unlockedRoads.includes(id));
@@ -3179,7 +3212,7 @@ const HOME_COLORS=[
 ];
 const LT=['Oops! Try again','Ouch! That hurt','So close!','Not this time!','Whoops! Watch your step','Almost had it!'],WT={1:['Level cleared!','You made it!'],2:['Great job!','Well played!'],3:['Perfect run!','Flawless!']};
 const pick=a=>a[Math.random()*a.length|0];
-let P,S={st:'menu',lv:0,tm:0,deaths:0,revives:0,invuln:0,timeLeft:0,timeLimit:0,lastDeathX:40,best:Array(LV.length).fill(0),sr:Array(LV.length).fill(0),un:1,u2:1,u3:1,c2:false,d2:0,sh:0,wallet:0,diamonds:0,unlockedHeroes:['aarav'],unlockedRoads:['road'],character:'aarav',background:'sunset',road:'road',theme:'system',homeColor:'default',lastLv:null,lastWon:false},T=[],PL=[],CO=[],DM=[],H0={},PT=[],FW=[],GB=[],TRAFFIC=[],worldW=W,camX=0,playAge=0,coinStreak=0,coinStreakTimer=0,keys={l:0,r:0,j:0},mute=false,K=1,hudRight=W-14,autoPauseTimer=0,pointerAway=false,mobileFullscreenOwned=false;
+let P,S={st:'menu',lv:0,tm:0,deaths:0,revives:0,invuln:0,timeLeft:0,timeLimit:0,speedTimer:0,magnetTimer:0,timerFails:{},lastDeathX:40,best:Array(LV.length).fill(0),sr:Array(LV.length).fill(0),un:1,u2:1,u3:1,c2:false,d2:0,sh:0,wallet:0,diamonds:0,unlockedHeroes:['aarav'],unlockedRoads:['road'],character:'aarav',background:'sunset',road:'road',theme:'system',homeColor:'default',lastLv:null,lastWon:false},T=[],PL=[],CO=[],DM=[],PU=[],H0={},PT=[],FW=[],GB=[],TRAFFIC=[],worldW=W,camX=0,playAge=0,coinStreak=0,coinStreakTimer=0,keys={l:0,r:0,j:0},mute=false,K=1,hudRight=W-14,autoPauseTimer=0,pointerAway=false,mobileFullscreenOwned=false;
 const keyboardKeys={l:0,r:0,j:0},touchPointers=new Map();
 function syncKeys(){for(const k of ['l','r','j'])keys[k]=Boolean(keyboardKeys[k]||Array.from(touchPointers.values()).includes(k));
  if(typeof padEl!=='undefined')padEl.querySelectorAll('button[data-k]').forEach(b=>b.classList.toggle('down',Boolean(keys[b.dataset.k])))}
@@ -3202,7 +3235,7 @@ function canvasKey(e){
 function setTouchInput(id,k){touchPointers.set(id,k);syncKeys()}
 function releaseTouchInput(id){touchPointers.delete(id);syncKeys()}
 function resetInputs(){keyboardKeys.l=keyboardKeys.r=keyboardKeys.j=0;touchPointers.clear();syncKeys()}
-function applySave(raw){try{const d=JSON.parse(raw||'null');if(d){S.best=d.b||S.best;S.un=d.u||1;S.u2=d.u2||1;S.u3=d.u3||1;S.c2=!!d.c2;S.d2=d.d2===-1||d.d2===1?d.d2:0;S.sr=d.s||S.sr;S.character=d.c||S.character;S.background=d.bg||S.background;S.road=d.rd||'road';S.theme=d.th||S.theme;S.homeColor=d.hc||S.homeColor;mute=!!d.m;S.best=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.best[i])?S.best[i]:0);S.sr=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.sr[i])?S.sr[i]:0);S.wallet=Number.isFinite(d.wl)?Math.max(0,Math.floor(d.wl)):S.best.reduce((a,b)=>a+b,0);S.diamonds=Number.isFinite(d.dm)?Math.max(0,Math.floor(d.dm)):S.sr.reduce((a,b)=>a+b,0);S.unlockedHeroes=Array.isArray(d.uh)?Array.from(new Set(['aarav',...d.uh.filter(id=>HEROES.some(h=>h.id===id))])):['aarav'];S.unlockedRoads=Array.isArray(d.ur)?Array.from(new Set(['road',...d.ur.filter(id=>ROADS.some(r=>r.id===id))])):['road'];S.lastLv=Number.isFinite(d.ll)?Math.max(0,Math.min(LV.length-1,Math.floor(d.ll))):null;S.lastWon=!!d.lw}}catch(e){}}
+function applySave(raw){try{const d=JSON.parse(raw||'null');if(d){S.best=d.b||S.best;S.un=d.u||1;S.u2=d.u2||1;S.u3=d.u3||1;S.c2=!!d.c2;S.d2=d.d2===-1||d.d2===1?d.d2:0;S.sr=d.s||S.sr;S.character=d.c||S.character;S.background=d.bg||S.background;S.road=d.rd||'road';S.theme=d.th||S.theme;S.homeColor=d.hc||S.homeColor;mute=!!d.m;S.best=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.best[i])?S.best[i]:0);S.sr=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.sr[i])?S.sr[i]:0);S.wallet=Number.isFinite(d.wl)?Math.max(0,Math.floor(d.wl)):S.best.reduce((a,b)=>a+b,0);S.diamonds=Number.isFinite(d.dm)?Math.max(0,Math.floor(d.dm)):S.sr.reduce((a,b)=>a+b,0);S.unlockedHeroes=Array.isArray(d.uh)?Array.from(new Set(['aarav',...d.uh.filter(id=>HEROES.some(h=>h.id===id))])):['aarav'];S.unlockedRoads=Array.isArray(d.ur)?Array.from(new Set(['road',...d.ur.filter(id=>ROADS.some(r=>r.id===id))])):['road'];S.lastLv=Number.isFinite(d.ll)?Math.max(0,Math.min(LV.length-1,Math.floor(d.ll))):null;S.lastWon=!!d.lw;S.timerFails=d.tf&&typeof d.tf==='object'?d.tf:{}}}catch(e){}}
 try{applySave(localStorage.getItem('gc1'))}catch(e){}
 S.best=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.best[i])?S.best[i]:0);
 S.sr=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.sr[i])?S.sr[i]:0);
@@ -3244,7 +3277,7 @@ function applyHomeColor(){
  ov.style.setProperty('--home-ink',luminance<.42?'#f5f7fa':'#1d2b36');
 }
 applyTheme();
-const save=()=>{const str=JSON.stringify({b:S.best,u:S.un,u2:S.u2,u3:S.u3,c2:S.c2,d2:S.d2,s:S.sr,m:mute,c:S.character,bg:S.background,rd:S.road,th:S.theme,hc:S.homeColor,wl:S.wallet,dm:S.diamonds,uh:S.unlockedHeroes,ur:S.unlockedRoads,ll:S.lastLv,lw:S.lastWon});try{localStorage.setItem('gc1',str)}catch(e){}CG.saveData(str)};
+const save=()=>{const str=JSON.stringify({b:S.best,u:S.un,u2:S.u2,u3:S.u3,c2:S.c2,d2:S.d2,s:S.sr,m:mute,c:S.character,bg:S.background,rd:S.road,th:S.theme,hc:S.homeColor,wl:S.wallet,dm:S.diamonds,uh:S.unlockedHeroes,ur:S.unlockedRoads,ll:S.lastLv,lw:S.lastWon,tf:S.timerFails});try{localStorage.setItem('gc1',str)}catch(e){}CG.saveData(str)};
 function getContinueIndex(){
  if(S.lastLv!==null&&Number.isFinite(S.lastLv)){
   return S.lastWon?Math.min(LV.length-1,S.lastLv+1):Math.max(0,Math.min(LV.length-1,S.lastLv));
@@ -3331,9 +3364,9 @@ function buildWorldTraps(d,screens,homeX,i,difficultyScale){
  // Gradual, fair trap budget per chapter!
  // Ch1: L1=2, L2=3, ..., L50=10, L100=17
  // Ch2: L1=5, ..., L50=14, L100=22
- // Ch3 (Timed): L1-L3=2..3 easy, L4-L6=4..6 med, L7-L10=6..10 hard
+ // Ch3 (Timed): L1-L3=2..3 easy, smoothly scaling up to L50=22 traps
  const maxGroundTraps=isCh3
-  ?Math.min(12,Math.max(2,localLv<3?2+localLv:3+localLv))
+  ?Math.min(22,Math.max(2,localLv<3?2+localLv:Math.round(4+localLv*0.38)))
   :isCh2
    ?Math.min(22,Math.max(5,Math.round(5+localLv*0.17)))
    :Math.min(17,Math.max(2,2+Math.floor(localLv*0.15)+(localLv>=1?1:0)));
@@ -3560,6 +3593,47 @@ function generateDiamonds(platforms,traps,coins,homeX,screens){
  }
  return diamonds;
 }
+function generatePowerUps(platforms,traps,coins,diamonds,homeX,screens,lvIdx){
+ const list=[];
+ const safeY=(bx,preferHigh)=>{
+  const surf=findCoinSurface(platforms,bx);
+  const base=surf?surf.y:G;
+  return Math.round(Math.max(78,Math.min(G-26,base-(preferHigh?64:44))));
+ };
+ const nearTrap=(bx)=>traps.some(t=>{
+  if(t.k==='bird'||t.k==='wolf'||t.k==='ghost')return false;
+  const fp=trapFootprint(t);
+  return bx>=fp.l-24&&bx<=fp.r+24;
+ });
+ // 1. Sparkling 2x Speed Booster: appears whenever the player has lost this level 10+ times due to timer!
+ const fails=(S.timerFails&&Number(S.timerFails[lvIdx]))||0;
+ if(fails>=10){
+  const targets=screens>=6?[165,Math.round(homeX*0.46)]:[165];
+  for(const tx of targets){
+   let bx=tx;
+   for(let step=0;step<14;step++){
+    const cand=Math.max(105,Math.min(homeX-220,tx+step*32));
+    if(!nearTrap(cand)&&findCoinSurface(platforms,cand)){bx=cand;break}
+   }
+   list.push({k:'speed',x:bx,y:safeY(bx,false),got:0});
+  }
+ }
+ // 2. Coin & Diamond Magnet: occasionally appears on levels (~55% chance) so coins/diamonds zip right to the runner!
+ if(Math.random()<0.55){
+  const span=Math.max(180,homeX*0.65-200);
+  for(let tries=0;tries<18;tries++){
+   const bx=Math.round(200+Math.random()*span);
+   if(list.some(p=>Math.abs(p.x-bx)<140))continue;
+   if(nearTrap(bx))continue;
+   if(!findCoinSurface(platforms,bx))continue;
+   if(coins.some(c=>Math.hypot(c.x-bx,c.y-safeY(bx,true))<28))continue;
+   if(diamonds.some(d=>Math.hypot(d.x-bx,d.y-safeY(bx,true))<32))continue;
+   list.push({k:'magnet',x:bx,y:safeY(bx,true),got:0});
+   break;
+  }
+ }
+ return list;
+}
 function initTraffic(){
  const carTypes=['sedan','suv','taxi','hatch','bus','van'];
  const colors=[
@@ -3605,12 +3679,13 @@ function start(i,pv){
  camX=0;
  playAge=0;
  coinStreak=0;coinStreakTimer=0;
- S.lv=i;S.c2=i>=CHAPTERS[1].start;S.lastLv=i;S.lastWon=false;S.revives=0;S.invuln=0;save();S.st='play';S.tm=0;PT=[];FW=[];GB=[];S.sh=0;S.door=0;S.returnRun=false;S.returnHomeReached=false;S.returnHomeReveal=0;S.donkey=null;S.pitFall=false;resetInputs();fsB.hidden=false;if(!CG.sdk){document.body.classList.add('mobile-game');requestMobilePlayMode()}
+ S.lv=i;S.c2=i>=CHAPTERS[1].start;S.lastLv=i;S.lastWon=false;S.revives=0;S.invuln=0;S.speedTimer=0;S.magnetTimer=0;save();S.st='play';S.tm=0;PT=[];FW=[];GB=[];S.sh=0;S.door=0;S.returnRun=false;S.returnHomeReached=false;S.returnHomeReveal=0;S.donkey=null;S.pitFall=false;resetInputs();fsB.hidden=false;if(!CG.sdk){document.body.classList.add('mobile-game');requestMobilePlayMode()}
  P={x:40,y:G-26,w:16,h:26,vx:0,vy:0,on:true,f:1,ph:0,jp:0,jb:0,coy:0};
  PL=buildWorldPlatforms(d,screens);
  T=buildWorldTraps(d,screens,homeX,i,difficultyScale);
  CO=generateCoins(PL,T,homeX);
  DM=generateDiamonds(PL,T,CO,homeX,screens);
+ PU=generatePowerUps(PL,T,CO,DM,homeX,screens,i);
  TRAFFIC=['highway','desert','bridge','neon','canyon','airport'].includes(road)?initTraffic():[];
  const timeLimit=d.timed?computeLevelTimeLimit(homeX,T):0;
  S.timeLimit=timeLimit;S.timeLeft=timeLimit;
@@ -3678,6 +3753,12 @@ function die(why){
  if(S.st!='play')return;
  if(S.invuln>0&&why!=='fall'&&why!=='pit'&&why!=='timeout')return;
  S.lastDeathX=P.x;
+ S.speedTimer=0;S.magnetTimer=0;
+ if(why==='timeout'){
+  if(!S.timerFails||typeof S.timerFails!=='object')S.timerFails={};
+  S.timerFails[S.lv]=(Number(S.timerFails[S.lv])||0)+1;
+  save();
+ }
  S.st='dead';S.tm=why=='fall'?40:why==='timeout'?45:75;S.deaths++;S.why=why;S.sh=12;SFX.die();mkGibs();
 }
 function circHit(c,r){const nx=Math.max(r.x,Math.min(c.x,r.x+r.w)),ny=Math.max(r.y,Math.min(c.y,r.y+r.h));return (c.x-nx)**2+(c.y-ny)**2<c.r*c.r}
@@ -3707,6 +3788,8 @@ function update(){
  }
  if(S.st!='play')return;
  if(S.invuln>0)S.invuln--;
+ if(S.speedTimer>0)S.speedTimer--;
+ if(S.magnetTimer>0)S.magnetTimer--;
  if(H0.timed&&S.timeLeft>0){
   S.timeLeft=Math.max(0,S.timeLeft-1/60);
   if(S.timeLeft<=0)return die('timeout');
@@ -3716,7 +3799,8 @@ function update(){
   t.cx+=t.s*t.d;if(t.cx>t.x2){t.cx=t.x2;t.d=-1}if(t.cx<t.x1){t.cx=t.x1;t.d=1}
   t.phase=(t.phase+1)%t.period;t.open=t.phase<t.on;t.warning=!t.open&&t.phase>=t.period-28;
  }
- const was=P.on,ax=keys.r-keys.l;P.vx=S.pitFall?0:ax*3.3;if(ax)P.f=ax;if(ax&&was)P.ph+=.28;
+ const speedMult=S.speedTimer>0?2:1;
+ const was=P.on,ax=keys.r-keys.l;P.vx=S.pitFall?0:ax*3.3*speedMult;if(ax)P.f=ax;if(ax&&was)P.ph+=.28*(speedMult>1?1.55:1);
  if(keys.j&&!P.jp&&!S.pitFall)P.jb=6;P.jp=keys.j;if(P.jb>0)P.jb--;
  if(was)P.coy=6;else if(P.coy>0)P.coy--;
  if(P.jb>0&&P.coy>0){P.vy=-10.2;P.on=false;P.jb=0;P.coy=0;SFX.jump();burst(P.x+8,P.y+P.h,5,'#c9b99a',1.5)}
@@ -3820,7 +3904,39 @@ function update(){
    PT.push({x:P.x+8-P.f*6,y:P.y+P.h-1,vx:-P.f*(0.5+Math.random()*0.9),vy:-0.4-Math.random()*0.8,l:18+Math.random()*8,c:dc});
   }
  }
- for(const c of CO)if(!c.got&&Math.hypot(P.x+8-c.x,P.y+13-c.y)<22){
+ if(S.speedTimer>0&&Math.abs(P.vx)>0.5&&playAge%2===0){
+  PT.push({x:P.x+8-P.f*10,y:P.y+4+Math.random()*20,vx:-P.f*(1.8+Math.random()*2.2),vy:(Math.random()-0.5)*0.8,l:14+Math.random()*6,c:Math.random()<0.5?'#7dd3fc':'#fef08a'});
+ }
+ // Collect Power-Ups (10s each, no timer displayed on screen!)
+ for(const pu of PU)if(!pu.got&&Math.hypot(P.x+8-pu.x,P.y+13-pu.y)<26){
+  pu.got=1;
+  if(pu.k==='speed'){
+   S.speedTimer=600;
+   SFX.unlock();
+   burst(pu.x,pu.y,18,'#7dd3fc',4.2);
+   burst(pu.x,pu.y,12,'#fef08a',3.2);
+   popTxt(pu.x,pu.y-16,'2× SPEED!');
+  }else if(pu.k==='magnet'){
+   S.magnetTimer=600;
+   SFX.diamond();
+   burst(pu.x,pu.y,16,'#ef4444',3.6);
+   burst(pu.x,pu.y,10,'#38bdf8',3.0);
+   popTxt(pu.x,pu.y-16,'MAGNET!');
+  }
+ }
+ // Active Magnet pulls nearby coins & diamonds straight into the runner!
+ if(S.magnetTimer>0){
+  const rx=P.x+8,ry=P.y+13,magRange=290;
+  for(const c of CO)if(!c.got){
+   const dx=rx-c.x,dy=ry-c.y,dist=Math.hypot(dx,dy);
+   if(dist<magRange&&dist>1){const pull=Math.min(dist,13.5);c.x+=dx/dist*pull;c.y+=dy/dist*pull}
+  }
+  for(const dm of DM)if(!dm.got){
+   const dx=rx-dm.x,dy=ry-dm.y,dist=Math.hypot(dx,dy);
+   if(dist<magRange&&dist>1){const pull=Math.min(dist,13.5);dm.x+=dx/dist*pull;dm.y+=dy/dist*pull}
+  }
+ }
+ for(const c of CO)if(!c.got&&Math.hypot(P.x+8-c.x,P.y+13-c.y)<(S.magnetTimer>0?28:22)){
   c.got=1;
   coinStreak=coinStreakTimer>0?Math.min(9,coinStreak+1):1;
   coinStreakTimer=90;
@@ -3829,7 +3945,7 @@ function update(){
   burst(c.x,c.y,10,'#f4b400',3);
   popTxt(c.x,c.y-12,coinStreak>=3?'×'+coinStreak+'!':'+1');
  }
- for(const dm of DM)if(!dm.got&&Math.hypot(P.x+8-dm.x,P.y+13-dm.y)<24){dm.got=1;SFX.diamond();burst(dm.x,dm.y,14,'#5cc8ff',3.6);popTxt(dm.x,dm.y-14,'+1 GEM')}
+ for(const dm of DM)if(!dm.got&&Math.hypot(P.x+8-dm.x,P.y+13-dm.y)<(S.magnetTimer>0?30:24)){dm.got=1;SFX.diamond();burst(dm.x,dm.y,14,'#5cc8ff',3.6);popTxt(dm.x,dm.y-14,'+1 GEM')}
  updateCamera(false);
  if(H0.chase&&!S.returnRun&&Math.abs(P.x+8-H0.home)<18&&P.y+P.h>G-50&&P.y<G){
   S.returnRun=true;P.x=H0.home-34;P.y=G-P.h;P.vx=0;P.vy=0;P.on=true;P.f=-1;resetInputs();S.donkey={x:P.x+42,wait:24};popTxt(P.x+8,G-72,'HOME! FIND THE HOUSE AT START!');return;
@@ -3878,6 +3994,8 @@ function win(){
  const isNewBest=n>prevBest&&prevBest>0;
  S.best[S.lv]=Math.max(S.best[S.lv],n);S.sr[S.lv]=Math.max(S.sr[S.lv],sn);
  S.lastLv=S.lv;S.lastWon=true;
+ S.speedTimer=0;S.magnetTimer=0;
+ if(S.timerFails&&S.timerFails[S.lv])delete S.timerFails[S.lv];
  S.wallet+=totalCoinsEarned;
  S.diamonds+=dmEarned;
  if(S.lv<CHAPTERS[0].end)S.un=Math.max(S.un,Math.min(CHAPTERS[0].end,S.lv+2));
@@ -3905,7 +4023,7 @@ function lose(){
  const canAfford=S.diamonds>=cost;
  const toastHtml=homeToastMsg?`<div class="home-toast ${homeToastKind}" role="status">${homeToastMsg}</div>`:'';
  const title=S.why==='timeout'?"Time's Up!":pick(LT);
- show(`${toastHtml}<div class="stage sad">${face('sad')}</div><div class="cbody"><h2>${title}</h2><p>${TIPS[S.why]||'Give it another go.'}</p><small>Your Diamonds: ${DIAMOND_SVG} <b>${fmtNum(S.diamonds)}</b></small><div class="nav"><button data-a="menu">Home</button><button class="revive-btn${canAfford?'':' cant-afford'}" data-a="revive">Continue ${DIAMOND_SVG}${cost}</button><button data-a="again">Retry</button></div><button class="ad-revive-btn" data-a="revive-ad">Watch Ad · Continue Free</button></div>`,'two');
+ show(`${toastHtml}<div class="stage sad">${face('sad')}</div><div class="cbody"><h2>${title}</h2><p>${TIPS[S.why]||'Give it another go.'}</p><small>Your Diamonds: ${DIAMOND_SVG} <b>${fmtNum(S.diamonds)}</b></small><div class="nav"><button data-a="menu">Home</button><button class="revive-btn${canAfford?'':' cant-afford'}" data-a="revive">Continue ${DIAMOND_SVG}${cost}</button><button data-a="again">Retry</button></div></div>`,'two');
 }
 function show(h,cls){
  ov.innerHTML='<div class="card">'+h+'</div>';
@@ -4015,7 +4133,7 @@ function homeScreen(){
   return `<section class="chapter-tile${unlocked?'':' locked'}"><div class="chapter-card"><p class="home-eyebrow">CHAPTER ${chapter.number}${unlocked?'':' · LOCKED'}</p><h3>${chapter.title}</h3><p>${count} levels · ${cleared} completed</p><p class="chapter-description">${chapter.description}</p></div><div class="chapter-progress"><small>${chapterPercent}% complete</small><div class="progress-track"><div class="progress-fill" style="width:${chapterPercent}%"></div></div></div><button data-a="chapter" data-chapter="${index}">${unlocked?'Explore levels':'Preview chapter'}</button></section>`;
  }).join('');
  const toastHtml=homeToastMsg?`<div class="home-toast ${homeToastKind}" role="status">${homeToastMsg}</div>`:'';
- show(`${toastHtml}<header class="home-header"><div class="home-brand"><div class="home-logo" aria-hidden="true">⌂</div><div><p class="home-eyebrow">YOUR NEXT LITTLE BIG ADVENTURE</p><h2>Run Home</h2><p class="home-subtitle">Pick a real runner, unlock epic roads &amp; run home.</p></div></div><div class="home-header-actions">${walletBarHtml()}<button class="help-button" data-a="help" aria-label="How to play" title="How to play">?</button><button data-a="settings-toggle" aria-controls="home-settings" aria-expanded="${settingsOpen}">⚙</button></div></header><div class="home-main"><section class="home-panel"><div class="hero-stage" style="--scene-top:${scene.top};--scene-bottom:${scene.bottom}"><div class="stage-lock-wrap${displayUnlocked?'':displayCanUnlock?' can-unlock':' is-locked'}">${displayUnlocked?'':`<span class="hero-lock-badge" aria-hidden="true">${displayCanUnlock?UNLOCK_SVG:LOCK_SVG}</span>`}${heroPortrait(displayHero)}</div><div class="hero-caption"><p class="home-eyebrow">${displayUnlocked?'YOUR RUNNER':'LOCKED RUNNER'}</p><h3>${displayHero.name}</h3><p>${displayHero.tagline}</p>${stageCta}</div></div><p class="option-label">Runners (${S.unlockedHeroes.length}/${HEROES.length} open)</p><div class="character-options" style="grid-template-columns:repeat(${maxShow+1},minmax(0,1fr))">${characters}${moreBtn}</div></section><aside class="home-side"><div><p class="home-eyebrow">THE WAY HOME IS NEVER BORING</p><h3>20 Runners.<br>20 Real Roads.</h3><p>Collect Coins &amp; Diamonds! <b>1 Diamond = 100 Coins</b> — both count together to unlock new Runners &amp; Roads inside <b>More</b>.</p><div class="home-feature-list"><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">${COIN_SVG}</span><span>Total Power: ${fmtNum(wealth)} coins</span></div><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">🛣</span><span>${S.unlockedRoads.length}/${ROADS.length} roads unlocked</span></div><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">${DIAMOND_SVG}</span><span>1 Diamond = 100 Coins</span></div></div></div><div style="display:flex;gap:8px;margin-top:14px"><button class="primary" style="flex:1" data-a="open-shop" data-tab="runners">Shop Runners ›</button><button style="flex:1" data-a="open-shop" data-tab="roads">Shop Roads ›</button></div><div class="home-controls"><span>MOVE</span><kbd>←</kbd><kbd>→</kbd><span>JUMP</span><kbd>↑</kbd><span>or</span><kbd>SPACE</kbd></div></aside></div><section class="home-chapter"></section>${diamondModalHtml()}<div id="home-settings" class="settings-backdrop" data-a="settings-backdrop" role="dialog" aria-modal="true" aria-label="Settings"${settingsOpen?'':' hidden'}><div class="settings-sheet home-panel"><div class="home-header settings-head"><div><h3 class="settings-title">Settings</h3><p class="settings-help">Make the game feel like yours.</p></div><div class="settings-actions"><button data-a="sound" aria-label="${mute?'Turn sound on':'Turn sound off'}">${mute?'🔇 Sound off':'🔊 Sound on'}</button><button class="settings-close" data-a="settings-close" aria-label="Close settings">×</button></div></div><p class="option-label">Background scene</p><p class="settings-description">Changes the sky and time of day while you play.</p><div class="scene-options">${scenes}</div><p class="option-label">Home background color</p><p class="settings-description">Changes the menu background only; it does not change the in-game scene.</p><div class="home-color-options">${homeColors}</div><label class="home-color-picker"><span>Choose RGB color</span><input type="color" data-a="home-color-custom" aria-label="Custom RGB home background color" value="${customColor}"><output>${customColor.toUpperCase()}</output></label><p class="option-label">Display theme</p><div class="theme-options">${themes}</div></div></div>`, 'home-view');
+ show(`${toastHtml}<header class="home-header"><div class="home-brand"><div class="home-logo" aria-hidden="true">⌂</div><div><p class="home-eyebrow">YOUR NEXT LITTLE BIG ADVENTURE</p><h2>Run Home</h2><p class="home-subtitle">Pick a real runner, unlock epic roads &amp; run home.</p></div></div><div class="home-header-actions">${walletBarHtml()}<button class="help-button" data-a="help" aria-label="How to play" title="How to play">?</button><button data-a="settings-toggle" aria-controls="home-settings" aria-expanded="${settingsOpen}">⚙</button></div></header><div class="home-main"><section class="home-panel"><div class="hero-stage" style="--scene-top:${scene.top};--scene-bottom:${scene.bottom}"><div class="stage-lock-wrap${displayUnlocked?'':displayCanUnlock?' can-unlock':' is-locked'}">${displayUnlocked?'':`<span class="hero-lock-badge" aria-hidden="true">${displayCanUnlock?UNLOCK_SVG:LOCK_SVG}</span>`}${heroPortrait(displayHero)}</div><div class="hero-caption"><p class="home-eyebrow">${displayUnlocked?'YOUR RUNNER':'LOCKED RUNNER'}</p><h3>${displayHero.name}</h3><p>${displayHero.tagline}</p>${stageCta}</div></div><p class="option-label">Runners (${S.unlockedHeroes.length}/${HEROES.length} open)</p><div class="character-options" style="grid-template-columns:repeat(${maxShow+1},minmax(0,1fr))">${characters}${moreBtn}</div></section><aside class="home-side"><div><p class="home-eyebrow">THE WAY HOME IS NEVER BORING</p><h3>20 Runners.<br>30 Real Roads.</h3><p>Collect Coins &amp; Diamonds! <b>1 Diamond = 100 Coins</b> — both count together to unlock new Runners &amp; Roads inside <b>More</b>.</p><div class="home-feature-list"><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">${COIN_SVG}</span><span>Total Power: ${fmtNum(wealth)} coins</span></div><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">🛣</span><span>${S.unlockedRoads.length}/${ROADS.length} roads unlocked</span></div><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">${DIAMOND_SVG}</span><span>1 Diamond = 100 Coins</span></div></div></div><div style="display:flex;gap:8px;margin-top:14px"><button class="primary" style="flex:1" data-a="open-shop" data-tab="runners">Shop Runners ›</button><button style="flex:1" data-a="open-shop" data-tab="roads">Shop Roads ›</button></div><div class="home-controls"><span>MOVE</span><kbd>←</kbd><kbd>→</kbd><span>JUMP</span><kbd>↑</kbd><span>or</span><kbd>SPACE</kbd></div></aside></div><section class="home-chapter"></section>${diamondModalHtml()}<div id="home-settings" class="settings-backdrop" data-a="settings-backdrop" role="dialog" aria-modal="true" aria-label="Settings"${settingsOpen?'':' hidden'}><div class="settings-sheet home-panel"><div class="home-header settings-head"><div><h3 class="settings-title">Settings</h3><p class="settings-help">Make the game feel like yours.</p></div><div class="settings-actions"><button data-a="sound" aria-label="${mute?'Turn sound on':'Turn sound off'}">${mute?'🔇 Sound off':'🔊 Sound on'}</button><button class="settings-close" data-a="settings-close" aria-label="Close settings">×</button></div></div><p class="option-label">Background scene</p><p class="settings-description">Changes the sky and time of day while you play.</p><div class="scene-options">${scenes}</div><p class="option-label">Home background color</p><p class="settings-description">Changes the menu background only; it does not change the in-game scene.</p><div class="home-color-options">${homeColors}</div><label class="home-color-picker"><span>Choose RGB color</span><input type="color" data-a="home-color-custom" aria-label="Custom RGB home background color" value="${customColor}"><output>${customColor.toUpperCase()}</output></label><p class="option-label">Display theme</p><div class="theme-options">${themes}</div></div></div>`, 'home-view');
  const chapterHost=ov.querySelector('.home-chapter');
  chapterHost.className='home-chapter-list';
  chapterHost.innerHTML=`${chapterCards}${completionNotice(completionMessage)}<section class="home-continue"><div><p class="home-eyebrow">READY WHEN YOU ARE</p><h3>${continueLabel}</h3><p>${completed} of ${LV.length} levels completed · ${percent}% overall</p></div><button class="primary" data-a="continue">${completed===LV.length?'Play again':'Continue adventure →'}</button></section>`;
@@ -4037,7 +4155,7 @@ function renderRoadPreviewCanvas(canvas,roadId){
  pctx.scale(rw/W,rh/H);
  // Temporarily point global drawing context at this mini canvas
  const scene=SCENES.find(item=>item.id===S.background)||SCENES[0];
- const isDark=Boolean(scene.night||roadId==='neon'||roadId==='rain'||scene.id==='sunset');
+ const isDark=Boolean(scene.night||['neon','rain','volcano','space','harbor','burjkhalifa','eiffel','statue'].includes(roadId)||scene.id==='sunset');
  const prevCxObj=window.__previewCtx;
  window.__previewCtx=pctx;
  pctx.clearRect(0,0,W,H);
@@ -4049,6 +4167,16 @@ function drawRoadPreviewScene(ctx,roadId,scene,isDark){
  const sk=ctx.createLinearGradient(0,0,0,H);
  if(roadId==='neon'){sk.addColorStop(0,'#0e0726');sk.addColorStop(1,'#3b1566')}
  else if(roadId==='space'){sk.addColorStop(0,'#040614');sk.addColorStop(1,'#1e1b4b')}
+ else if(roadId==='tajmahal'){sk.addColorStop(0,'#93c5fd');sk.addColorStop(0.55,'#fde68a');sk.addColorStop(1,'#fecdd3')}
+ else if(roadId==='redfort'){sk.addColorStop(0,'#38bdf8');sk.addColorStop(0.65,'#bae6fd');sk.addColorStop(1,'#fef3c7')}
+ else if(roadId==='qutubminar'){sk.addColorStop(0,'#60a5fa');sk.addColorStop(0.6,'#dbeafe');sk.addColorStop(1,'#fed7aa')}
+ else if(roadId==='gateway'){sk.addColorStop(0,'#0284c7');sk.addColorStop(0.55,'#7dd3fc');sk.addColorStop(1,'#fdba74')}
+ else if(roadId==='hawamahal'){sk.addColorStop(0,'#fb923c');sk.addColorStop(0.5,'#fda4af');sk.addColorStop(1,'#fef3c7')}
+ else if(roadId==='kashmir'){sk.addColorStop(0,'#0284c7');sk.addColorStop(0.6,'#bae6fd');sk.addColorStop(1,'#f0f9ff')}
+ else if(roadId==='burjkhalifa'){sk.addColorStop(0,'#0b1026');sk.addColorStop(0.62,'#1e2952');sk.addColorStop(1,'#b45309')}
+ else if(roadId==='eiffel'){sk.addColorStop(0,'#0f172a');sk.addColorStop(0.58,'#312e81');sk.addColorStop(1,'#be185d')}
+ else if(roadId==='fuji'){sk.addColorStop(0,'#60a5fa');sk.addColorStop(0.58,'#fbcfe8');sk.addColorStop(1,'#fef3c7')}
+ else if(roadId==='statue'){sk.addColorStop(0,'#0c1e2e');sk.addColorStop(0.6,'#134e4a');sk.addColorStop(1,'#0f766e')}
  else if(roadId==='volcano'){sk.addColorStop(0,'#2b0d06');sk.addColorStop(1,'#991b1b')}
  else if(roadId==='forest'){sk.addColorStop(0,'#fdba74');sk.addColorStop(1,'#fef3c7')}
  else if(roadId==='canyon'){sk.addColorStop(0,'#f97316');sk.addColorStop(1,'#fde68a')}
@@ -4165,6 +4293,161 @@ function drawRoadPreviewScene(ctx,roadId,scene,isDark){
    ctx.fillStyle='#818cf8';ctx.beginPath();ctx.arc(580,120,56,0,7);ctx.fill();
    ctx.strokeStyle='#c084fc';ctx.lineWidth=10;ctx.beginPath();ctx.ellipse(580,120,104,22,-0.25,0,7);ctx.stroke();
    ctx.fillStyle='#1e1b4b';ctx.fillRect(0,G,W,H-G);ctx.fillStyle='#38bdf8';ctx.fillRect(0,G+2,W,4);
+  }else if(roadId==='tajmahal'){
+   // Reflecting pool lawn
+   ctx.fillStyle='#15803d';ctx.fillRect(0,G-38,W,38);
+   ctx.fillStyle='#38bdf8';ctx.fillRect(320,G-34,160,30);
+   // White marble Taj Mahal
+   const tx=400;
+   ctx.fillStyle='#f8fafc';ctx.fillRect(tx-150,G-50,300,18);
+   // 4 minarets
+   for(const mx of [tx-142,tx-102,tx+102,tx+142]){ctx.fillStyle='#e2e8f0';ctx.fillRect(mx-5,G-165,10,115);ctx.fillStyle='#cbd5e1';ctx.fillRect(mx-7,G-130,14,4);ctx.fillRect(mx-7,G-100,14,4);ctx.beginPath();ctx.arc(mx,G-167,6,Math.PI,0);ctx.fill()}
+   // Main body & side domes
+   ctx.fillStyle='#fffdf7';ctx.fillRect(tx-76,G-138,152,88);
+   for(const sx of [tx-48,tx+48]){ctx.fillStyle='#f1f5f9';ctx.beginPath();ctx.arc(sx,G-140,18,Math.PI,0);ctx.fill()}
+   // Grand onion dome + finial
+   ctx.fillStyle='#fffdf7';ctx.beginPath();ctx.moveTo(tx-38,G-138);ctx.bezierCurveTo(tx-50,G-188,tx-18,G-220,tx,G-232);ctx.bezierCurveTo(tx+18,G-220,tx+50,G-188,tx+38,G-138);ctx.closePath();ctx.fill();
+   ctx.strokeStyle='#b45309';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(tx,G-232);ctx.lineTo(tx,G-248);ctx.stroke();
+   // Central iwan arch
+   ctx.fillStyle='#475569';ctx.beginPath();ctx.moveTo(tx-22,G-50);ctx.lineTo(tx-22,G-102);ctx.quadraticCurveTo(tx,G-126,tx+22,G-102);ctx.lineTo(tx+22,G-50);ctx.closePath();ctx.fill();
+   for(const px of [120,175,625,680]){ctx.fillStyle='#166534';ctx.beginPath();ctx.ellipse(px,G-76,10,36,0,0,7);ctx.fill()}
+   ctx.fillStyle='#3d4550';ctx.fillRect(0,G,W,H-G);
+  }else if(roadId==='redfort'){
+   ctx.fillStyle='#16a34a';ctx.fillRect(0,G-28,W,28);
+   // Red sandstone ramparts
+   ctx.fillStyle='#991b1b';ctx.fillRect(40,G-115,720,87);
+   for(let x=40;x<760;x+=26){ctx.fillStyle='#b91c1c';ctx.beginPath();ctx.arc(x+11,G-115,9,Math.PI,0);ctx.fill()}
+   // Lahori Gate centerpiece
+   ctx.fillStyle='#7f1d1d';ctx.fillRect(310,G-178,180,150);
+   ctx.fillStyle='#450a0a';ctx.beginPath();ctx.moveTo(366,G-28);ctx.lineTo(366,G-112);ctx.quadraticCurveTo(400,G-140,434,G-112);ctx.lineTo(434,G-28);ctx.closePath();ctx.fill();
+   // White chhatri domes & turrets
+   for(const dx of [332,468]){ctx.fillStyle='#991b1b';ctx.fillRect(dx-14,G-202,28,30);ctx.fillStyle='#f8fafc';ctx.beginPath();ctx.arc(dx,G-202,15,Math.PI,0);ctx.fill()}
+   // Flagpole + Indian tricolor
+   ctx.strokeStyle='#e2e8f0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(400,G-178);ctx.lineTo(400,G-242);ctx.stroke();
+   ctx.fillStyle='#f97316';ctx.fillRect(401,G-242,46,9);ctx.fillStyle='#fff';ctx.fillRect(401,G-233,46,9);ctx.fillStyle='#15803d';ctx.fillRect(401,G-224,46,9);
+   ctx.fillStyle='#1d4ed8';ctx.beginPath();ctx.arc(424,G-228.5,3.5,0,7);ctx.fill();
+   ctx.fillStyle='#3f3230';ctx.fillRect(0,G,W,H-G);
+  }else if(roadId==='qutubminar'){
+   ctx.fillStyle='#4d7c0f';ctx.fillRect(0,G-28,W,28);
+   // Flanking arched ruins
+   ctx.fillStyle='#b45309';ctx.fillRect(110,G-95,180,67);
+   ctx.fillStyle='#fef3c7';for(const ax of [140,190,240]){ctx.beginPath();ctx.moveTo(ax-12,G-28);ctx.lineTo(ax-12,G-68);ctx.quadraticCurveTo(ax,G-82,ax+12,G-68);ctx.lineTo(ax+12,G-28);ctx.closePath();ctx.fill()}
+   // Tall fluted tapering Qutub Minar
+   ctx.fillStyle='#c2410c';ctx.beginPath();ctx.moveTo(366,G-28);ctx.lineTo(384,G-252);ctx.lineTo(416,G-252);ctx.lineTo(434,G-28);ctx.closePath();ctx.fill();
+   // Marble upper tiers & balconies
+   ctx.fillStyle='#fde68a';ctx.beginPath();ctx.moveTo(379,G-196);ctx.lineTo(384,G-252);ctx.lineTo(416,G-252);ctx.lineTo(421,G-196);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#7c2d12';for(const [by,bw] of [[G-86,66],[G-140,56],[G-192,46],[G-230,38]])ctx.fillRect(400-bw/2,by,bw,7);
+   // Alai Darwaza dome
+   ctx.fillStyle='#9a3412';ctx.fillRect(530,G-95,90,67);ctx.fillStyle='#f8fafc';ctx.beginPath();ctx.arc(575,G-95,30,Math.PI,0);ctx.fill();
+   ctx.fillStyle='#3d3834';ctx.fillRect(0,G,W,H-G);
+  }else if(roadId==='gateway'){
+   // Arabian Sea
+   ctx.fillStyle='#0284c7';ctx.fillRect(0,G-88,W,60);
+   ctx.fillStyle='#bae6fd';for(let x=20;x<W;x+=88)ctx.fillRect(x,G-68,48,4);
+   // Gateway of India basalt arch
+   const gx=400;
+   ctx.fillStyle='#b45309';ctx.fillRect(gx-126,G-165,252,137);
+   ctx.fillStyle='#d97706';ctx.fillRect(gx-132,G-176,264,14);
+   // Turrets & domes
+   for(const tx of [gx-116,gx-60,gx+60,gx+116]){ctx.fillStyle='#92400e';ctx.fillRect(tx-14,G-206,28,34);ctx.fillStyle='#fde68a';ctx.beginPath();ctx.arc(tx,G-206,14,Math.PI,0);ctx.fill()}
+   // Main arch opening
+   ctx.fillStyle='#38bdf8';ctx.beginPath();ctx.moveTo(gx-44,G-28);ctx.lineTo(gx-44,G-112);ctx.quadraticCurveTo(gx,G-148,gx+44,G-112);ctx.lineTo(gx+44,G-28);ctx.closePath();ctx.fill();
+   // Side arches
+   for(const ax of [gx-88,gx+88]){ctx.fillStyle='#38bdf8';ctx.beginPath();ctx.moveTo(ax-18,G-28);ctx.lineTo(ax-18,G-82);ctx.quadraticCurveTo(ax,G-102,ax+18,G-82);ctx.lineTo(ax+18,G-28);ctx.closePath();ctx.fill()}
+   ctx.fillStyle='#343c47';ctx.fillRect(0,G,W,H-G);
+  }else if(roadId==='hawamahal'){
+   // Pink City Hawa Mahal honeycomb palace
+   const hx=400;
+   const tiers=[[290,56,0],[260,44,56],[220,40,100],[170,36,140],[110,32,176]];
+   for(const [tw,th,yOff] of tiers){
+    const y=G-24-yOff-th;
+    ctx.fillStyle='#e11d48';ctx.fillRect(hx-tw/2,y,tw,th);
+    ctx.fillStyle='#fb7185';ctx.fillRect(hx-tw/2,y,tw,th-4);
+    ctx.fillStyle='#fef3c7';ctx.fillRect(hx-tw/2-4,y-3,tw+8,4);
+    const cnt=Math.max(3,Math.floor(tw/28));
+    for(let i=0;i<cnt;i++){
+     const wx=hx-tw/2+(i+0.5)*(tw/cnt);
+     ctx.fillStyle='#9f1239';ctx.beginPath();ctx.arc(wx,y+14,6,Math.PI,0);ctx.fillRect(wx-6,y+14,12,th-18);ctx.fill();
+    }
+   }
+   ctx.fillStyle='#f43f5e';ctx.beginPath();ctx.arc(hx,G-232,26,Math.PI,0);ctx.fill();
+   ctx.fillStyle='#3d2e35';ctx.fillRect(0,G,W,H-G);
+  }else if(roadId==='kashmir'){
+   // Himalayan snow peaks
+   ctx.fillStyle='#64748b';
+   for(const [px,pw,py] of [[120,240,115],[340,300,82],[580,260,108],[760,220,130]]){
+    ctx.beginPath();ctx.moveTo(px-pw/2,G-68);ctx.lineTo(px,py);ctx.lineTo(px+pw/2,G-68);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#f8fafc';ctx.beginPath();ctx.moveTo(px-pw*0.2,py+(G-68-py)*0.42);ctx.lineTo(px,py);ctx.lineTo(px+pw*0.2,py+(G-68-py)*0.42);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#64748b';
+   }
+   // Dal Lake + Shikara boat
+   ctx.fillStyle='#0284c7';ctx.fillRect(0,G-68,W,46);
+   ctx.fillStyle='#bae6fd';ctx.globalAlpha=0.45;ctx.fillRect(260,G-60,160,8);ctx.globalAlpha=1;
+   ctx.fillStyle='#78350f';ctx.beginPath();ctx.moveTo(310,G-44);ctx.lineTo(395,G-44);ctx.lineTo(382,G-34);ctx.lineTo(323,G-34);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#e11d48';ctx.fillRect(334,G-62,36,16);ctx.fillStyle='#fde68a';ctx.fillRect(330,G-66,44,6);
+   // Chinar tree
+   ctx.fillStyle='#5c3a21';ctx.fillRect(110,G-95,10,70);
+   ctx.fillStyle='#ea580c';ctx.beginPath();ctx.arc(115,G-110,32,0,7);ctx.fill();
+   ctx.fillStyle='#2e3a47';ctx.fillRect(0,G,W,H-G);
+  }else if(roadId==='burjkhalifa'){
+   // Stars & Dubai skyline
+   ctx.fillStyle='#fef9c3';for(let i=0;i<36;i++)ctx.fillRect((i*67)%W,(i*37)%180,2,2);
+   for(const [bx,bw,bh] of [[60,54,125],[130,44,95],[210,58,145],[530,52,135],[600,46,110],[670,62,155]]){
+    ctx.fillStyle='#0f172a';ctx.fillRect(bx,G-bh,bw,bh);ctx.fillStyle='#ffd166';for(let wy=G-bh+14;wy<G-16;wy+=18)for(let wx=bx+8;wx<bx+bw-10;wx+=14)ctx.fillRect(wx,wy,6,8);
+   }
+   // Soaring Burj Khalifa
+   const kx=400;
+   ctx.fillStyle='#94a3b8';
+   for(const [w,y1,y2] of [[78,G-105,G],[58,G-158,G-105],[40,G-202,G-158],[24,G-236,G-202],[12,G-256,G-236]])ctx.fillRect(kx-w/2,y1,w,y2-y1);
+   ctx.strokeStyle='#e0f2fe';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(kx,G-256);ctx.lineTo(kx,G-286);ctx.stroke();
+   ctx.fillStyle='#38bdf8';ctx.fillRect(kx-3,G-256,6,256);
+   // Fountain jets
+   ctx.strokeStyle='rgba(186,230,253,0.8)';ctx.lineWidth=2.5;
+   for(const fx of [310,340,460,490]){ctx.beginPath();ctx.moveTo(fx,G-10);ctx.quadraticCurveTo(fx,G-65,fx+10,G-10);ctx.stroke()}
+   ctx.fillStyle='#1b2333';ctx.fillRect(0,G,W,H-G);
+  }else if(roadId==='eiffel'){
+   ctx.fillStyle='#fef3c7';for(let i=0;i<28;i++)ctx.fillRect((i*83)%W,(i*31)%160,2,2);
+   // Parisian skyline
+   ctx.fillStyle='#1e1b4b';for(let x=0;x<W;x+=80)ctx.fillRect(x,G-68-((x/80)%2)*24,72,92);
+   // Iconic Eiffel Tower
+   const ex=400;
+   ctx.fillStyle='#b45309';ctx.strokeStyle='#ffd166';ctx.lineWidth=2.5;
+   ctx.beginPath();ctx.moveTo(ex-86,G);ctx.quadraticCurveTo(ex-26,G-130,ex-8,G-258);ctx.lineTo(ex+8,G-258);ctx.quadraticCurveTo(ex+26,G-130,ex+86,G);ctx.lineTo(ex+52,G);ctx.quadraticCurveTo(ex,G-90,ex-52,G);ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.fillStyle='#fde68a';ctx.fillRect(ex-54,G-82,108,8);ctx.fillRect(ex-30,G-150,60,7);
+   ctx.fillStyle='#fef08a';ctx.beginPath();ctx.arc(ex,G-262,5,0,7);ctx.fill();
+   ctx.fillStyle='#232938';ctx.fillRect(0,G,W,H-G);
+  }else if(roadId==='fuji'){
+   // Glowing sun
+   ctx.fillStyle='#fff1f2';ctx.beginPath();ctx.arc(170,115,32,0,7);ctx.fill();
+   // Mount Fuji
+   const fx=410;
+   ctx.fillStyle='#475569';ctx.beginPath();ctx.moveTo(fx-250,G-48);ctx.quadraticCurveTo(fx-80,G-125,fx-34,94);ctx.lineTo(fx+34,94);ctx.quadraticCurveTo(fx+80,G-125,fx+250,G-48);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#f8fafc';ctx.beginPath();ctx.moveTo(fx-78,162);ctx.quadraticCurveTo(fx-48,132,fx-34,94);ctx.lineTo(fx+34,94);ctx.quadraticCurveTo(fx+48,132,fx+78,162);ctx.lineTo(fx+40,148);ctx.lineTo(fx,172);ctx.lineTo(fx-40,148);ctx.closePath();ctx.fill();
+   // Lake
+   ctx.fillStyle='#60a5fa';ctx.fillRect(0,G-48,W,28);
+   // Red pagoda
+   ctx.fillStyle='#b91c1c';for(let k=0;k<4;k++){ctx.fillRect(632+k*2,G-62-k*28,36-k*4,22);ctx.fillStyle='#1e293b';ctx.fillRect(622+k*2,G-68-k*28,56-k*4,8);ctx.fillStyle='#b91c1c'}
+   // Cherry blossom tree
+   ctx.fillStyle='#f472b6';ctx.beginPath();ctx.arc(110,G-76,34,0,7);ctx.fill();
+   ctx.fillStyle='#2f3742';ctx.fillRect(0,G,W,H-G);
+  }else if(roadId==='statue'){
+   // Harbor skyline
+   ctx.fillStyle='#0f172a';for(const [bx,bw,bh] of [[40,46,120],[96,38,95],[146,48,140],[560,50,115],[626,42,145],[682,56,105]])ctx.fillRect(bx,G-bh-22,bw,bh);
+   // Harbor water
+   ctx.fillStyle='#0e7490';ctx.fillRect(0,G-44,W,26);
+   // Statue of Liberty
+   const sx=400;
+   ctx.fillStyle='#94a3b8';ctx.fillRect(sx-32,G-92,64,74);ctx.fillStyle='#cbd5e1';ctx.fillRect(sx-38,G-100,76,10);
+   // Robe & torso
+   ctx.fillStyle='#2dd4bf';ctx.beginPath();ctx.moveTo(sx-22,G-100);ctx.lineTo(sx-14,G-186);ctx.lineTo(sx+14,G-186);ctx.lineTo(sx+22,G-100);ctx.closePath();ctx.fill();
+   // Head & crown
+   ctx.beginPath();ctx.arc(sx,G-198,11,0,7);ctx.fill();
+   for(let a=-1.4;a<=1.4;a+=0.45){ctx.strokeStyle='#5eead4';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx,G-202);ctx.lineTo(sx+Math.sin(a)*20,G-202-Math.cos(a)*18);ctx.stroke()}
+   // Raised torch arm + glowing flame
+   ctx.strokeStyle='#2dd4bf';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(sx+12,G-178);ctx.lineTo(sx+28,G-228);ctx.stroke();
+   ctx.fillStyle='rgba(254,240,138,0.45)';ctx.beginPath();ctx.arc(sx+28,G-242,20,0,7);ctx.fill();
+   ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(sx+28,G-242,8,0,7);ctx.fill();
+   ctx.fillStyle='#1f2c38';ctx.fillRect(0,G,W,H-G);
   }else{
    // Country road
    ctx.fillStyle='#89b963';ctx.fillRect(0,G-65,W,65);
@@ -4440,7 +4723,7 @@ function resize(){const w=wrap.clientWidth||800,h=wrap.clientHeight||Math.round(
 addEventListener('resize',resize);if(globalThis.ResizeObserver)new ResizeObserver(resize).observe(wrap);
 function isDarkRoad(){
  const r=H0.road||resolveRoad();
- return ['neon','rain','highway','bridge','volcano','space','harbor'].includes(r)||(S.background==='night');
+ return ['neon','rain','highway','bridge','volcano','space','harbor','burjkhalifa','eiffel','statue'].includes(r)||(S.background==='night');
 }
 function spikes(x,y,w,h,col){
  const metal=col==='#e4572e';
@@ -4501,7 +4784,7 @@ function drawStone(t){
 }
 function drawGoose(t){
  // Grounded contact shadow & bold dark outline so white goose pops clearly even on Snow road!
- const brightRoad=['snow','coastal','desert','sakura','lavender','farm','suburban','airport'].includes(H0.road);
+ const brightRoad=['snow','coastal','desert','sakura','lavender','farm','suburban','airport','tajmahal','redfort','qutubminar','gateway','hawamahal','kashmir','fuji'].includes(H0.road);
  cx.fillStyle='rgba(0,0,0,0.36)';
  cx.beginPath();cx.ellipse(t.cx,G+2.5,17,4,0,0,Math.PI*2);cx.fill();
  cx.save();cx.translate(t.cx,G+1);cx.scale(t.d,1);
@@ -5832,6 +6115,401 @@ function drawRoadScenery(roadId,scene,isDark){
   cx.fillStyle='#38bdf8';cx.fillRect(sx-42,157,20,6);
   return;
  }
+ // === 10 FAMOUS INDIA & WORLD LANDMARK / NATURE ROADS ===
+ if(roadId==='tajmahal'){
+  const sk=cx.createLinearGradient(0,0,0,G);
+  if(scene.night){sk.addColorStop(0,'#0f172a');sk.addColorStop(1,'#334155')}
+  else{sk.addColorStop(0,'#7dd3fc');sk.addColorStop(0.55,'#fde68a');sk.addColorStop(1,'#fecdd3')}
+  cx.fillStyle=sk;cx.fillRect(0,0,W,G-10);
+  // Soft morning sun glow
+  cx.fillStyle=scene.night?'rgba(255,244,194,0.35)':'rgba(255,247,214,0.72)';
+  cx.beginPath();cx.arc(165,126,38,0,Math.PI*2);cx.fill();
+  // Distant riverbank trees
+  const fOff=-((camX*0.18)%W);
+  for(const ox of [fOff,fOff+W]){
+   cx.fillStyle=scene.night?'#132a1e':'#4d7c43';
+   for(let tx=0;tx<W;tx+=76){cx.beginPath();cx.arc(ox+tx+30,G-24,36,Math.PI,0);cx.fill()}
+  }
+  // Taj Mahal (anchored right behind the road deck at G-10; peak at y=104, well clear of HUD!)
+  const mOff=-((camX*0.14)%W);
+  for(const ox of [mOff,mOff+W]){
+   const tx=ox+410;
+   // Wide marble plinth
+   cx.fillStyle=scene.night?'#cbd5e1':'#f1f5f9';cx.fillRect(tx-158,G-46,316,24);
+   cx.fillStyle=scene.night?'#94a3b8':'#e2e8f0';
+   for(let ax=tx-142;ax<=tx+130;ax+=28)cx.fillRect(ax,G-38,14,14);
+   // 4 slender minarets
+   for(const [mx,mh] of [[tx-148,142],[tx-106,128],[tx+106,128],[tx+148,142]]){
+    cx.fillStyle=scene.night?'#cbd5e1':'#f8fafc';
+    cx.beginPath();cx.moveTo(mx-6,G-46);cx.lineTo(mx-4,G-46-mh);cx.lineTo(mx+4,G-46-mh);cx.lineTo(mx+6,G-46);cx.closePath();cx.fill();
+    cx.fillStyle=scene.night?'#94a3b8':'#cbd5e1';
+    cx.fillRect(mx-7,G-46-mh*0.36,14,4);cx.fillRect(mx-6,G-46-mh*0.72,12,4);
+    cx.fillStyle=scene.night?'#e2e8f0':'#fffdf7';
+    cx.beginPath();cx.arc(mx,G-46-mh-3,5.5,Math.PI,0);cx.fill();
+   }
+   // Main mausoleum body
+   cx.fillStyle=scene.night?'#cbd5e1':'#fffdf7';cx.fillRect(tx-78,G-136,156,90);
+   cx.fillStyle=scene.night?'#94a3b8':'#e2e8f0';cx.fillRect(tx-78,G-136,156,5);
+   // Flanking side domes (chhatris)
+   for(const sx of [tx-52,tx+52]){
+    cx.fillStyle=scene.night?'#e2e8f0':'#fffdf7';
+    cx.fillRect(sx-14,G-152,28,16);
+    cx.beginPath();cx.arc(sx,G-152,16,Math.PI,0);cx.fill();
+   }
+   // Grand central onion dome + golden kalasha finial
+   cx.fillStyle=scene.night?'#e2e8f0':'#fffdf7';
+   cx.beginPath();cx.moveTo(tx-38,G-136);cx.bezierCurveTo(tx-50,G-186,tx-18,G-216,tx,G-224);cx.bezierCurveTo(tx+18,G-216,tx+50,G-186,tx+38,G-136);cx.closePath();cx.fill();
+   cx.strokeStyle='#d97706';cx.lineWidth=2;cx.beginPath();cx.moveTo(tx,G-224);cx.lineTo(tx,G-238);cx.stroke();
+   // Subtle dome shade
+   cx.fillStyle='rgba(148,163,184,0.22)';
+   cx.beginPath();cx.moveTo(tx+4,G-136);cx.bezierCurveTo(tx+28,G-156,tx+40,G-196,tx,G-224);cx.bezierCurveTo(tx+18,G-216,tx+50,G-186,tx+38,G-136);cx.closePath();cx.fill();
+   // Grand central iwan arch + stacked side arches
+   cx.fillStyle=scene.night?'#334155':'#64748b';
+   cx.beginPath();cx.moveTo(tx-22,G-46);cx.lineTo(tx-22,G-102);cx.quadraticCurveTo(tx,G-126,tx+22,G-102);cx.lineTo(tx+22,G-46);cx.closePath();cx.fill();
+   for(const sx of [tx-54,tx+54]){
+    for(const sy of [G-76,G-112]){
+     cx.beginPath();cx.moveTo(sx-9,sy+24);cx.lineTo(sx-9,sy+6);cx.quadraticCurveTo(sx,sy-6,sx+9,sy+6);cx.lineTo(sx+9,sy+24);cx.closePath();cx.fill();
+    }
+   }
+  }
+  // Mughal garden lawn, reflecting pool & cypress trees
+  const rOff=-((camX*0.36)%W);
+  for(const ox of [rOff,rOff+W]){
+   cx.fillStyle=scene.night?'#14532d':'#15803d';cx.fillRect(ox,G-22,W,12);
+   cx.fillStyle=scene.night?'#1e3a5f':'#38bdf8';cx.fillRect(ox+260,G-22,280,10);
+   cx.fillStyle='rgba(255,255,255,0.45)';cx.fillRect(ox+310,G-19,180,3);
+   for(const px of [90,150,210,590,650,710]){
+    cx.fillStyle=scene.night?'#064e3b':'#166534';
+    cx.beginPath();cx.ellipse(ox+px,G-44,9,26,0,0,Math.PI*2);cx.fill();
+   }
+  }
+  return;
+ }
+ if(roadId==='redfort'){
+  const sk=cx.createLinearGradient(0,0,0,G);
+  if(scene.night){sk.addColorStop(0,'#0f172a');sk.addColorStop(1,'#3b1d1d')}
+  else{sk.addColorStop(0,'#38bdf8');sk.addColorStop(0.62,'#bae6fd');sk.addColorStop(1,'#fef3c7')}
+  cx.fillStyle=sk;cx.fillRect(0,0,W,G-10);
+  // Sweeping Lal Qila ramparts (peak at y=98 including flagpole)
+  const mOff=-((camX*0.16)%W);
+  for(const ox of [mOff,mOff+W]){
+   cx.fillStyle=scene.night?'#5c1515':'#991b1b';cx.fillRect(ox,G-108,W,86);
+   cx.fillStyle=scene.night?'#7f1d1d':'#b91c1c';
+   for(let bx=0;bx<W;bx+=26){cx.beginPath();cx.arc(ox+bx+11,G-108,9,Math.PI,0);cx.fill()}
+   // Lahori Gate centerpiece
+   const gx=ox+410;
+   cx.fillStyle=scene.night?'#450a0a':'#7f1d1d';cx.fillRect(gx-92,G-168,184,146);
+   cx.fillStyle=scene.night?'#7f1d1d':'#b91c1c';cx.fillRect(gx-98,G-172,196,8);
+   // Recessed Mughal arch
+   cx.fillStyle=scene.night?'#1f0909':'#450a0a';
+   cx.beginPath();cx.moveTo(gx-32,G-22);cx.lineTo(gx-32,G-104);cx.quadraticCurveTo(gx,G-136,gx+32,G-104);cx.lineTo(gx+32,G-22);cx.closePath();cx.fill();
+   // Upper decorative gallery arches
+   cx.fillStyle=scene.night?'#7f1d1d':'#fde68a';
+   for(let ax=gx-64;ax<=gx+64;ax+=32){cx.fillRect(ax-6,G-154,12,18)}
+   // Side octagonal turrets & white marble chhatris
+   for(const tx of [gx-74,gx+74]){
+    cx.fillStyle=scene.night?'#5c1515':'#991b1b';cx.fillRect(tx-14,G-196,28,32);
+    cx.fillStyle=scene.night?'#cbd5e1':'#f8fafc';cx.beginPath();cx.arc(tx,G-196,15,Math.PI,0);cx.fill();
+   }
+   // Waving Indian tricolor flag
+   cx.strokeStyle='#e2e8f0';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(gx,G-168);cx.lineTo(gx,G-232);cx.stroke();
+   const wv=Math.sin(Date.now()/220)*3.2;
+   cx.fillStyle='#f97316';cx.fillRect(gx+1,G-232,42,8);
+   cx.fillStyle='#ffffff';cx.fillRect(gx+1,G-224+wv*0.2,42,8);
+   cx.fillStyle='#15803d';cx.fillRect(gx+1,G-216+wv*0.35,42,8);
+   cx.fillStyle='#1d4ed8';cx.beginPath();cx.arc(gx+22,G-220+wv*0.2,3,0,Math.PI*2);cx.fill();
+  }
+  const rOff=-((camX*0.34)%W);
+  for(const ox of [rOff,rOff+W]){
+   cx.fillStyle=scene.night?'#14532d':'#16a34a';cx.fillRect(ox,G-22,W,12);
+   for(const px of [120,660]){cx.fillStyle=scene.night?'#064e3b':'#15803d';cx.beginPath();cx.arc(ox+px,G-34,16,Math.PI,0);cx.fill()}
+  }
+  return;
+ }
+ if(roadId==='qutubminar'){
+  const sk=cx.createLinearGradient(0,0,0,G);
+  if(scene.night){sk.addColorStop(0,'#0f172a');sk.addColorStop(1,'#3f2b1e')}
+  else{sk.addColorStop(0,'#60a5fa');sk.addColorStop(0.6,'#dbeafe');sk.addColorStop(1,'#fed7aa')}
+  cx.fillStyle=sk;cx.fillRect(0,0,W,G-10);
+  const mOff=-((camX*0.16)%W);
+  for(const ox of [mOff,mOff+W]){
+   // Mehrauli arched sandstone ruins
+   cx.fillStyle=scene.night?'#57331a':'#b45309';cx.fillRect(ox+90,G-92,190,70);
+   cx.fillStyle=scene.night?'#0f172a':'#dbeafe';
+   for(const ax of [125,180,235]){cx.beginPath();cx.moveTo(ox+ax-14,G-22);cx.lineTo(ox+ax-14,G-62);cx.quadraticCurveTo(ox+ax,G-78,ox+ax+14,G-62);cx.lineTo(ox+ax+14,G-22);cx.closePath();cx.fill()}
+   // Tall tapering fluted Qutub Minar (offset cleanly from center timer pill!)
+   const qx=ox+470;
+   cx.fillStyle=scene.night?'#7c2d12':'#c2410c';
+   cx.beginPath();cx.moveTo(qx-34,G-22);cx.lineTo(qx-16,G-242);cx.lineTo(qx+16,G-242);cx.lineTo(qx+34,G-22);cx.closePath();cx.fill();
+   // Upper pale marble storeys
+   cx.fillStyle=scene.night?'#cbd5e1':'#fde68a';
+   cx.beginPath();cx.moveTo(qx-20,G-188);cx.lineTo(qx-16,G-242);cx.lineTo(qx+16,G-242);cx.lineTo(qx+20,G-188);cx.closePath();cx.fill();
+   // Fluting lines
+   cx.strokeStyle='rgba(0,0,0,0.22)';cx.lineWidth=1.5;
+   for(let fi=-2;fi<=2;fi++){cx.beginPath();cx.moveTo(qx+fi*11,G-22);cx.lineTo(qx+fi*5,G-242);cx.stroke()}
+   // Carved balconies
+   cx.fillStyle=scene.night?'#451a03':'#7c2d12';
+   for(const [by,bw] of [[G-78,66],[G-134,54],[G-188,44],[G-222,36]])cx.fillRect(qx-bw/2,by,bw,7);
+   // Alai Darwaza dome
+   cx.fillStyle=scene.night?'#5c1d0a':'#9a3412';cx.fillRect(ox+600,G-92,98,70);
+   cx.fillStyle=scene.night?'#cbd5e1':'#f8fafc';cx.beginPath();cx.arc(ox+649,G-92,30,Math.PI,0);cx.fill();
+  }
+  const rOff=-((camX*0.34)%W);
+  for(const ox of [rOff,rOff+W]){
+   cx.fillStyle=scene.night?'#1a330a':'#4d7c0f';cx.fillRect(ox,G-22,W,12);
+   for(const tx of [330,720]){
+    cx.fillStyle='#5c3a21';cx.fillRect(ox+tx-4,G-62,8,40);
+    cx.fillStyle=scene.night?'#14532d':'#166534';cx.beginPath();cx.arc(ox+tx,G-66,18,0,Math.PI*2);cx.fill();
+   }
+  }
+  return;
+ }
+ if(roadId==='gateway'){
+  const sk=cx.createLinearGradient(0,0,0,G);
+  if(scene.night){sk.addColorStop(0,'#0c192c');sk.addColorStop(1,'#1e3a5f')}
+  else{sk.addColorStop(0,'#0284c7');sk.addColorStop(0.55,'#7dd3fc');sk.addColorStop(1,'#fdba74')}
+  cx.fillStyle=sk;cx.fillRect(0,0,W,G-10);
+  // Warm sun over Arabian Sea
+  cx.fillStyle=scene.night?'rgba(255,244,194,0.45)':'rgba(254,240,138,0.85)';
+  cx.beginPath();cx.arc(140,148,30,0,Math.PI*2);cx.fill();
+  // Shimmering Arabian Sea + gently rocking boats
+  cx.fillStyle=scene.night?'#0f2b46':'#0369a1';cx.fillRect(0,G-82,W,72);
+  const wShift=(Date.now()/28)%80;
+  cx.fillStyle=scene.night?'rgba(148,163,184,0.3)':'rgba(186,230,253,0.55)';
+  for(let wx=-80;wx<W+80;wx+=80)cx.fillRect(wx-wShift,G-64,42,3.5),cx.fillRect(wx+22-wShift,G-46,34,3);
+  const bx=((Date.now()/38-camX*0.2)%W+W)%W;
+  cx.fillStyle='#f8fafc';cx.beginPath();cx.moveTo(bx,G-72);cx.lineTo(bx+26,G-72);cx.lineTo(bx+8,G-104);cx.closePath();cx.fill();
+  cx.fillStyle='#78350f';cx.fillRect(bx-10,G-72,44,9);
+  // Gateway of India basalt triumphal arch
+  const mOff=-((camX*0.18)%W);
+  for(const ox of [mOff,mOff+W]){
+   const gx=ox+410;
+   cx.fillStyle=scene.night?'#573b1f':'#b45309';cx.fillRect(gx-126,G-158,252,136);
+   cx.fillStyle=scene.night?'#784f24':'#d97706';cx.fillRect(gx-132,G-168,264,12);
+   // 4 corner domed turrets
+   for(const tx of [gx-116,gx-60,gx+60,gx+116]){
+    cx.fillStyle=scene.night?'#452c13':'#92400e';cx.fillRect(tx-13,G-196,26,30);
+    cx.fillStyle=scene.night?'#d97706':'#fde68a';cx.beginPath();cx.arc(tx,G-196,13,Math.PI,0);cx.fill();
+   }
+   // Grand central pointed arch revealing sky/sea
+   cx.fillStyle=scene.night?'#1e3a5f':'#7dd3fc';
+   cx.beginPath();cx.moveTo(gx-42,G-22);cx.lineTo(gx-42,G-106);cx.quadraticCurveTo(gx,G-140,gx+42,G-106);cx.lineTo(gx+42,G-22);cx.closePath();cx.fill();
+   cx.fillStyle=scene.night?'#0f2b46':'#0369a1';cx.fillRect(gx-42,G-82,84,60);
+   // Side arches
+   for(const ax of [gx-88,gx+88]){
+    cx.fillStyle=scene.night?'#1e3a5f':'#7dd3fc';
+    cx.beginPath();cx.moveTo(ax-17,G-22);cx.lineTo(ax-17,G-82);cx.quadraticCurveTo(ax,G-100,ax+17,G-82);cx.lineTo(ax+17,G-22);cx.closePath();cx.fill();
+   }
+  }
+  // Seaside promenade railing
+  const rOff=-((camX*0.36)%W);
+  for(const ox of [rOff,rOff+W]){
+   cx.fillStyle='#475569';cx.fillRect(ox,G-22,W,12);
+   cx.fillStyle='#cbd5e1';for(let px=0;px<W;px+=44)cx.fillRect(ox+px,G-32,4,12);
+  }
+  return;
+ }
+ if(roadId==='hawamahal'){
+  const sk=cx.createLinearGradient(0,0,0,G);
+  if(scene.night){sk.addColorStop(0,'#1e1b2e');sk.addColorStop(1,'#6b2140')}
+  else{sk.addColorStop(0,'#fb923c');sk.addColorStop(0.5,'#fda4af');sk.addColorStop(1,'#fef3c7')}
+  cx.fillStyle=sk;cx.fillRect(0,0,W,G-10);
+  // Hawa Mahal Pink City layered honeycomb palace
+  const mOff=-((camX*0.18)%W);
+  for(const ox of [mOff,mOff+W]){
+   const hx=ox+410;
+   const tiers=[[320,48,0],[276,42,48],[226,38,90],[168,34,128],[104,28,162]];
+   for(const [tw,th,yOff] of tiers){
+    const y=G-22-yOff-th;
+    cx.fillStyle=scene.night?'#881337':'#e11d48';cx.fillRect(hx-tw/2,y,tw,th);
+    cx.fillStyle=scene.night?'#9f1239':'#fb7185';cx.fillRect(hx-tw/2,y,tw,th-4);
+    cx.fillStyle=scene.night?'#fda4af':'#fef3c7';cx.fillRect(hx-tw/2-4,y-3,tw+8,3.5);
+    const cnt=Math.max(3,Math.floor(tw/28));
+    for(let i=0;i<cnt;i++){
+     const wx=hx-tw/2+(i+0.5)*(tw/cnt);
+     cx.fillStyle=scene.night?'#fde68a':'#881337';
+     cx.beginPath();cx.arc(wx,y+12,5.5,Math.PI,0);cx.fillRect(wx-5.5,y+12,11,th-15);cx.fill();
+    }
+   }
+   cx.fillStyle=scene.night?'#9f1239':'#f43f5e';cx.beginPath();cx.arc(hx,G-212,24,Math.PI,0);cx.fill();
+   // Flanking Jaipur arches & courtyard wall
+   cx.fillStyle=scene.night?'#6b1230':'#fb7185';cx.fillRect(ox,G-48,W,26);
+   cx.fillStyle=scene.night?'#fda4af':'#fef3c7';cx.fillRect(ox,G-50,W,3.5);
+  }
+  const rOff=-((camX*0.36)%W);
+  for(const ox of [rOff,rOff+W]){
+   for(const px of [110,690]){cx.fillStyle='#5c3a21';cx.fillRect(ox+px-4,G-56,8,34);cx.fillStyle='#166534';cx.beginPath();cx.arc(ox+px,G-62,18,0,Math.PI*2);cx.fill()}
+  }
+  return;
+ }
+ if(roadId==='kashmir'){
+  const sk=cx.createLinearGradient(0,0,0,G);
+  if(scene.night){sk.addColorStop(0,'#0c1a2b');sk.addColorStop(1,'#1e3a5f')}
+  else{sk.addColorStop(0,'#0284c7');sk.addColorStop(0.55,'#bae6fd');sk.addColorStop(1,'#f0f9ff')}
+  cx.fillStyle=sk;cx.fillRect(0,0,W,G-10);
+  // Towering snow-capped Himalayan peaks (peaks cleanly between y=90..130)
+  const mOff=-((camX*0.12)%W);
+  for(const ox of [mOff,mOff+W]){
+   for(const [px,pw,py] of [[110,250,122],[330,300,90],[570,280,108],[760,220,132]]){
+    cx.fillStyle=scene.night?'#334155':'#64748b';
+    cx.beginPath();cx.moveTo(ox+px-pw/2,G-64);cx.lineTo(ox+px,py);cx.lineTo(ox+px+pw/2,G-64);cx.closePath();cx.fill();
+    cx.fillStyle=scene.night?'#cbd5e1':'#f8fafc';
+    cx.beginPath();cx.moveTo(ox+px-pw*0.22,py+(G-64-py)*0.42);cx.lineTo(ox+px,py);cx.lineTo(ox+px+pw*0.22,py+(G-64-py)*0.42);cx.lineTo(ox+px,py+(G-64-py)*0.52);cx.closePath();cx.fill();
+   }
+  }
+  // Shimmering Dal Lake + gently gliding Shikara boats
+  cx.fillStyle=scene.night?'#0c4a6e':'#0284c7';cx.fillRect(0,G-64,W,54);
+  const wShift=(Date.now()/36)%90;
+  cx.fillStyle='rgba(224,242,254,0.38)';
+  for(let wx=-90;wx<W+90;wx+=90)cx.fillRect(wx-wShift,G-50,48,4),cx.fillRect(wx+28-wShift,G-34,36,3);
+  const sx=((Date.now()/30-camX*0.22)%(W+160)+W+160)%(W+160)-80;
+  cx.fillStyle='#78350f';cx.beginPath();cx.moveTo(sx-38,G-40);cx.lineTo(sx+42,G-40);cx.lineTo(sx+28,G-29);cx.lineTo(sx-26,G-29);cx.closePath();cx.fill();
+  cx.fillStyle='#e11d48';cx.fillRect(sx-16,G-56,34,15);cx.fillStyle='#fde68a';cx.fillRect(sx-20,G-60,42,5);
+  // Golden-crimson Chinar & alpine pine silhouettes
+  const rOff=-((camX*0.34)%W);
+  for(const ox of [rOff,rOff+W]){
+   for(const [tx,col] of [[95,'#ea580c'],[265,'#dc2626'],[540,'#eab308'],[705,'#166534']]){
+    cx.fillStyle='#5c3a21';cx.fillRect(ox+tx-4,G-76,8,54);
+    cx.fillStyle=col;cx.beginPath();cx.arc(ox+tx,G-86,24,0,Math.PI*2);cx.fill();
+   }
+  }
+  return;
+ }
+ if(roadId==='burjkhalifa'){
+  const sk=cx.createLinearGradient(0,0,0,G);
+  sk.addColorStop(0,'#060b1d');sk.addColorStop(0.58,'#1b254b');sk.addColorStop(1,'#b45309');
+  cx.fillStyle=sk;cx.fillRect(0,0,W,G-10);
+  // Twinkling twilight stars
+  cx.fillStyle='#fef9c3';
+  for(let i=0;i<42;i++)cx.fillRect((i*67+13)%W,(i*37+9)%165,1.8,1.8);
+  // Dubai skyscraper skyline + Soaring Burj Khalifa
+  const mOff=-((camX*0.14)%W);
+  for(const ox of [mOff,mOff+W]){
+   for(const [bx,bw,bh] of [[30,54,120],[100,44,96],[168,58,148],[250,42,108],[555,54,138],[625,46,112],[688,62,154]]){
+    cx.fillStyle='#0f172a';cx.fillRect(ox+bx,G-10-bh,bw,bh);
+    cx.fillStyle='rgba(253,224,71,0.58)';
+    for(let wy=G-bh+8;wy<G-22;wy+=18)for(let wx=ox+bx+8;wx<ox+bx+bw-8;wx+=14)cx.fillRect(wx,wy,6,8);
+   }
+   // Iconic stepped Burj Khalifa (offset right of center timer pill!)
+   const kx=ox+475;
+   cx.fillStyle='#64748b';
+   for(const [w,h] of [[78,96],[58,144],[40,186],[24,218],[12,238]])cx.fillRect(kx-w/2,G-10-h,w,h);
+   // Gleaming silver glass core
+   cx.fillStyle='#cbd5e1';cx.fillRect(kx-4,G-10-238,8,238);
+   // Spire & pulsing aviation beacon
+   cx.strokeStyle='#e0f2fe';cx.lineWidth=2.6;cx.beginPath();cx.moveTo(kx,G-248);cx.lineTo(kx,G-260);cx.stroke();
+   if(Math.sin(Date.now()/280)>0){cx.fillStyle='#ef4444';cx.beginPath();cx.arc(kx,G-260,3.5,0,Math.PI*2);cx.fill()}
+   // Dubai Fountain animated water jets
+   const fPulse=Math.sin(Date.now()/220)*14;
+   cx.strokeStyle='rgba(186,230,253,0.72)';cx.lineWidth=2.5;
+   for(const fx of [kx-78,kx-56,kx+56,kx+78]){
+    cx.beginPath();cx.moveTo(fx,G-14);cx.quadraticCurveTo(fx,G-68-fPulse,fx+10,G-14);cx.stroke();
+   }
+  }
+  return;
+ }
+ if(roadId==='eiffel'){
+  const sk=cx.createLinearGradient(0,0,0,G);
+  sk.addColorStop(0,'#0f172a');sk.addColorStop(0.56,'#312e81');sk.addColorStop(1,'#be185d');
+  cx.fillStyle=sk;cx.fillRect(0,0,W,G-10);
+  cx.fillStyle='#fef3c7';
+  for(let i=0;i<36;i++)cx.fillRect((i*83+7)%W,(i*31+11)%160,1.8,1.8);
+  const mOff=-((camX*0.16)%W);
+  for(const ox of [mOff,mOff+W]){
+   // Parisian Haussmann buildings
+   cx.fillStyle='#1e1b4b';
+   for(let x=0;x<W;x+=82)cx.fillRect(ox+x,G-64-((x/82)%2)*24,74,80);
+   // Iconic Eiffel Tower (offset right of center timer pill!)
+   const ex=ox+470;
+   cx.fillStyle='#92400e';cx.strokeStyle='#ffd166';cx.lineWidth=2;
+   cx.beginPath();cx.moveTo(ex-82,G-10);cx.quadraticCurveTo(ex-24,G-126,ex-7,G-248);cx.lineTo(ex+7,G-248);cx.quadraticCurveTo(ex+24,G-126,ex+82,G-10);cx.lineTo(ex+50,G-10);cx.quadraticCurveTo(ex,G-86,ex-50,G-10);cx.closePath();cx.fill();cx.stroke();
+   // Observation decks
+   cx.fillStyle='#fde68a';cx.fillRect(ex-50,G-80,100,7);cx.fillRect(ex-28,G-144,56,6);
+   // Champagne sparkling lights
+   const tSpark=Date.now()/180;
+   cx.fillStyle='#fef08a';
+   for(let i=0;i<10;i++){if(Math.sin(tSpark+i*2.3)>0.2)cx.fillRect(ex-18+(i*9)%36,G-40-i*19,2.5,2.5)}
+   // Glowing golden beacon tip
+   cx.fillStyle='rgba(254,240,138,0.45)';cx.beginPath();cx.arc(ex,G-252,12,0,Math.PI*2);cx.fill();
+   cx.fillStyle='#fef08a';cx.beginPath();cx.arc(ex,G-252,4,0,Math.PI*2);cx.fill();
+  }
+  return;
+ }
+ if(roadId==='fuji'){
+  const sk=cx.createLinearGradient(0,0,0,G);
+  if(scene.night){sk.addColorStop(0,'#0f172a');sk.addColorStop(1,'#312e81')}
+  else{sk.addColorStop(0,'#60a5fa');sk.addColorStop(0.56,'#fbcfe8');sk.addColorStop(1,'#fef3c7')}
+  cx.fillStyle=sk;cx.fillRect(0,0,W,G-10);
+  // Pastel morning sun
+  cx.fillStyle=scene.night?'rgba(255,244,194,0.4)':'rgba(255,241,242,0.88)';
+  cx.beginPath();cx.arc(165,122,34,0,Math.PI*2);cx.fill();
+  // Symmetrical snow-capped Mount Fuji
+  const mOff=-((camX*0.1)%W);
+  for(const ox of [mOff,mOff+W]){
+   const fx=ox+410;
+   cx.fillStyle=scene.night?'#334155':'#475569';
+   cx.beginPath();cx.moveTo(fx-250,G-44);cx.quadraticCurveTo(fx-84,G-126,fx-34,94);cx.lineTo(fx+34,94);cx.quadraticCurveTo(fx+84,G-126,fx+250,G-44);cx.closePath();cx.fill();
+   // Snow cap
+   cx.fillStyle=scene.night?'#cbd5e1':'#f8fafc';
+   cx.beginPath();cx.moveTo(fx-82,162);cx.quadraticCurveTo(fx-48,132,fx-34,94);cx.lineTo(fx+34,94);cx.quadraticCurveTo(fx+48,132,fx+82,162);cx.lineTo(fx+40,148);cx.lineTo(fx,172);cx.lineTo(fx-40,148);cx.closePath();cx.fill();
+  }
+  // Tranquil Lake Kawaguchiko + red Chureito pagoda + sakura trees
+  cx.fillStyle=scene.night?'#1e3a5f':'#60a5fa';cx.fillRect(0,G-44,W,34);
+  const rOff=-((camX*0.32)%W);
+  for(const ox of [rOff,rOff+W]){
+   for(let k=0;k<4;k++){
+    cx.fillStyle='#b91c1c';cx.fillRect(ox+620+k*2,G-56-k*26,34-k*4,20);
+    cx.fillStyle='#1e293b';cx.fillRect(ox+612+k*2,G-62-k*26,50-k*4,7);
+   }
+   for(const tx of [105,220]){
+    cx.fillStyle='#5c3e2e';cx.fillRect(ox+tx-4,G-62,8,40);
+    cx.fillStyle='#f472b6';cx.beginPath();cx.arc(ox+tx,G-72,26,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#fbcfe8';cx.beginPath();cx.arc(ox+tx-8,G-80,14,0,Math.PI*2);cx.fill();
+   }
+  }
+  return;
+ }
+ if(roadId==='statue'){
+  const sk=cx.createLinearGradient(0,0,0,G);
+  sk.addColorStop(0,'#0c1e2e');sk.addColorStop(0.58,'#134e4a');sk.addColorStop(1,'#0f766e');
+  cx.fillStyle=sk;cx.fillRect(0,0,W,G-10);
+  cx.fillStyle='#fef9c3';
+  for(let i=0;i<32;i++)cx.fillRect((i*73+11)%W,(i*41+9)%155,1.8,1.8);
+  const mOff=-((camX*0.14)%W);
+  for(const ox of [mOff,mOff+W]){
+   // Manhattan skyline silhouette
+   cx.fillStyle='#0f172a';
+   for(const [bx,bw,bh] of [[24,48,118],[84,38,94],[136,52,144],[202,42,102],[578,50,118],[642,42,148],[698,58,108]]){
+    cx.fillRect(ox+bx,G-42-bh,bw,bh);
+    cx.fillStyle='rgba(254,240,138,0.48)';
+    for(let wy=G-36-bh;wy<G-50;wy+=16)cx.fillRect(ox+bx+10,wy,5,7),cx.fillRect(ox+bx+24,wy,5,7);
+    cx.fillStyle='#0f172a';
+   }
+   // Iconic Statue of Liberty (offset right of center timer pill!)
+   const sx=ox+470;
+   // Stone pedestal
+   cx.fillStyle='#94a3b8';cx.fillRect(sx-30,G-94,60,54);
+   cx.fillStyle='#cbd5e1';cx.fillRect(sx-36,G-102,72,9);
+   // Verdigris copper robed figure
+   cx.fillStyle='#2dd4bf';
+   cx.beginPath();cx.moveTo(sx-20,G-102);cx.lineTo(sx-12,G-184);cx.lineTo(sx+12,G-184);cx.lineTo(sx+20,G-102);cx.closePath();cx.fill();
+   // Head + 7-point spiked crown
+   cx.beginPath();cx.arc(sx,G-196,10,0,Math.PI*2);cx.fill();
+   cx.strokeStyle='#5eead4';cx.lineWidth=2;
+   for(let a=-1.35;a<=1.35;a+=0.45){cx.beginPath();cx.moveTo(sx,G-200);cx.lineTo(sx+Math.sin(a)*18,G-200-Math.cos(a)*16);cx.stroke()}
+   // Raised arm & glowing golden torch (apex at y=86, well clear of HUD!)
+   cx.strokeStyle='#2dd4bf';cx.lineWidth=7;cx.beginPath();cx.moveTo(sx+10,G-176);cx.lineTo(sx+26,G-224);cx.stroke();
+   const tg=1+Math.sin(Date.now()/180)*0.15;
+   cx.fillStyle='rgba(254,240,138,0.38)';cx.beginPath();cx.arc(sx+26,G-238,18*tg,0,Math.PI*2);cx.fill();
+   cx.fillStyle='#facc15';cx.beginPath();cx.arc(sx+26,G-238,7,0,Math.PI*2);cx.fill();
+  }
+  // Shimmering NY Harbor water
+  cx.fillStyle='#0e7490';cx.fillRect(0,G-42,W,32);
+  const wShift=(Date.now()/34)%80;
+  cx.fillStyle='rgba(153,246,228,0.35)';
+  for(let wx=-80;wx<W+80;wx+=80)cx.fillRect(wx-wShift,G-30,44,3.5);
+  return;
+ }
  // Default: Scenic Country Village Road ('road')
  const fOff=-((camX*0.24)%W);
  for(const ox of [fOff,fOff+W]){
@@ -5903,6 +6581,16 @@ function drawPlatformSurface(q,roadId){
   harbor:{back:'#94a3b8',deck:'#334155',deckShade:'#1e293b',front:'#ea580c',under:'#0f172a',stroke:'#020617'},
   lavender:{back:'#c084fc',deck:'#5b4c73',deckShade:'#443859',front:'#a855f7',under:'#2e1065',stroke:'#1e1b4b'},
   space:{back:'#38bdf8',deck:'#1e1b4b',deckShade:'#0f172a',front:'#c084fc',under:'#040614',stroke:'#38bdf8'},
+  tajmahal:{back:'#f1f5f9',deck:'#3d4550',deckShade:'#2e353e',front:'#fde68a',under:'#1f252c',stroke:'#181e23'},
+  redfort:{back:'#dc2626',deck:'#3f3230',deckShade:'#2f2524',front:'#f59e0b',under:'#221a19',stroke:'#181e23'},
+  qutubminar:{back:'#c2410c',deck:'#3d3834',deckShade:'#2e2a27',front:'#d6a374',under:'#211e1c',stroke:'#181e23'},
+  gateway:{back:'#fbbf24',deck:'#343c47',deckShade:'#262d36',front:'#38bdf8',under:'#1a2026',stroke:'#181e23'},
+  hawamahal:{back:'#f472b6',deck:'#3d2e35',deckShade:'#2e2228',front:'#fdba74',under:'#1f171b',stroke:'#181e23'},
+  kashmir:{back:'#bae6fd',deck:'#2e3a47',deckShade:'#222c36',front:'#f59e0b',under:'#182028',stroke:'#181e23'},
+  burjkhalifa:{back:'#ffd166',deck:'#1b2333',deckShade:'#111722',front:'#38bdf8',under:'#090d14',stroke:'#38bdf8'},
+  eiffel:{back:'#fbbf24',deck:'#232938',deckShade:'#191e29',front:'#f472b6',under:'#10131b',stroke:'#ffd166'},
+  fuji:{back:'#f472b6',deck:'#2f3742',deckShade:'#232a33',front:'#e2e8f0',under:'#181d24',stroke:'#181e23'},
+  statue:{back:'#2dd4bf',deck:'#1f2c38',deckShade:'#162029',front:'#fbbf24',under:'#0e151b',stroke:'#2dd4bf'},
   road:{back:'#5fae3d',deck:'#4a5056',deckShade:'#3b4045',front:'#b8a482',under:'#342f29',stroke:'#24201c'}
  };
  const st=roadStyles[roadId]||roadStyles.road;
@@ -5969,7 +6657,7 @@ function drawPlatformSurface(q,roadId){
 function bg(){
  const scene=SCENES.find(item=>item.id===S.background)||SCENES[0];
  const roadId=H0.road||resolveRoad(S.lv||0);
- const isDark=Boolean(scene.night||['neon','rain','volcano','space','harbor'].includes(roadId)||(H0.night&&['prev','play','dead','celebrate'].includes(S.st)&&P&&P.x>H0.home*0.42)||scene.id==='sunset');
+ const isDark=Boolean(scene.night||['neon','rain','volcano','space','harbor','burjkhalifa','eiffel','statue'].includes(roadId)||(H0.night&&['prev','play','dead','celebrate'].includes(S.st)&&P&&P.x>H0.home*0.42)||scene.id==='sunset');
  const sk=cx.createLinearGradient(0,0,0,H);sk.addColorStop(0,scene.top);sk.addColorStop(1,scene.bottom);cx.fillStyle=sk;cx.fillRect(0,0,W,H);
  if(scene.night){
   cx.fillStyle='rgba(255,255,255,.8)';
@@ -6064,6 +6752,68 @@ function drawDiamond(dm){
  // Inner facets & bright highlight
  cx.fillStyle='#bae6fd';cx.beginPath();cx.moveTo(-6,-8);cx.lineTo(6,-8);cx.lineTo(0,-1);cx.closePath();cx.fill();
  cx.fillStyle='#e0f2fe';cx.beginPath();cx.moveTo(-11,-1);cx.lineTo(0,-1);cx.lineTo(0,11);cx.closePath();cx.fill();
+ cx.restore();
+}
+function drawPowerUp(pu){
+ const t=Date.now();
+ const bob=Math.sin(t/190+pu.x*0.05)*4;
+ const y=pu.y+bob;
+ cx.save();cx.translate(pu.x,y);
+ if(pu.k==='speed'){
+  // Diamond-bright sparkling 2× Speed Booster coin!
+  const pulse=1+Math.sin(t/130)*0.12;
+  const glow=cx.createRadialGradient(0,0,2,0,0,28*pulse);
+  glow.addColorStop(0,'rgba(255,255,255,0.95)');
+  glow.addColorStop(0.35,'rgba(56,189,248,0.68)');
+  glow.addColorStop(0.7,'rgba(254,240,138,0.32)');
+  glow.addColorStop(1,'rgba(56,189,248,0)');
+  cx.fillStyle=glow;cx.beginPath();cx.arc(0,0,28*pulse,0,Math.PI*2);cx.fill();
+  // Rotating radiant star rays
+  cx.save();cx.rotate(t/700);
+  cx.strokeStyle='rgba(255,255,255,0.88)';cx.lineWidth=2;
+  for(let i=0;i<8;i++){
+   const a=i*Math.PI/4,len=i%2?15:21;
+   cx.beginPath();cx.moveTo(Math.cos(a)*10,Math.sin(a)*10);cx.lineTo(Math.cos(a)*len,Math.sin(a)*len);cx.stroke();
+  }
+  cx.restore();
+  // Shimmering diamond-gold coin body
+  cx.scale(0.65+0.35*Math.abs(Math.sin(t/220)),1);
+  cx.fillStyle='#fef08a';cx.strokeStyle='#0284c7';cx.lineWidth=2.4;
+  cx.beginPath();cx.arc(0,0,12.5,0,Math.PI*2);cx.fill();cx.stroke();
+  // Radiant cyan diamond core facet
+  cx.fillStyle='#38bdf8';
+  cx.beginPath();cx.moveTo(0,-9);cx.lineTo(8,0);cx.lineTo(0,9);cx.lineTo(-8,0);cx.closePath();cx.fill();
+  cx.fillStyle='#e0f2fe';
+  cx.beginPath();cx.moveTo(0,-9);cx.lineTo(4,-1);cx.lineTo(0,1);cx.lineTo(-5,-1);cx.closePath();cx.fill();
+  // Crisp sparkling 4-point diamond star glint
+  const sg=0.7+0.3*Math.sin(t/110);
+  cx.fillStyle='#fff';
+  cx.beginPath();cx.moveTo(0,-5.5*sg);cx.lineTo(1.6,-1.6);cx.lineTo(5.5*sg,0);cx.lineTo(1.6,1.6);cx.lineTo(0,5.5*sg);cx.lineTo(-1.6,1.6);cx.lineTo(-5.5*sg,0);cx.lineTo(-1.6,-1.6);cx.closePath();cx.fill();
+  // Orbiting tiny diamond sparkles
+  for(let i=0;i<3;i++){
+   const a=t/260+i*2.094;
+   cx.fillStyle='#fff';cx.beginPath();cx.arc(Math.cos(a)*17,Math.sin(a)*15,1.8,0,Math.PI*2);cx.fill();
+  }
+ }else{
+  // Crisp U-shaped Horseshoe Coin & Diamond Magnet!
+  const pr=(t/450)%1;
+  cx.strokeStyle=`rgba(56,189,248,${(1-pr)*0.75})`;cx.lineWidth=2;
+  cx.beginPath();cx.arc(0,0,12+pr*14,0,Math.PI*2);cx.stroke();
+  const glow=cx.createRadialGradient(0,0,2,0,0,20);
+  glow.addColorStop(0,'rgba(239,68,68,0.45)');glow.addColorStop(1,'rgba(239,68,68,0)');
+  cx.fillStyle=glow;cx.beginPath();cx.arc(0,0,20,0,Math.PI*2);cx.fill();
+  cx.rotate(Math.sin(t/280)*0.16);
+  // Dark crisp outer rim
+  cx.strokeStyle='#1e293b';cx.lineWidth=9.5;cx.lineCap='butt';
+  cx.beginPath();cx.arc(0,-1,9,0,Math.PI,false);cx.lineTo(-9,-11);cx.moveTo(9,-1);cx.lineTo(9,-11);cx.stroke();
+  // Classic crimson magnet body
+  cx.strokeStyle='#ef4444';cx.lineWidth=5.8;
+  cx.beginPath();cx.arc(0,-1,9,0,Math.PI,false);cx.lineTo(-9,-11);cx.moveTo(9,-1);cx.lineTo(9,-11);cx.stroke();
+  // Gleaming metallic silver-white pole tips
+  cx.fillStyle='#e2e8f0';cx.strokeStyle='#1e293b';cx.lineWidth=1.2;
+  cx.fillRect(-12,-13,6,5.5);cx.strokeRect(-12,-13,6,5.5);
+  cx.fillRect(6,-13,6,5.5);cx.strokeRect(6,-13,6,5.5);
+ }
  cx.restore();
 }
 function drawProgressHud(hudColor){
@@ -6180,6 +6930,7 @@ function draw(){
   else if(t.k=='ghost'){if(t.cx>=vMin&&t.cx<=vMax)drawGhost(t)}
  }
  for(const dm of DM)if(!dm.got&&dm.x>=camX-30&&dm.x<=camX+W+30)drawDiamond(dm);
+ for(const pu of PU)if(!pu.got&&pu.x>=camX-40&&pu.x<=camX+W+40)drawPowerUp(pu);
  // Animated floating directional arrows at start of level or during returnRun
  if(S.st==='play'&&!S.returnRun&&playAge<220){
   const alpha=Math.min(1,(220-playAge)/60);
@@ -6192,6 +6943,33 @@ function draw(){
  if(S.returnRun&&S.donkey)drawDonkey(S.donkey.x);
  if(S.st=='dead'||S.st=='lose')drawGibs();
  else if(S.st!='celebrate'){
+  // Active Magnet contracting rings (no text timer shown on screen!)
+  if(S.magnetTimer>0){
+   const t=Date.now();
+   cx.save();
+   for(let i=0;i<2;i++){
+    const pr=((t/520)+i*0.5)%1;
+    const rad=46-pr*30;
+    cx.strokeStyle=`rgba(56,189,248,${(1-pr)*0.55})`;cx.lineWidth=2;
+    cx.beginPath();cx.arc(P.x+8,P.y+13,rad,0,Math.PI*2);cx.stroke();
+   }
+   cx.restore();
+  }
+  // Active 2× Speed Booster radiant streaks & glow aura (no text timer shown on screen!)
+  if(S.speedTimer>0){
+   cx.save();
+   const aura=cx.createRadialGradient(P.x+8,P.y+13,2,P.x+8,P.y+13,26);
+   aura.addColorStop(0,'rgba(255,255,255,0.45)');aura.addColorStop(0.55,'rgba(56,189,248,0.28)');aura.addColorStop(1,'rgba(56,189,248,0)');
+   cx.fillStyle=aura;cx.beginPath();cx.arc(P.x+8,P.y+13,26,0,Math.PI*2);cx.fill();
+   if(Math.abs(P.vx)>0.5){
+    cx.strokeStyle='rgba(254,240,138,0.75)';cx.lineWidth=2.2;
+    for(let i=0;i<3;i++){
+     const lx=P.x+8-P.f*(14+i*8),ly=P.y+6+i*8;
+     cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(lx-P.f*14,ly);cx.stroke();
+    }
+   }
+   cx.restore();
+  }
   if(S.invuln>0&&Math.floor(S.invuln/5)%2===0){cx.save();cx.globalAlpha=0.45;human();cx.restore()}
   else human();
  }
@@ -6229,7 +7007,7 @@ function draw(){
    cx.fillStyle='#e4572e';cx.fillRect(180,82,440*S.tm/300,10);
   }
  }
- const activeChapter=chapterForLevel(S.lv),chapterLevel=S.lv-activeChapter.start+1,hudColor=(H0.night&&P.x>H0.home*.55)||['neon','rain','volcano','space'].includes(roadId)?'#fff':'#1d2b36';
+ const activeChapter=chapterForLevel(S.lv),chapterLevel=S.lv-activeChapter.start+1,hudColor=(H0.night&&P.x>H0.home*.55)||['neon','rain','volcano','space','burjkhalifa','eiffel','statue'].includes(roadId)?'#fff':'#1d2b36';
  cx.fillStyle=hudColor;cx.font='20px '+F;cx.textAlign='center';cx.fillText('CHAPTER '+activeChapter.number+' · '+chapterLevel+'/'+(activeChapter.end-activeChapter.start),W/2,28);
  // Crisp vector gold coin + blue diamond icons in top-right HUD (live collected count only, no /total spoiler!)
  {
