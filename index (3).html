@@ -2177,8 +2177,48 @@ small {
 
 .home-chapter-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
+}
+
+.nav button.revive-btn {
+  border-color: #0284c7;
+  background: linear-gradient(180deg, #38bdf8, #0284c7);
+  color: #fff;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.nav button.revive-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #7dd3fc, #0369a1);
+  color: #fff;
+}
+
+.nav button.revive-btn.cant-afford {
+  opacity: 0.72;
+  background: #334155;
+  border-color: #64748b;
+  color: #e2e8f0;
+}
+
+.ad-revive-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 14px;
+  border: 2px solid #f4b400;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(244, 180, 0, 0.22), rgba(244, 180, 0, 0.08));
+  color: #ffd166;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ad-revive-btn:hover:not(:disabled) {
+  background: #f4b400;
+  color: #1d2b36;
 }
 
 .chapter-tile {
@@ -2709,6 +2749,12 @@ const CG={sdk:null,playing:false,
   if(!CG.sdk){done();return}
   let finished=false;const end=()=>{if(finished)return;finished=true;cgMute=!!(CG.sdk.game.settings&&CG.sdk.game.settings.muteAudio);done()};
   try{CG.sdk.ad.requestAd("midgame",{adStarted:()=>{cgMute=true;resetInputs()},adFinished:end,adError:end})}catch(e){end()}
+ },
+ rewarded(onReward,onUnavailable){
+  if(!CG.sdk){onUnavailable&&onUnavailable();return}
+  let finished=false;
+  const finish=ok=>{if(finished)return;finished=true;cgMute=!!(CG.sdk.game.settings&&CG.sdk.game.settings.muteAudio);ok?onReward():onUnavailable&&onUnavailable()};
+  try{CG.sdk.ad.requestAd("rewarded",{adStarted:()=>{cgMute=true;resetInputs()},adFinished:()=>finish(true),adError:()=>finish(false)})}catch(e){finish(false)}
  }
 };
 CG.init();
@@ -2998,16 +3044,49 @@ const CHAPTER_TWO_LAST_LEVELS=CHAPTER_TWO_FINAL_LEVEL_INFO.map((level,levelIndex
 });
 LEVEL_NAMES.push(...CHAPTER_TWO_FINAL_LEVEL_INFO.map(level=>level.name));
 LV.push(...CHAPTER_TWO_LAST_LEVELS);
+// Chapter 3: 10 Timed "Rush Before Dawn" levels (L1-L3 easy, L4-L6 medium, L7-L10 hard!)
+const CHAPTER_THREE_INFO=[
+ {name:'Morning Sprint',t:[{k:'spike',x:280,w:34},{k:'spike',x:540,w:34}]},
+ {name:'Clockwork Meadow',t:[{k:'saw',x1:260,x2:380,r:16,s:1.2},{k:'spike',x:570,w:34}]},
+ {name:'Quick Step Lane',t:[{k:'goose',x1:250,x2:370,s:1.1},{k:'drop',x:550,w:40,h:30}]},
+ {name:'Steam Dash',t:[{k:'spike',x:190,w:34},{k:'vent',x:380,w:34,h:48,period:200,on:52,phase:120},{k:'saw',x1:540,x2:640,r:16,s:1.4}]},
+ {name:'Pit & Pop Rush',t:[{k:'pop',x:190,w:36},{k:'pit',x1:340,x2:450,w:54,s:0.45,period:195,on:48,phase:130},{k:'goose',x1:580,x2:670,s:1.2}]},
+ {name:'Blade Breaker',t:[{k:'drop',x:175,w:40,h:30},{k:'blade',x1:340,x2:460,y:295,r:24,s:1.3,spin:.2},{k:'spike',x:610,w:34}]},
+ {name:'Giant Countdown',t:[{k:'spike',x:165,w:34},{k:'monster',x:410},{k:'flame',x:615,w:30,h:48,period:180,on:56,phase:110}]},
+ {name:'Jalebi Speedrun',t:[{k:'crusher',x:185,w:30,h:44,period:190,on:44,phase:110},{k:'loop',x:370,y:G-28,r:21,spin:.06},{k:'blade',x1:530,x2:650,y:295,r:23,s:1.4,spin:.22}]},
+ {name:'Wild Night Clock',t:[{k:'bird',x1:160,x2:620,y:74,s:1.15,period:155,delay:105},{k:'wolf',x:6,s:3.0,delay:115},{k:'pit',x1:330,x2:430,w:54,s:0.5,period:190,on:48,phase:115},{k:'spike',x:600,w:34}]},
+ {name:'Dawn Final Rush',t:[{k:'ghost',x:2,s:3.1,delay:125},{k:'flame',x:200,w:28,h:48,period:180,on:52,phase:100},{k:'monster',x:430},{k:'blade',x1:590,x2:690,y:295,r:22,s:1.5,spin:.24}],night:true}
+];
+const CHAPTER_THREE_LEVELS=CHAPTER_THREE_INFO.map((item,idx)=>({
+ p:[g(0,800)],
+ t:item.t,
+ c:[[120,315],[410,280],[700,315]],
+ home:765,
+ timed:true,
+ night:Boolean(item.night||idx>=7),
+ ch3Tier:idx<3?1:idx<6?2:3
+}));
+LEVEL_NAMES.push(...CHAPTER_THREE_INFO.map(item=>item.name));
+LV.push(...CHAPTER_THREE_LEVELS);
+TIPS.timeout='Time ran out! Keep sprinting forward and jump early to reach Home before the clock hits zero.';
 const CHAPTERS=[
  {number:1,title:'Run Home',start:0,end:100,description:'A cheerful trail of traps, coins, and surprises.'},
- {number:2,title:'Midnight Wilds',start:100,end:200,description:'100 moonlit levels: outsmart the wilds, master the new traps, and survive the final gauntlet.'}
+ {number:2,title:'Midnight Wilds',start:100,end:200,description:'100 moonlit levels: outsmart the wilds, master the new traps, and survive the final gauntlet.'},
+ {number:3,title:'Rush Before Dawn',start:200,end:210,description:'10 timed levels! Beat the countdown clock (with +10s bonus time) to reach Home!'}
 ];
 function chapterForLevel(levelIndex){return CHAPTERS.find(chapter=>levelIndex>=chapter.start&&levelIndex<chapter.end)||CHAPTERS[CHAPTERS.length-1]}
-function chapterUnlocked(chapter){return chapter.start===0||chapter.number===2||S.un>chapter.start}
-function levelUnlocked(levelIndex){const chapter=chapterForLevel(levelIndex);return chapter.number===1?levelIndex<S.un:levelIndex-chapter.start<S.u2}
+function chapterUnlocked(chapter){return chapter.start===0||chapter.number===2||chapter.number===3||S.un>chapter.start}
+function levelUnlocked(levelIndex){
+ const chapter=chapterForLevel(levelIndex);
+ if(chapter.number===1)return levelIndex<S.un;
+ if(chapter.number===2)return levelIndex-chapter.start<S.u2;
+ return levelIndex-chapter.start<S.u3;
+}
 function isChapterComplete(chapter){return S.sr.slice(chapter.start,chapter.end).every(stars=>stars>0)}
-function chapterCompletionMessage(chapterOneComplete,chapterTwoComplete){
- if(chapterOneComplete&&chapterTwoComplete)return'Wait for the new update!';
+function chapterCompletionMessage(chapterOneComplete,chapterTwoComplete,chapterThreeComplete){
+ if(chapterOneComplete&&chapterTwoComplete&&chapterThreeComplete)return'Wait for the new update!';
+ if(chapterThreeComplete)return'All 10 Chapter 3 timed levels complete! Amazing speed!';
+ if(chapterOneComplete&&chapterTwoComplete)return'Chapters 1 & 2 cleared! Take on Chapter 3 Rush Before Dawn!';
  if(chapterOneComplete)return'Now you are ready to complete Chapter 2!';
  if(chapterTwoComplete)return'All 100 Chapter 2 levels complete! Now you are ready for Chapter 1!';
  return'';
@@ -3100,7 +3179,7 @@ const HOME_COLORS=[
 ];
 const LT=['Oops! Try again','Ouch! That hurt','So close!','Not this time!','Whoops! Watch your step','Almost had it!'],WT={1:['Level cleared!','You made it!'],2:['Great job!','Well played!'],3:['Perfect run!','Flawless!']};
 const pick=a=>a[Math.random()*a.length|0];
-let P,S={st:'menu',lv:0,tm:0,deaths:0,best:Array(LV.length).fill(0),sr:Array(LV.length).fill(0),un:1,u2:1,c2:false,d2:0,sh:0,wallet:0,diamonds:0,unlockedHeroes:['aarav'],unlockedRoads:['road'],character:'aarav',background:'sunset',road:'road',theme:'system',homeColor:'default',lastLv:null,lastWon:false},T=[],PL=[],CO=[],DM=[],H0={},PT=[],FW=[],GB=[],TRAFFIC=[],worldW=W,camX=0,playAge=0,coinStreak=0,coinStreakTimer=0,keys={l:0,r:0,j:0},mute=false,K=1,hudRight=W-14,autoPauseTimer=0,pointerAway=false,mobileFullscreenOwned=false;
+let P,S={st:'menu',lv:0,tm:0,deaths:0,revives:0,invuln:0,timeLeft:0,timeLimit:0,lastDeathX:40,best:Array(LV.length).fill(0),sr:Array(LV.length).fill(0),un:1,u2:1,u3:1,c2:false,d2:0,sh:0,wallet:0,diamonds:0,unlockedHeroes:['aarav'],unlockedRoads:['road'],character:'aarav',background:'sunset',road:'road',theme:'system',homeColor:'default',lastLv:null,lastWon:false},T=[],PL=[],CO=[],DM=[],H0={},PT=[],FW=[],GB=[],TRAFFIC=[],worldW=W,camX=0,playAge=0,coinStreak=0,coinStreakTimer=0,keys={l:0,r:0,j:0},mute=false,K=1,hudRight=W-14,autoPauseTimer=0,pointerAway=false,mobileFullscreenOwned=false;
 const keyboardKeys={l:0,r:0,j:0},touchPointers=new Map();
 function syncKeys(){for(const k of ['l','r','j'])keys[k]=Boolean(keyboardKeys[k]||Array.from(touchPointers.values()).includes(k));
  if(typeof padEl!=='undefined')padEl.querySelectorAll('button[data-k]').forEach(b=>b.classList.toggle('down',Boolean(keys[b.dataset.k])))}
@@ -3123,7 +3202,7 @@ function canvasKey(e){
 function setTouchInput(id,k){touchPointers.set(id,k);syncKeys()}
 function releaseTouchInput(id){touchPointers.delete(id);syncKeys()}
 function resetInputs(){keyboardKeys.l=keyboardKeys.r=keyboardKeys.j=0;touchPointers.clear();syncKeys()}
-function applySave(raw){try{const d=JSON.parse(raw||'null');if(d){S.best=d.b||S.best;S.un=d.u||1;S.u2=d.u2||1;S.c2=!!d.c2;S.d2=d.d2===-1||d.d2===1?d.d2:0;S.sr=d.s||S.sr;S.character=d.c||S.character;S.background=d.bg||S.background;S.road=d.rd||'road';S.theme=d.th||S.theme;S.homeColor=d.hc||S.homeColor;mute=!!d.m;S.best=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.best[i])?S.best[i]:0);S.sr=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.sr[i])?S.sr[i]:0);S.wallet=Number.isFinite(d.wl)?Math.max(0,Math.floor(d.wl)):S.best.reduce((a,b)=>a+b,0);S.diamonds=Number.isFinite(d.dm)?Math.max(0,Math.floor(d.dm)):S.sr.reduce((a,b)=>a+b,0);S.unlockedHeroes=Array.isArray(d.uh)?Array.from(new Set(['aarav',...d.uh.filter(id=>HEROES.some(h=>h.id===id))])):['aarav'];S.unlockedRoads=Array.isArray(d.ur)?Array.from(new Set(['road',...d.ur.filter(id=>ROADS.some(r=>r.id===id))])):['road'];S.lastLv=Number.isFinite(d.ll)?Math.max(0,Math.min(LV.length-1,Math.floor(d.ll))):null;S.lastWon=!!d.lw}}catch(e){}}
+function applySave(raw){try{const d=JSON.parse(raw||'null');if(d){S.best=d.b||S.best;S.un=d.u||1;S.u2=d.u2||1;S.u3=d.u3||1;S.c2=!!d.c2;S.d2=d.d2===-1||d.d2===1?d.d2:0;S.sr=d.s||S.sr;S.character=d.c||S.character;S.background=d.bg||S.background;S.road=d.rd||'road';S.theme=d.th||S.theme;S.homeColor=d.hc||S.homeColor;mute=!!d.m;S.best=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.best[i])?S.best[i]:0);S.sr=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.sr[i])?S.sr[i]:0);S.wallet=Number.isFinite(d.wl)?Math.max(0,Math.floor(d.wl)):S.best.reduce((a,b)=>a+b,0);S.diamonds=Number.isFinite(d.dm)?Math.max(0,Math.floor(d.dm)):S.sr.reduce((a,b)=>a+b,0);S.unlockedHeroes=Array.isArray(d.uh)?Array.from(new Set(['aarav',...d.uh.filter(id=>HEROES.some(h=>h.id===id))])):['aarav'];S.unlockedRoads=Array.isArray(d.ur)?Array.from(new Set(['road',...d.ur.filter(id=>ROADS.some(r=>r.id===id))])):['road'];S.lastLv=Number.isFinite(d.ll)?Math.max(0,Math.min(LV.length-1,Math.floor(d.ll))):null;S.lastWon=!!d.lw}}catch(e){}}
 try{applySave(localStorage.getItem('gc1'))}catch(e){}
 S.best=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.best[i])?S.best[i]:0);
 S.sr=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.sr[i])?S.sr[i]:0);
@@ -3131,13 +3210,16 @@ if(!Number.isFinite(S.wallet))S.wallet=S.best.reduce((a,b)=>a+b,0);
 if(!Number.isFinite(S.diamonds))S.diamonds=S.sr.reduce((a,b)=>a+b,0);
 if(!Array.isArray(S.unlockedHeroes)||!S.unlockedHeroes.includes('aarav'))S.unlockedHeroes=['aarav'];
 if(!Array.isArray(S.unlockedRoads)||!S.unlockedRoads.includes('road'))S.unlockedRoads=['road'];
-const chapterOne=CHAPTERS[0],chapterTwo=CHAPTERS[1],chapterTwoLength=chapterTwo.end-chapterTwo.start;
+const chapterOne=CHAPTERS[0],chapterTwo=CHAPTERS[1],chapterThree=CHAPTERS[2],chapterTwoLength=chapterTwo.end-chapterTwo.start,chapterThreeLength=chapterThree.end-chapterThree.start;
 S.un=Math.max(1,Math.min(chapterOne.end,S.un));
 S.u2=Math.max(1,Math.min(chapterTwoLength,S.u2));
+S.u3=Math.max(1,Math.min(chapterThreeLength,S.u3||1));
 const completedChapterOne=S.sr.slice(chapterOne.start,chapterOne.end).reduce((last,stars,i)=>stars>0?i+1:last,0);
 const completedChapterTwo=S.sr.slice(chapterTwo.start,chapterTwo.end).reduce((last,stars,i)=>stars>0?i+1:last,0);
+const completedChapterThree=S.sr.slice(chapterThree.start,chapterThree.end).reduce((last,stars,i)=>stars>0?i+1:last,0);
 S.un=Math.max(S.un,Math.min(chapterOne.end,completedChapterOne+1));
 S.u2=Math.max(S.u2,Math.min(chapterTwoLength,completedChapterTwo+1));
+S.u3=Math.max(S.u3,Math.min(chapterThreeLength,completedChapterThree+1));
 if(!HEROES.some(hero=>hero.id===S.character)||!isHeroUnlocked(S.character))S.character='aarav';
 if(!SCENES.some(scene=>scene.id===S.background))S.background='sunset';
 if(!ROADS.some(road=>road.id===S.road)||!isRoadUnlocked(S.road))S.road='road';
@@ -3162,7 +3244,7 @@ function applyHomeColor(){
  ov.style.setProperty('--home-ink',luminance<.42?'#f5f7fa':'#1d2b36');
 }
 applyTheme();
-const save=()=>{const str=JSON.stringify({b:S.best,u:S.un,u2:S.u2,c2:S.c2,d2:S.d2,s:S.sr,m:mute,c:S.character,bg:S.background,rd:S.road,th:S.theme,hc:S.homeColor,wl:S.wallet,dm:S.diamonds,uh:S.unlockedHeroes,ur:S.unlockedRoads,ll:S.lastLv,lw:S.lastWon});try{localStorage.setItem('gc1',str)}catch(e){}CG.saveData(str)};
+const save=()=>{const str=JSON.stringify({b:S.best,u:S.un,u2:S.u2,u3:S.u3,c2:S.c2,d2:S.d2,s:S.sr,m:mute,c:S.character,bg:S.background,rd:S.road,th:S.theme,hc:S.homeColor,wl:S.wallet,dm:S.diamonds,uh:S.unlockedHeroes,ur:S.unlockedRoads,ll:S.lastLv,lw:S.lastWon});try{localStorage.setItem('gc1',str)}catch(e){}CG.saveData(str)};
 function getContinueIndex(){
  if(S.lastLv!==null&&Number.isFinite(S.lastLv)){
   return S.lastWon?Math.min(LV.length-1,S.lastLv+1):Math.max(0,Math.min(LV.length-1,S.lastLv));
@@ -3243,16 +3325,20 @@ function buildWorldTraps(d,screens,homeX,i,difficultyScale){
  const rawTraps=[];
  const groundPlats=buildWorldPlatforms(d,screens).filter(q=>q.y===G);
  const onSolidGround=(l,r)=>groundPlats.some(q=>l>=q.x+4&&r<=q.x+q.w-4);
- const isCh2=i>=CHAPTERS[1].start;
- const localLv=isCh2?i-CHAPTERS[1].start:i;
- // Gradual, fair trap budget that climbs smoothly level by level!
+ const isCh2=i>=CHAPTERS[1].start&&i<CHAPTERS[2].start;
+ const isCh3=i>=CHAPTERS[2].start;
+ const localLv=isCh3?i-CHAPTERS[2].start:isCh2?i-CHAPTERS[1].start:i;
+ // Gradual, fair trap budget per chapter!
  // Ch1: L1=2, L2=3, ..., L50=10, L100=17
  // Ch2: L1=5, ..., L50=14, L100=22
- const maxGroundTraps=isCh2
-  ?Math.min(22,Math.max(5,Math.round(5+localLv*0.17)))
-  :Math.min(17,Math.max(2,2+Math.floor(localLv*0.15)+(localLv>=1?1:0)));
+ // Ch3 (Timed): L1-L3=2..3 easy, L4-L6=4..6 med, L7-L10=6..10 hard
+ const maxGroundTraps=isCh3
+  ?Math.min(12,Math.max(2,localLv<3?2+localLv:3+localLv))
+  :isCh2
+   ?Math.min(22,Math.max(5,Math.round(5+localLv*0.17)))
+   :Math.min(17,Math.max(2,2+Math.floor(localLv*0.15)+(localLv>=1?1:0)));
  // Generous minimum horizontal gap between consecutive ground traps
- const MIN_TRAP_GAP=(!isCh2&&localLv<20)?135:((!isCh2&&localLv<60)||(isCh2&&localLv<30))?112:92;
+ const MIN_TRAP_GAP=(!isCh2&&!isCh3&&localLv<20)||(isCh3&&localLv<3)?135:((!isCh2&&localLv<60)||(isCh2&&localLv<30)||(isCh3&&localLv<6))?112:92;
  for(let seg=0;seg<screens;seg++){
   const offset=seg*W;
   for(const src of d.t){
@@ -3311,6 +3397,13 @@ function buildWorldTraps(d,screens,homeX,i,difficultyScale){
    if(typeof trap.period==='number'&&typeof trap.on==='number'){
     trap.period=Math.max(160,trap.period);
     trap.on=Math.min(trap.on,Math.floor(trap.period*0.38));
+   }
+   if(trap.k==='drop'){
+    if(typeof trap.w==='number')trap.w=Math.max(22,Math.round(trap.w*0.76));
+    if(typeof trap.h==='number')trap.h=Math.max(20,Math.round(trap.h*0.76));
+   }
+   if(trap.k==='blade'&&typeof trap.r==='number'){
+    trap.r=Math.max(13,Math.round(trap.r*0.76));
    }
    if(trap.k==='saw'||trap.k==='blade'||trap.k==='goose'){
     if(typeof trap.s==='number')trap.s=Math.min(2.0,trap.s);
@@ -3512,14 +3605,16 @@ function start(i,pv){
  camX=0;
  playAge=0;
  coinStreak=0;coinStreakTimer=0;
- S.lv=i;S.c2=i>=CHAPTERS[1].start;S.lastLv=i;S.lastWon=false;save();S.st='play';S.tm=0;PT=[];FW=[];GB=[];S.sh=0;S.door=0;S.returnRun=false;S.returnHomeReached=false;S.returnHomeReveal=0;S.donkey=null;S.pitFall=false;resetInputs();fsB.hidden=false;if(!CG.sdk){document.body.classList.add('mobile-game');requestMobilePlayMode()}
+ S.lv=i;S.c2=i>=CHAPTERS[1].start;S.lastLv=i;S.lastWon=false;S.revives=0;S.invuln=0;save();S.st='play';S.tm=0;PT=[];FW=[];GB=[];S.sh=0;S.door=0;S.returnRun=false;S.returnHomeReached=false;S.returnHomeReveal=0;S.donkey=null;S.pitFall=false;resetInputs();fsB.hidden=false;if(!CG.sdk){document.body.classList.add('mobile-game');requestMobilePlayMode()}
  P={x:40,y:G-26,w:16,h:26,vx:0,vy:0,on:true,f:1,ph:0,jp:0,jb:0,coy:0};
  PL=buildWorldPlatforms(d,screens);
  T=buildWorldTraps(d,screens,homeX,i,difficultyScale);
  CO=generateCoins(PL,T,homeX);
  DM=generateDiamonds(PL,T,CO,homeX,screens);
  TRAFFIC=['highway','desert','bridge','neon','canyon','airport'].includes(road)?initTraffic():[];
- H0=Object.assign({},d,{home:homeX,baseHome:d.home||765,worldW,screens,road});
+ const timeLimit=d.timed?computeLevelTimeLimit(homeX,T):0;
+ S.timeLimit=timeLimit;S.timeLeft=timeLimit;
+ H0=Object.assign({},d,{home:homeX,baseHome:d.home||765,worldW,screens,road,timeLimit});
  ov.classList.remove('on');
 }
 function bounds(t){
@@ -3544,7 +3639,47 @@ function monsterHitbox(t){
  const x=t.dir>0?t.x+24:t.x-reach-24;
  return{x,y:t.attack=='kick'?G-40:G-54,w:reach,h:t.attack=='kick'?40:38};
 }
-function die(why){if(S.st!='play')return;S.st='dead';S.tm=why=='fall'?40:75;S.deaths++;S.why=why;S.sh=12;SFX.die();mkGibs()}
+function computeLevelTimeLimit(homeX,traps){
+ const walkSpeed=3.3*60; // 198 px/sec
+ const straightRunSec=Math.max(4,(homeX-40)/walkSpeed);
+ let trapAllowance=0;
+ for(const t of traps){
+  if(t.k==='vent'||t.k==='flame'||t.k==='crusher'||t.k==='pit'||t.k==='monster')trapAllowance+=2.2;
+  else if(t.k==='wolf'||t.k==='ghost'||t.k==='bird')trapAllowance+=1.0;
+  else trapAllowance+=1.6;
+ }
+ // Exact +10 seconds extra margin as requested so every Ch3 level is fair & winnable
+ return Math.ceil(straightRunSec+trapAllowance+10);
+}
+function reviveCost(){return (S.revives+1)*5}
+function reviveAtCheckpoint(){
+ let spawnX=Math.max(40,Math.min(worldW-80,(S.lastDeathX||40)-26));
+ if(S.why==='pit'||S.why==='fall'){
+  // Pull back slightly further onto nearest solid ground behind fall point
+  const groundPlats=PL.filter(q=>q.y===G&&!q.fall).sort((a,b)=>a.x-b.x);
+  const behind=groundPlats.filter(q=>q.x<=spawnX).pop()||groundPlats[0];
+  if(behind)spawnX=Math.max(behind.x+16,Math.min(spawnX,behind.x+behind.w-28));
+ }
+ P={x:spawnX,y:G-26,w:16,h:26,vx:0,vy:0,on:true,f:1,ph:0,jp:0,jb:0,coy:0};
+ S.pitFall=false;S.invuln=135;S.sh=0;S.st='play';
+ if(H0.timed&&S.timeLeft<=1)S.timeLeft=15;
+ for(const t of T){
+  if(t.k==='drop'&&Math.abs(t.x-spawnX)<90){t.s=0;t.y=40;t.vy=0}
+  if(t.k==='wolf'||t.k==='ghost'){t.cx=Math.max(0,spawnX-150);t.active=false;t.warning=false;t.timer=110}
+ }
+ if(S.returnRun&&S.donkey)S.donkey.x=Math.min(worldW-40,spawnX+110);
+ updateCamera(true);
+ resetInputs();
+ ov.classList.remove('on');
+ burst(P.x+8,P.y+13,14,'#38bdf8',3.4);
+ popTxt(P.x+8,P.y-20,'CONTINUED!');
+}
+function die(why){
+ if(S.st!='play')return;
+ if(S.invuln>0&&why!=='fall'&&why!=='pit'&&why!=='timeout')return;
+ S.lastDeathX=P.x;
+ S.st='dead';S.tm=why=='fall'?40:why==='timeout'?45:75;S.deaths++;S.why=why;S.sh=12;SFX.die();mkGibs();
+}
 function circHit(c,r){const nx=Math.max(r.x,Math.min(c.x,r.x+r.w)),ny=Math.max(r.y,Math.min(c.y,r.y+r.h));return (c.x-nx)**2+(c.y-ny)**2<c.r*c.r}
 function stepTraffic(){
  if(['highway','desert','bridge','neon','canyon','airport'].includes(H0.road)&&TRAFFIC.length){
@@ -3571,6 +3706,11 @@ function update(){
   return;
  }
  if(S.st!='play')return;
+ if(S.invuln>0)S.invuln--;
+ if(H0.timed&&S.timeLeft>0){
+  S.timeLeft=Math.max(0,S.timeLeft-1/60);
+  if(S.timeLeft<=0)return die('timeout');
+ }
  if(S.returnHomeReveal>0)S.returnHomeReveal--;
  for(const t of T)if(t.k=='pit'){
   t.cx+=t.s*t.d;if(t.cx>t.x2){t.cx=t.x2;t.d=-1}if(t.cx<t.x1){t.cx=t.x1;t.d=1}
@@ -3733,7 +3873,7 @@ function win(){
  const bonusCoins = sn * 100;
  const totalCoinsEarned = n + bonusCoins;
  const dmEarned = dmPicked + sn;
- const completionText=last?'You made it home before dawn! All '+LV.length+' levels cleared.':chapterComplete?chapterComplete.title+' complete! Chapter 2 Level 1 is ready to play.':activeChapter.number===2?'Chapter 2 · Level '+chapterLevel+' complete. '+pick(WT[sn]):'Level '+(S.lv+1)+' complete. '+pick(WT[sn]);
+ const completionText=last?'All '+LV.length+' levels cleared! Amazing run!':chapterComplete?chapterComplete.title+' complete! Ready for the next chapter!':activeChapter.number===3?'Chapter 3 · Level '+chapterLevel+' beaten with '+S.timeLeft.toFixed(1)+'s left!':activeChapter.number===2?'Chapter 2 · Level '+chapterLevel+' complete. '+pick(WT[sn]):'Level '+(S.lv+1)+' complete. '+pick(WT[sn]);
  const prevBest=S.best[S.lv]||0;
  const isNewBest=n>prevBest&&prevBest>0;
  S.best[S.lv]=Math.max(S.best[S.lv],n);S.sr[S.lv]=Math.max(S.sr[S.lv],sn);
@@ -3741,24 +3881,31 @@ function win(){
  S.wallet+=totalCoinsEarned;
  S.diamonds+=dmEarned;
  if(S.lv<CHAPTERS[0].end)S.un=Math.max(S.un,Math.min(CHAPTERS[0].end,S.lv+2));
- else{
+ else if(S.lv<CHAPTERS[1].end){
   S.u2=Math.max(S.u2,Math.min(CHAPTERS[1].end-CHAPTERS[1].start,S.lv-CHAPTERS[1].start+2));
   if(attempts>40)S.d2=-1;
   else if(attempts<40)S.d2=1;
+ }else{
+  S.u3=Math.max(S.u3,Math.min(CHAPTERS[2].end-CHAPTERS[2].start,S.lv-CHAPTERS[2].start+2));
  }
+ const timeBadge=H0.timed?`<small style="color:#38bdf8;font-weight:900">⏱ Time Left: ${S.timeLeft.toFixed(1)}s / ${S.timeLimit}s</small>`:'';
  const nextHero=HEROES.find(h=>!isHeroUnlocked(h.id)&&totalWealth()>=h.cost);
  const nextRoad=ROADS.find(r=>!isRoadUnlocked(r.id)&&totalWealth()>=r.cost);
  const nextUnlock=nextHero||nextRoad;
  const unlockHint=nextUnlock?`<small style="color:#ffd166;font-weight:800">★ Ready to unlock ${nextUnlock.name} in More →!</small>`:'';
  const bestBadge=isNewBest?`<small style="color:#5cc8ff;font-weight:900;letter-spacing:.08em">★ NEW COIN RECORD! (${fmtNum(prevBest)} → ${fmtNum(n)})</small>`:'';
- const adaptiveNotice=S.lv>=CHAPTERS[1].start?`<small>Cleared in ${attempts} ${attempts===1?'try':'tries'}. ${attempts>40?'The next level will be a little easier.':attempts<40?'The next level will be a little tougher.':'The next level keeps its current challenge.'}</small>`:'';
+ const adaptiveNotice=S.lv>=CHAPTERS[1].start&&S.lv<CHAPTERS[2].start?`<small>Cleared in ${attempts} ${attempts===1?'try':'tries'}. ${attempts>40?'The next level will be a little easier.':attempts<40?'The next level will be a little tougher.':'The next level keeps its current challenge.'}</small>`:'';
  save();SFX.win();if(last||chapterComplete)CG.happy();
  const stars=[1,2,3].map(i=>`<span class="st${i<=sn?' on':''}">★</span>`).join('');
- show(`<div class="stage happy">${face('happy')}${confetti()}</div><div class="cbody"><h2>Congratulations!</h2><p>${completionText}</p><div class="badge">${stars}</div>${bestBadge}<p>${COIN_SVG} <b>+${fmtNum(totalCoinsEarned)}</b> (${fmtNum(n)} run + ${bonusCoins} bonus) &nbsp; ${DIAMOND_SVG} <b>+${dmEarned}</b></p><small>Combined Power: <b>${fmtNum(totalWealth())}</b> coins (${DIAMOND_SVG} 1 = ${COIN_SVG} 100)</small>${unlockHint}${adaptiveNotice}<div class="nav"><button data-a="menu">Home</button><button data-a="again">Retry</button><button data-a="next"${last?' disabled':''}>Next Level →</button></div></div>`,'two');
+ show(`<div class="stage happy">${face('happy')}${confetti()}</div><div class="cbody"><h2>Congratulations!</h2><p>${completionText}</p><div class="badge">${stars}</div>${timeBadge}${bestBadge}<p>${COIN_SVG} <b>+${fmtNum(totalCoinsEarned)}</b> (${fmtNum(n)} run + ${bonusCoins} bonus) &nbsp; ${DIAMOND_SVG} <b>+${dmEarned}</b></p><small>Combined Power: <b>${fmtNum(totalWealth())}</b> coins (${DIAMOND_SVG} 1 = ${COIN_SVG} 100)</small>${unlockHint}${adaptiveNotice}<div class="nav"><button data-a="menu">Home</button><button data-a="again">Retry</button><button data-a="next"${last?' disabled':''}>Next Level →</button></div></div>`,'two');
 }
 function lose(){
  S.st='lose';SFX.lose();
- show(`<div class="stage sad">${face('sad')}</div><div class="cbody"><h2>${pick(LT)}</h2><p>${TIPS[S.why]||'Give it another go.'}</p><div class="nav"><button data-a="menu">Home</button><button data-a="again">Retry</button></div></div>`,'two');
+ const cost=reviveCost();
+ const canAfford=S.diamonds>=cost;
+ const toastHtml=homeToastMsg?`<div class="home-toast ${homeToastKind}" role="status">${homeToastMsg}</div>`:'';
+ const title=S.why==='timeout'?"Time's Up!":pick(LT);
+ show(`${toastHtml}<div class="stage sad">${face('sad')}</div><div class="cbody"><h2>${title}</h2><p>${TIPS[S.why]||'Give it another go.'}</p><small>Your Diamonds: ${DIAMOND_SVG} <b>${fmtNum(S.diamonds)}</b></small><div class="nav"><button data-a="menu">Home</button><button class="revive-btn${canAfford?'':' cant-afford'}" data-a="revive">Continue ${DIAMOND_SVG}${cost}</button><button data-a="again">Retry</button></div><button class="ad-revive-btn" data-a="revive-ad">Watch Ad · Continue Free</button></div>`,'two');
 }
 function show(h,cls){
  ov.innerHTML='<div class="card">'+h+'</div>';
@@ -3839,8 +3986,8 @@ function homeScreen(){
  const scene=SCENES.find(item=>item.id===S.background)||SCENES[0];
  const activeRoad=roadById(resolveRoad());
  const completed=S.sr.filter(stars=>stars>0).length;
- const chapterOne=CHAPTERS[0],chapterTwo=CHAPTERS[1],chapterTwoLength=chapterTwo.end-chapterTwo.start;
- const completionMessage=chapterCompletionMessage(isChapterComplete(chapterOne),isChapterComplete(chapterTwo));
+ const chapterOne=CHAPTERS[0],chapterTwo=CHAPTERS[1],chapterThree=CHAPTERS[2],chapterTwoLength=chapterTwo.end-chapterTwo.start;
+ const completionMessage=chapterCompletionMessage(isChapterComplete(chapterOne),isChapterComplete(chapterTwo),isChapterComplete(chapterThree));
  const continueIndex=getContinueIndex();
  const continueChapter=chapterForLevel(continueIndex),continueLocalLevel=continueIndex-continueChapter.start+1;
  const continueLabel=S.lastLv===null?'Start Chapter '+continueChapter.number+' · Level '+continueLocalLevel:S.lastWon?'Next: Chapter '+continueChapter.number+' · Level '+continueLocalLevel:'Continue Chapter '+continueChapter.number+' · Level '+continueLocalLevel;
@@ -4079,10 +4226,10 @@ function chapterScreen(chapterIndex=0){
  const levelCount=chapter.end-chapter.start;
  const completed=S.sr.slice(chapter.start,chapter.end).filter(stars=>stars>0).length;
  const percent=Math.round(completed/levelCount*100);
- const chapterOneComplete=isChapterComplete(CHAPTERS[0]),chapterTwoComplete=isChapterComplete(CHAPTERS[1]);
- const allComplete=chapterOneComplete&&chapterTwoComplete;
- const completionMessage=allComplete||chapter.number===1&&chapterOneComplete||chapter.number===2&&chapterTwoComplete
-  ?chapterCompletionMessage(chapterOneComplete,chapterTwoComplete)
+ const chapterOneComplete=isChapterComplete(CHAPTERS[0]),chapterTwoComplete=isChapterComplete(CHAPTERS[1]),chapterThreeComplete=isChapterComplete(CHAPTERS[2]);
+ const allComplete=chapterOneComplete&&chapterTwoComplete&&chapterThreeComplete;
+ const completionMessage=allComplete||chapter.number===1&&chapterOneComplete||chapter.number===2&&chapterTwoComplete||chapter.number===3&&chapterThreeComplete
+  ?chapterCompletionMessage(chapterOneComplete,chapterTwoComplete,chapterThreeComplete)
   :'';
  const unlocked=chapterUnlocked(chapter);
  const tabs=CHAPTERS.map((item,index)=>`<button data-a="chapter" data-chapter="${index}" aria-pressed="${index===chapterIndex}">Chapter ${item.number}${chapterUnlocked(item)?'':' · Locked'}</button>`).join('');
@@ -4093,7 +4240,7 @@ function chapterScreen(chapterIndex=0){
   const localLevel=offset+1;
   return `<button data-a="lv" data-i="${i}" ${unlocked?'':'disabled'} aria-label="Chapter ${chapter.number}, level ${localLevel}: ${LEVEL_NAMES[i]}, ${unlocked?'unlocked':'locked'}"><span class="level-number">${String(localLevel).padStart(2,'0')}</span><span class="level-name">${LEVEL_NAMES[i]}</span><span class="level-stars">${progress}</span></button>`;
  }).join('');
- show(`<header class="chapter-header"><div><p class="home-eyebrow">CHAPTER ${chapter.number} · ADVENTURE MAP</p><h2>${chapter.title}</h2><p>${chapter.description}</p></div></header><div class="chapter-map-sticky"><div class="chapter-switcher">${tabs}<button class="chapter-close" data-a="home" aria-label="Back to home">×</button></div></div><p class="chapter-stats">${completed} of ${levelCount} levels completed · ${total()} coins collected${chapter.number===2?' · Level 1 is open; complete levels to unlock the next.':unlocked?'':' · Clear Chapter 1 to unlock these levels.'}</p><div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div><div id="grid" class="chapter-grid">${levels}</div>${completionNotice(completionMessage)}`, 'chapter-view');
+ show(`<header class="chapter-header"><div><p class="home-eyebrow">CHAPTER ${chapter.number} · ADVENTURE MAP</p><h2>${chapter.title}</h2><p>${chapter.description}</p></div></header><div class="chapter-map-sticky"><div class="chapter-switcher">${tabs}<button class="chapter-close" data-a="home" aria-label="Back to home">×</button></div></div><p class="chapter-stats">${completed} of ${levelCount} levels completed · ${total()} coins collected${chapter.number===3?' · Level 1 is open; beat the clock (+10s extra!) to unlock the next.':chapter.number===2?' · Level 1 is open; complete levels to unlock the next.':unlocked?'':' · Clear Chapter 1 to unlock these levels.'}</p><div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div><div id="grid" class="chapter-grid">${levels}</div>${completionNotice(completionMessage)}`, 'chapter-view');
 }
 function helpScreen(){
  S.st='help';settingsOpen=false;
@@ -4150,6 +4297,31 @@ ov.onclick=e=>{
  if(a=='lv'){S.deaths=0;start(+b.dataset.i,true)}
  else if(a=='help')helpScreen()
  else if(a=='next')nextLv();
+ else if(a=='revive'){
+  const cost=reviveCost();
+  if(S.diamonds>=cost){
+   S.diamonds-=cost;
+   S.revives++;
+   save();
+   SFX.unlock();
+   reviveAtCheckpoint();
+  }else{
+   SFX.deny();
+   showHomeToast('Need '+(cost-S.diamonds)+' more Diamonds to continue!','warn');
+   lose();
+  }
+ }
+ else if(a=='revive-ad'){
+  CG.rewarded(()=>{
+   S.revives++;
+   SFX.unlock();
+   reviveAtCheckpoint();
+  },()=>{
+   SFX.deny();
+   showHomeToast('Ads are not available yet — collect Diamonds to continue!','warn');
+   lose();
+  });
+ }
  else if(a=='again'){if(S.st=='lose'&&S.deaths>=3&&S.deaths%3==0){const l=S.lv;CG.midgame(()=>start(l,false))}else start(S.lv,false)}
  else if(a=='menu'||a=='home')menu();
  else if(a=='chapter'){settingsOpen=false;chapterScreen(Number(b.dataset.chapter)||0)}
@@ -4551,8 +4723,13 @@ function drawMonster(t){
   for(const cx0 of [-12,-2,8])cx.beginPath(),cx.moveTo(x+ox+cx0,footY),cx.lineTo(x+ox+cx0+3,footY+3.5),cx.lineTo(x+ox+cx0+6,footY),cx.closePath(),cx.fill();
  };
  const stompRaise=(t.warning&&t.attack==='stomp')?16:0;
- drawRakshasLeg(-22,t.dir<0?stompRaise:0);
- drawRakshasLeg(22,t.dir>0?stompRaise:0);
+ if(t.active&&t.attack==='kick'){
+  // ONLY 1 standing leg planted firmly on ground when kicking (exact 2 legs total!)
+  drawRakshasLeg(-t.dir*22,0);
+ }else{
+  drawRakshasLeg(-22,t.dir<0?stompRaise:0);
+  drawRakshasLeg(22,t.dir>0?stompRaise:0);
+ }
 
  // Torn Royal-Crimson Dhoti / War Skirt + Golden Waist Belt
  cx.fillStyle=crimson;cx.strokeStyle=crimsonDark;cx.lineWidth=2.4;
@@ -4614,11 +4791,17 @@ function drawMonster(t){
   drawArm(t.dir,0,x+t.dir*reachFor(t),G-48,true);
  }else if(t.active&&t.attack==='kick'){
   drawArm(-1,0.3);drawArm(1,-0.3);
+  // Single kicking leg extending smoothly from hip toward target (matching hand style!)
   cx.strokeStyle=skinTop;cx.lineWidth=22;
-  cx.beginPath();cx.moveTo(x+t.dir*18,G-48);cx.lineTo(x+t.dir*132,G-22);cx.stroke();
-  cx.fillStyle=gold;cx.beginPath();cx.arc(x+t.dir*118,G-24,11,0,Math.PI*2);cx.fill();
+  cx.beginPath();cx.moveTo(x+t.dir*14,G-50);cx.lineTo(x+t.dir*128,G-24);cx.stroke();
+  cx.strokeStyle=skinDark;cx.lineWidth=2.5;
+  cx.beginPath();cx.moveTo(x+t.dir*14,G-59);cx.lineTo(x+t.dir*128,G-33);cx.stroke();
+  cx.fillStyle=gold;cx.beginPath();cx.arc(x+t.dir*112,G-26,10.5,0,Math.PI*2);cx.fill();
   cx.fillStyle=skinDark;cx.strokeStyle='#ff5e3a';cx.lineWidth=2.5;
-  cx.beginPath();cx.ellipse(x+t.dir*142,G-22,26,12,0,0,Math.PI*2);cx.fill();cx.stroke();
+  cx.beginPath();cx.ellipse(x+t.dir*136,G-24,25,11.5,0,0,Math.PI*2);cx.fill();cx.stroke();
+  // Claws on kicking foot
+  cx.fillStyle='#efe6d2';
+  for(const dy of [-4,0,4]){cx.beginPath();cx.moveTo(x+t.dir*156,G-24+dy);cx.lineTo(x+t.dir*164,G-24+dy);cx.lineTo(x+t.dir*156,G-21+dy);cx.closePath();cx.fill()}
  }else{
   const sway=Math.sin(now/380)*0.18;
   drawArm(-1,sway);drawArm(1,-sway);
@@ -6007,7 +6190,11 @@ function draw(){
   for(let k=0;k<3;k++)drawChevronArrow(P.x-22-k*11+pulse,P.y-10,-1,8,'#5cc8ff',0.45+0.25*k);
  }
  if(S.returnRun&&S.donkey)drawDonkey(S.donkey.x);
- if(S.st=='dead'||S.st=='lose')drawGibs();else if(S.st!='celebrate')human();
+ if(S.st=='dead'||S.st=='lose')drawGibs();
+ else if(S.st!='celebrate'){
+  if(S.invuln>0&&Math.floor(S.invuln/5)%2===0){cx.save();cx.globalAlpha=0.45;human();cx.restore()}
+  else human();
+ }
  for(const p of PT){if(p.tx){cx.globalAlpha=Math.min(1,p.l/20);cx.fillStyle='#a97800';cx.font='18px '+F;cx.textAlign='center';cx.fillText(p.tx,p.x,p.y)}else{cx.globalAlpha=Math.min(1,p.l/20);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,3,3)}cx.globalAlpha=1}
  for(const p of FW){cx.globalAlpha=Math.min(1,p.l/18);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fill()}
  cx.globalAlpha=1;
@@ -6074,13 +6261,37 @@ function draw(){
   const alpha=Math.min(1,(150-playAge)/35);
   const roadMeta=ROADS.find(r=>r.id===roadId)||ROADS[0];
   cx.save();cx.globalAlpha=alpha;
+ const bannerY=H0.timed?94:64;
   cx.fillStyle='rgba(19,28,38,0.84)';
-  cx.beginPath();cx.roundRect(W/2-125,52,250,24,12);cx.fill();
+  cx.beginPath();cx.roundRect(W/2-125,bannerY-12,250,24,12);cx.fill();
   cx.fillStyle='#ffd166';cx.font='bold 11.5px '+F;cx.textAlign='center';cx.textBaseline='middle';
-  cx.fillText(roadMeta.name.toUpperCase()+'  •  HOME '+H0.screens+'× →',W/2,64);
+  cx.fillText(roadMeta.name.toUpperCase()+'  •  HOME '+H0.screens+'× →',W/2,bannerY);
   cx.restore();
  }
  if(S.st!=='prev')drawProgressHud(hudColor);
+ // Crisp Countdown Timer pill on Chapter 3 Timed Levels!
+ if(H0.timed&&(S.st==='play'||S.st==='pause'||S.st==='celebrate')){
+  const tSec=Math.max(0,S.timeLeft);
+  const mins=Math.floor(tSec/60);
+  const secs=Math.floor(tSec%60);
+  const tLabel=String(mins).padStart(2,'0')+':'+String(secs).padStart(2,'0');
+  const urgent=tSec<=5,warn=tSec<=10;
+  const pulse=urgent?1+Math.sin(Date.now()/90)*0.08:1;
+  cx.save();
+  cx.translate(W/2,64);
+  cx.scale(pulse,pulse);
+  cx.fillStyle=urgent?'#dc2626':warn?'#d97706':'rgba(19,28,38,0.88)';
+  cx.strokeStyle=urgent?'#fef08a':'rgba(255,255,255,0.65)';
+  cx.lineWidth=1.8;
+  cx.beginPath();cx.roundRect(-42,-12,84,24,12);cx.fill();cx.stroke();
+  // Mini clock icon
+  cx.strokeStyle='#fff';cx.lineWidth=1.6;
+  cx.beginPath();cx.arc(-24,0,6,0,Math.PI*2);cx.stroke();
+  cx.beginPath();cx.moveTo(-24,0);cx.lineTo(-24,-3.6);cx.moveTo(-24,0);cx.lineTo(-21,1.5);cx.stroke();
+  cx.fillStyle='#fff';cx.font='bold 13px '+F;cx.textAlign='left';cx.textBaseline='middle';
+  cx.fillText(tLabel,-12,1);
+  cx.restore();
+ }
  // Sleek edge directional arrow indicator until HOME enters full screen area
  if(S.st==='play'&&!S.returnRun&&H0.home>camX+W+12){
   const remScreens=Math.max(1,Math.ceil((H0.home-(camX+W))/W));
