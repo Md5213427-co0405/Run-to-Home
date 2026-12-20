@@ -1366,20 +1366,49 @@ small {
 
 #ov.shop-view .card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   height: 100%;
   max-width: none;
   max-height: none;
-  padding: clamp(14px, 2.4vw, 26px);
-  gap: 14px;
+  padding: 0;
+  gap: 0;
   align-items: stretch;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
   border: 0;
   border-radius: 0;
   background: var(--home-color, var(--panel));
   color: var(--ink);
   box-shadow: none;
+}
+
+.shop-sticky-top {
+  position: relative;
+  z-index: 20;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(12px, 2vw, 22px) clamp(14px, 2.4vw, 26px) 12px;
+  background: var(--home-color, var(--panel));
+  border-bottom: 1px solid rgba(128, 145, 160, 0.24);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+}
+
+.shop-scroll-body {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(12px, 2vw, 18px) clamp(14px, 2.4vw, 26px) 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
 .shop-header {
@@ -2518,7 +2547,8 @@ small {
 /* Complete Dark Mode surface overrides so NO card turns white-on-white or blank */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) #ov.home-view .card,
-  :root:not([data-theme="light"]) #ov.shop-view .card {
+  :root:not([data-theme="light"]) #ov.shop-view .card,
+  :root:not([data-theme="light"]) .shop-sticky-top {
     background: var(--home-color, #131c26);
     color: var(--home-ink, #f1f5f9);
   }
@@ -2595,7 +2625,8 @@ small {
 }
 
 :root[data-theme="dark"] #ov.home-view .card,
-:root[data-theme="dark"] #ov.shop-view .card {
+:root[data-theme="dark"] #ov.shop-view .card,
+:root[data-theme="dark"] .shop-sticky-top {
   background: var(--home-color, #131c26);
   color: var(--home-ink, #f1f5f9);
 }
@@ -3027,7 +3058,7 @@ const CHAPTER_TWO_LAST_LEVELS=CHAPTER_TWO_FINAL_LEVEL_INFO.map((level,levelIndex
 });
 LEVEL_NAMES.push(...CHAPTER_TWO_FINAL_LEVEL_INFO.map(level=>level.name));
 LV.push(...CHAPTER_TWO_LAST_LEVELS);
-// Chapter 3: 50 Timed "Rush Before Dawn" levels (gradually increasing difficulty!)
+// Chapter 3: 60 Timed "Rush Before Dawn" levels (gradually increasing difficulty!)
 const CHAPTER_THREE_INFO=[
  {name:'Morning Sprint',t:[{k:'spike',x:280,w:34},{k:'spike',x:540,w:34}]},
  {name:'Clockwork Meadow',t:[{k:'saw',x1:260,x2:380,r:16,s:1.2},{k:'spike',x:570,w:34}]},
@@ -3078,7 +3109,17 @@ const CHAPTER_THREE_INFO=[
  {name:'Turbo Iron Corridor',t:[{k:'saw',x1:155,x2:260,r:16,s:1.72},{k:'vent',x:355,w:34,h:48,period:162,on:45,phase:90},{k:'saw',x1:480,x2:585,r:16,s:1.72},{k:'flame',x:675,w:28,h:48,period:162,on:46,phase:65}],night:true},
  {name:'Nightfall Double Giant',t:[{k:'wolf',x:6,s:3.28,delay:100},{k:'monster',x:255},{k:'crusher',x:450,w:30,h:44,period:164,on:44,phase:100},{k:'monster',x:625}],night:true},
  {name:'Solar Flare Gauntlet',t:[{k:'flame',x:155,w:28,h:48,period:160,on:45,phase:95},{k:'blade',x1:285,x2:395,y:295,r:22,s:1.72,spin:.28},{k:'loop',x:485,y:G-28,r:20,spin:.082},{k:'pit',x1:575,x2:665,w:52,s:0.58,period:166,on:46,phase:80},{k:'drop',x:705,w:36,h:28}],night:true},
- {name:'Ultimate Dawn Sprint',t:[{k:'ghost',x:2,s:3.3,delay:98},{k:'bird',x1:145,x2:655,y:66,s:1.35,period:135,delay:82},{k:'flame',x:185,w:28,h:48,period:160,on:45,phase:92},{k:'monster',x:415},{k:'blade',x1:585,x2:695,y:295,r:22,s:1.75,spin:.28}],night:true}
+ {name:'Ultimate Dawn Sprint',t:[{k:'ghost',x:2,s:3.3,delay:98},{k:'bird',x1:145,x2:655,y:66,s:1.35,period:135,delay:82},{k:'flame',x:185,w:28,h:48,period:160,on:45,phase:92},{k:'monster',x:415},{k:'blade',x1:585,x2:695,y:295,r:22,s:1.75,spin:.28}],night:true},
+ {name:'Lightning Alley',t:[{k:'saw',x1:150,x2:255,r:16,s:1.76},{k:'pop',x:320,w:34},{k:'flame',x:440,w:28,h:48,period:158,on:45,phase:90},{k:'blade',x1:565,x2:685,y:295,r:22,s:1.76,spin:.28}],night:true},
+ {name:'Crusher Pit Rush',t:[{k:'crusher',x:155,w:30,h:44,period:160,on:44,phase:95},{k:'pit',x1:285,x2:380,w:52,s:0.58,period:164,on:46,phase:95},{k:'crusher',x:495,w:30,h:44,period:160,on:44,phase:45},{k:'drop',x:660,w:36,h:28}]},
+ {name:'Twin Goose Blitz',t:[{k:'wolf',x:6,s:3.3,delay:96},{k:'goose',x1:165,x2:275,s:1.58},{k:'vent',x:375,w:34,h:48,period:158,on:45,phase:88},{k:'goose',x1:510,x2:635,s:1.6},{k:'spike',x:700,w:32}],night:true},
+ {name:'Volcano Clock Trial',t:[{k:'flame',x:150,w:28,h:48,period:156,on:45,phase:88},{k:'loop',x:300,y:G-28,r:20,spin:.085},{k:'pit',x1:415,x2:510,w:52,s:0.6,period:162,on:46,phase:85},{k:'flame',x:635,w:28,h:48,period:156,on:45,phase:42}],night:true},
+ {name:'Phantom Saw Storm',t:[{k:'ghost',x:2,s:3.32,delay:96},{k:'saw',x1:155,x2:265,r:16,s:1.78},{k:'crusher',x:365,w:30,h:44,period:158,on:44,phase:92},{k:'saw',x1:505,x2:615,r:16,s:1.78},{k:'pop',x:690,w:34}],night:true},
+ {name:'Titan Vent Maze',t:[{k:'vent',x:150,w:34,h:48,period:156,on:45,phase:90},{k:'monster',x:345},{k:'vent',x:525,w:34,h:48,period:156,on:45,phase:42},{k:'blade',x1:625,x2:715,y:295,r:21,s:1.78,spin:.29}]},
+ {name:'Sky Wolf Rampage',t:[{k:'bird',x1:145,x2:660,y:64,s:1.36,period:132,delay:80},{k:'wolf',x:6,s:3.32,delay:95},{k:'pit',x1:185,x2:280,w:52,s:0.6,period:160,on:46,phase:92},{k:'flame',x:410,w:28,h:48,period:156,on:45,phase:86},{k:'monster',x:605}],night:true},
+ {name:'Inferno Blade Wave',t:[{k:'blade',x1:150,x2:255,y:295,r:21,s:1.8,spin:.29},{k:'flame',x:335,w:28,h:48,period:154,on:45,phase:86},{k:'crusher',x:455,w:30,h:44,period:156,on:44,phase:80},{k:'blade',x1:575,x2:690,y:295,r:21,s:1.8,spin:.29}],night:true},
+ {name:'Starlight Marathon',t:[{k:'ghost',x:2,s:3.34,delay:94},{k:'bird',x1:140,x2:660,y:64,s:1.38,period:130,delay:78},{k:'monster',x:255},{k:'loop',x:445,y:G-28,r:20,spin:.086},{k:'pit',x1:545,x2:640,w:52,s:0.6,period:158,on:46,phase:85},{k:'spike',x:700,w:32}],night:true},
+ {name:'Final Dawn Legend',t:[{k:'ghost',x:2,s:3.36,delay:92},{k:'wolf',x:6,s:3.36,delay:106},{k:'bird',x1:140,x2:660,y:62,s:1.4,period:128,delay:76},{k:'flame',x:185,w:28,h:48,period:152,on:45,phase:85},{k:'monster',x:410},{k:'blade',x1:580,x2:695,y:295,r:21,s:1.82,spin:.3}],night:true}
 ];
 const CHAPTER_THREE_LEVELS=CHAPTER_THREE_INFO.map((item,idx)=>({
  p:[g(0,800)],
@@ -3095,7 +3136,7 @@ TIPS.timeout='Time ran out! Keep sprinting forward and jump early to reach Home 
 const CHAPTERS=[
  {number:1,title:'Run Home',start:0,end:100,description:'A cheerful trail of traps, coins, and surprises.'},
  {number:2,title:'Midnight Wilds',start:100,end:200,description:'100 moonlit levels: outsmart the wilds, master the new traps, and survive the final gauntlet.'},
- {number:3,title:'Rush Before Dawn',start:200,end:250,description:'50 timed levels! Beat the countdown clock (with +10s bonus time) to reach Home!'}
+ {number:3,title:'Rush Before Dawn',start:200,end:260,description:'60 timed levels! Beat the countdown clock (with +10s bonus time) to reach Home!'}
 ];
 function chapterForLevel(levelIndex){return CHAPTERS.find(chapter=>levelIndex>=chapter.start&&levelIndex<chapter.end)||CHAPTERS[CHAPTERS.length-1]}
 function chapterUnlocked(chapter){return chapter.start===0||chapter.number===2||chapter.number===3||S.un>chapter.start}
@@ -3108,7 +3149,7 @@ function levelUnlocked(levelIndex){
 function isChapterComplete(chapter){return S.sr.slice(chapter.start,chapter.end).every(stars=>stars>0)}
 function chapterCompletionMessage(chapterOneComplete,chapterTwoComplete,chapterThreeComplete){
  if(chapterOneComplete&&chapterTwoComplete&&chapterThreeComplete)return'Wait for the new update!';
- if(chapterThreeComplete)return'All 50 Chapter 3 timed levels complete! Amazing speed!';
+ if(chapterThreeComplete)return'All 60 Chapter 3 timed levels complete! Amazing speed!';
  if(chapterOneComplete&&chapterTwoComplete)return'Chapters 1 & 2 cleared! Take on Chapter 3 Rush Before Dawn!';
  if(chapterOneComplete)return'Now you are ready to complete Chapter 2!';
  if(chapterTwoComplete)return'All 100 Chapter 2 levels complete! Now you are ready for Chapter 1!';
@@ -3364,9 +3405,9 @@ function buildWorldTraps(d,screens,homeX,i,difficultyScale){
  // Gradual, fair trap budget per chapter!
  // Ch1: L1=2, L2=3, ..., L50=10, L100=17
  // Ch2: L1=5, ..., L50=14, L100=22
- // Ch3 (Timed): L1-L3=2..3 easy, smoothly scaling up to L50=22 traps
+ // Ch3 (Timed): L1-L3=2..3 easy, smoothly scaling up to L60=24 traps
  const maxGroundTraps=isCh3
-  ?Math.min(22,Math.max(2,localLv<3?2+localLv:Math.round(4+localLv*0.38)))
+  ?Math.min(24,Math.max(2,localLv<3?2+localLv:Math.round(4+localLv*0.35)))
   :isCh2
    ?Math.min(22,Math.max(5,Math.round(5+localLv*0.17)))
    :Math.min(17,Math.max(2,2+Math.floor(localLv*0.15)+(localLv>=1?1:0)));
@@ -4460,9 +4501,11 @@ function drawRoadPreviewScene(ctx,roadId,scene,isDark){
  }catch(e){}
 }
 function shopScreen(tab=shopTab){
- S.st='shop';shopTab=tab==='roads'?'roads':'runners';
+ const nextTab=tab==='roads'?'roads':'runners';
+ const sameTab=ov.classList.contains('shop-view')&&nextTab===shopTab;
+ S.st='shop';shopTab=nextTab;
  applyHomeColor();
- const oldCard=ov.classList.contains('shop-view')?ov.querySelector('.card'):null,keepScroll=oldCard?oldCard.scrollTop:0;
+ const oldScroll=sameTab?ov.querySelector('.shop-scroll-body'):null,keepScroll=oldScroll?oldScroll.scrollTop:0;
  const wealth=totalWealth();
  const scene=SCENES.find(item=>item.id===S.background)||SCENES[0];
  const toastHtml=homeToastMsg?`<div class="home-toast ${homeToastKind}" role="status">${homeToastMsg}</div>`:'';
@@ -4498,9 +4541,9 @@ function shopScreen(tab=shopTab){
   }).join('');
   body=`<section class="shop-selected-stage road-stage"><div class="stage-lock-wrap${dispOpen?'':dispCan?' can-unlock':' is-locked'}"><canvas class="road-preview-canvas" width="480" height="220" data-road-preview="${dispR.id}"></canvas>${dispOpen?'':`<span class="hero-lock-badge" aria-hidden="true">${dispCan?UNLOCK_SVG:LOCK_SVG}</span>`}</div><div><p class="home-eyebrow">${dispOpen?'SELECTED ROAD':'LOCKED ROAD'}</p><h3 style="margin:2px 0;font-size:28px">${dispR.name}</h3><p style="margin:4px 0 10px;opacity:.82">${dispR.desc}</p>${cta}</div></section><p class="option-label" style="margin:4px 0 0">All ${ROADS.length} Roads (1 Open, ${ROADS.length-1} Locked)</p><div class="shop-road-grid">${grid}</div>`;
  }
- show(`${toastHtml}<header class="shop-header"><div><p class="home-eyebrow">UNLOCK &amp; CUSTOMIZE</p><h2>Runners &amp; Roads</h2></div><div class="shop-header-right">${walletBarHtml()}<button class="shop-close" data-a="home" aria-label="Back to home">×</button></div></header>${tabs}${rateBanner}${body}${diamondModalHtml()}`,'shop-view');
+ show(`${toastHtml}<div class="shop-sticky-top"><header class="shop-header"><div><p class="home-eyebrow">UNLOCK &amp; CUSTOMIZE</p><h2>Runners &amp; Roads</h2></div><div class="shop-header-right">${walletBarHtml()}<button class="shop-close" data-a="home" aria-label="Back to home">×</button></div></header>${tabs}</div><div class="shop-scroll-body">${rateBanner}${body}</div>${diamondModalHtml()}`,'shop-view');
  ov.querySelectorAll('canvas[data-road-preview]').forEach(c=>drawRoadPreviewScene(c.getContext('2d'),c.dataset.roadPreview,scene,Boolean(scene.night)));
- const card=ov.querySelector('.card');if(card)card.scrollTop=keepScroll;
+ const scrollBody=ov.querySelector('.shop-scroll-body');if(scrollBody)scrollBody.scrollTop=keepScroll;
  shakeHeroId=null;shakeRoadId=null;
 }
 function chapterScreen(chapterIndex=0){
