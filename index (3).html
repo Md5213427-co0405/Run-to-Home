@@ -1484,14 +1484,48 @@ small {
 
 .shop-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding-bottom: 45vh;
+}
+
+.shop-grid .character-option {
+  min-height: 132px;
+  padding: 10px 6px 10px;
+  font-size: 13.5px;
+  gap: 4px;
+}
+
+.shop-grid .character-option .mini-portrait {
+  width: 68px;
+  height: 78px;
+}
+
+.shop-grid .character-option .mini-portrait svg {
+  width: 66px;
+  height: 76px;
+}
+
+.shop-grid .character-option .hero-lock-badge {
+  width: 48px;
+  height: 48px;
+}
+
+.shop-grid .character-option .hero-lock-badge svg {
+  width: 25px;
+  height: 25px;
+}
+
+.shop-grid .hero-cost-pill {
+  padding: 2px 8px;
+  font-size: 11px;
 }
 
 .shop-road-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding-bottom: 45vh;
 }
 
 .shop-road-card {
@@ -1499,10 +1533,10 @@ small {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 6px;
-  padding: 8px;
+  gap: 8px;
+  padding: 11px;
   border: 2px solid rgba(128, 145, 160, 0.3);
-  border-radius: 14px;
+  border-radius: 16px;
   background: rgba(255, 255, 255, 0.72);
   color: var(--ink);
   text-align: left;
@@ -1535,20 +1569,30 @@ small {
 
 .road-thumb {
   width: 100%;
-  height: 62px;
-  border-radius: 9px;
+  height: 96px;
+  border-radius: 11px;
   border: 1px solid rgba(29, 43, 54, 0.2);
   display: block;
 }
 
+.shop-road-card .road-thumb-wrap .hero-lock-badge {
+  width: 54px;
+  height: 54px;
+}
+
+.shop-road-card .road-thumb-wrap .hero-lock-badge svg {
+  width: 28px;
+  height: 28px;
+}
+
 .shop-road-card strong {
-  font-size: 13px;
-  line-height: 1.2;
+  font-size: 15px;
+  line-height: 1.25;
 }
 
 .shop-road-card small {
-  font-size: 10px;
-  opacity: 0.78;
+  font-size: 11.5px;
+  opacity: 0.8;
 }
 
 .rate-banner {
@@ -1905,7 +1949,7 @@ small {
 @media (max-width: 960px) {
   .shop-grid,
   .shop-road-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1943,6 +1987,8 @@ small {
   .shop-grid,
   .shop-road-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding-bottom: 42vh;
   }
 }
 
@@ -4356,17 +4402,118 @@ function drawWolf(t){
  if(t.warning||t.lungeLeft>0)label(t.warning?'WOLF POUNCE!':'WATCH OUT!',t.cx,G-46);
 }
 function drawGhost(t){
- const y=G-50+Math.sin(Date.now()/180)*5;
- // Soft eerie mist shadow on the road directly below floating ghost
- cx.fillStyle=t.active?'rgba(255,100,130,0.28)':'rgba(150,190,255,0.22)';
- cx.beginPath();cx.ellipse(t.cx,G+2.5,18,4,0,0,Math.PI*2);cx.fill();
- cx.save();cx.globalAlpha=t.active?0.88:0.68;
- cx.fillStyle=t.active?'#ff8b9b':'#d7e8ff';cx.strokeStyle=t.active?'#a82f56':'#7888ad';cx.lineWidth=2;
- cx.beginPath();cx.moveTo(t.cx-18,y+20);cx.quadraticCurveTo(t.cx-25,y-14,t.cx,y-20);cx.quadraticCurveTo(t.cx+25,y-14,t.cx+18,y+20);cx.lineTo(t.cx+9,y+13);cx.lineTo(t.cx,y+21);cx.lineTo(t.cx-9,y+13);cx.closePath();cx.fill();cx.stroke();
- cx.fillStyle='#28334d';cx.beginPath();cx.ellipse(t.cx-6,y-4,2.5,4,0,0,Math.PI*2);cx.ellipse(t.cx+6,y-4,2.5,4,0,0,Math.PI*2);cx.fill();
- cx.strokeStyle='#28334d';cx.lineWidth=2;cx.beginPath();cx.arc(t.cx,y+6,4,Math.PI,Math.PI*2);cx.stroke();
+ const now=Date.now();
+ const bob=Math.sin(now/190)*5.5;
+ const sway=Math.sin(now/150)*4;
+ const x=t.cx,y=G-46+bob;
+ const rage=Boolean(t.active||t.warning);
+ const tilt=t.active?0.24:t.warning?0.12:0.06;
+ // Eerie spectral mist shadow on the road directly underneath
+ cx.save();
+ const mg=cx.createRadialGradient(x,G+2,2,x,G+2,rage?36:28);
+ mg.addColorStop(0,rage?'rgba(255,60,90,0.44)':'rgba(125,211,252,0.34)');
+ mg.addColorStop(1,'rgba(0,0,0,0)');
+ cx.fillStyle=mg;cx.beginPath();cx.ellipse(x,G+2.5,rage?36:28,6.5,0,0,Math.PI*2);cx.fill();
  cx.restore();
- if(t.warning||t.active)label(t.active?'GHOST SWOOP!':'GHOST AHEAD!',t.cx,y-25);
+
+ // Ghostly afterimage motion trails during active swoop
+ const passes=t.active?[{dx:-26,a:0.18},{dx:-13,a:0.32},{dx:0,a:0.96}]:[{dx:0,a:0.9}];
+ for(const ps of passes){
+  cx.save();
+  cx.translate(x+ps.dx,y);
+  cx.rotate(tilt);
+  cx.globalAlpha=ps.a;
+
+  // Outer supernatural glowing aura (main pass only)
+  if(ps.dx===0){
+   const aura=cx.createRadialGradient(0,-4,6,0,-4,48);
+   aura.addColorStop(0,rage?'rgba(255,70,100,0.42)':'rgba(186,230,253,0.42)');
+   aura.addColorStop(0.55,rage?'rgba(150,20,60,0.18)':'rgba(56,189,248,0.14)');
+   aura.addColorStop(1,'rgba(0,0,0,0)');
+   cx.fillStyle=aura;cx.beginPath();cx.arc(0,-4,48,0,Math.PI*2);cx.fill();
+  }
+
+  // Tattered undulating spectral shroud / cloak trailing backwards
+  const shroudGrad=cx.createLinearGradient(-24,-34,12,38);
+  if(rage){
+   shroudGrad.addColorStop(0,'rgba(255,210,220,0.95)');
+   shroudGrad.addColorStop(0.5,'rgba(190,40,78,0.85)');
+   shroudGrad.addColorStop(1,'rgba(30,10,25,0.0)');
+  }else{
+   shroudGrad.addColorStop(0,'rgba(235,248,255,0.94)');
+   shroudGrad.addColorStop(0.55,'rgba(148,197,235,0.78)');
+   shroudGrad.addColorStop(1,'rgba(30,58,95,0.0)');
+  }
+  cx.fillStyle=shroudGrad;
+  cx.strokeStyle=rage?'rgba(255,120,145,0.65)':'rgba(224,242,254,0.72)';
+  cx.lineWidth=1.4;
+  cx.beginPath();
+  cx.moveTo(-20,-10);
+  cx.quadraticCurveTo(-24,-34,0,-36);
+  cx.quadraticCurveTo(22,-34,20,-12);
+  cx.quadraticCurveTo(24,8,16,24+sway*0.5);
+  cx.lineTo(8,15-sway*0.4);
+  cx.lineTo(1,34+sway*0.7);
+  cx.lineTo(-9,18-sway*0.5);
+  cx.lineTo(-20-sway*0.6,36);
+  cx.quadraticCurveTo(-28,16,-24,0);
+  cx.quadraticCurveTo(-34-sway*0.5,8,-32+sway*0.4,18);
+  cx.quadraticCurveTo(-28,-2,-20,-10);
+  cx.closePath();cx.fill();cx.stroke();
+
+  // Hooded dark shadow recess around skull face
+  cx.fillStyle=rage?'#2d0815':'#101d2e';
+  cx.beginPath();cx.ellipse(3,-15,12.5,14.5,0,0,Math.PI*2);cx.fill();
+
+  // Pale chiseled ghostly skull face
+  const fg=cx.createRadialGradient(4,-18,2,3,-14,13);
+  fg.addColorStop(0,rage?'#ffd6dc':'#f0f9ff');
+  fg.addColorStop(1,rage?'#a8324e':'#7da6c7');
+  cx.fillStyle=fg;
+  cx.beginPath();
+  cx.moveTo(-7,-17);cx.quadraticCurveTo(-6,-28,4,-28);cx.quadraticCurveTo(14,-27,13,-14);
+  cx.quadraticCurveTo(13,-5,5,-3);cx.quadraticCurveTo(-5,-4,-7,-17);
+  cx.closePath();cx.fill();
+
+  // Deep sunken hollow eye sockets + blazing piercing glowing irises
+  for(const ex of [-1,8]){
+   cx.fillStyle='#0a0f18';
+   cx.beginPath();cx.ellipse(ex,-16,3.4,4.2,ex<0?-0.18:0.18,0,Math.PI*2);cx.fill();
+   cx.fillStyle=t.active?'#ffeb3b':t.warning?'#ff5252':'#38bdf8';
+   cx.beginPath();cx.arc(ex+0.6,-15.8,1.9,0,Math.PI*2);cx.fill();
+   cx.fillStyle='#fff';
+   cx.beginPath();cx.arc(ex+0.9,-16.2,0.7,0,Math.PI*2);cx.fill();
+  }
+  // Hollow nasal cavity
+  cx.fillStyle='#0a0f18';
+  cx.beginPath();cx.moveTo(4,-13);cx.lineTo(2.4,-9.5);cx.lineTo(5.6,-9.5);cx.closePath();cx.fill();
+  // Haunting wailing ghostly mouth
+  cx.fillStyle='#0a0f18';
+  cx.beginPath();cx.ellipse(4,-5.5,rage?4.8:3.2,rage?4.2:2.4,0,0,Math.PI*2);cx.fill();
+
+  // Reaching tattered spectral arm & clawed hand lunging forward
+  cx.strokeStyle=rage?'rgba(255,190,205,0.88)':'rgba(218,240,255,0.85)';
+  cx.lineWidth=4.6;cx.lineCap='round';
+  cx.beginPath();cx.moveTo(8,-2);cx.quadraticCurveTo(22,2,29+(rage?7:0),-4+sway*0.4);cx.stroke();
+  cx.strokeStyle=rage?'#ff6b81':'#bae6fd';
+  cx.lineWidth=1.8;
+  const handX=29+(rage?7:0),handY=-4+sway*0.4;
+  for(const dy of [-5,0,5]){
+   cx.beginPath();cx.moveTo(handX,handY);cx.lineTo(handX+7,handY+dy);cx.stroke();
+  }
+
+  // Drifting ectoplasmic wisp orbs around the ghost
+  if(ps.dx===0){
+   for(let k=0;k<4;k++){
+    const wx=-22+k*14+Math.sin(now/240+k*2)*5;
+    const wy=24-((now/28+k*14)%42);
+    cx.fillStyle=rage?'rgba(255,110,130,0.72)':'rgba(186,230,253,0.72)';
+    cx.beginPath();cx.arc(wx,wy,2.1+(k%2)*0.9,0,Math.PI*2);cx.fill();
+   }
+  }
+  cx.restore();
+ }
+ if(t.warning||t.active)label(t.active?'GHOST SWOOP!':'GHOST AHEAD!',x,y-42);
 }
 function drawMonster(t){
  const x=t.x,hitbox=monsterHitbox(t),now=Date.now();
