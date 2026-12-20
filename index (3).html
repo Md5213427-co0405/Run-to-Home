@@ -309,6 +309,7 @@ small {
   color: #fff;
   text-align: center;
   overflow-x: hidden;
+  -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
 }
 
@@ -881,6 +882,46 @@ small {
 }
 
 @media (max-width: 680px) {
+  .home-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .home-header-actions {
+    order: -1;
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .home-brand {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .home-brand > div:last-child {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .home-header .home-eyebrow {
+    font-size: 9.5px;
+    letter-spacing: 0.11em;
+    line-height: 1.2;
+  }
+
+  .home-header h2 {
+    font-size: clamp(28px, 8.2vw, 36px);
+    line-height: 1.05;
+  }
+
+  .home-header .home-subtitle {
+    max-width: none;
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
   .home-main {
     grid-template-columns: 1fr;
   }
@@ -907,20 +948,16 @@ small {
 }
 
 @media (max-width: 420px) {
-  .home-header {
-    align-items: flex-start;
-  }
-
   .home-logo {
-    width: 44px;
-    height: 44px;
-    border-radius: 13px;
-    font-size: 23px;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    font-size: 24px;
   }
 
   .home-header .home-subtitle {
-    max-width: 195px;
-    font-size: 13px;
+    max-width: none;
+    font-size: 12.5px;
   }
 
   .home-header > button {
@@ -929,8 +966,8 @@ small {
   }
 
   .hero-stage {
-    min-height: 136px;
-    padding-inline: 8px;
+    min-height: 156px;
+    padding-inline: 10px;
   }
 
   .hero-stage svg {
@@ -1276,7 +1313,7 @@ small {
 .hero-stage svg {
   position: relative;
   z-index: 1;
-  max-width: 132px;
+  max-width: 152px;
   filter: drop-shadow(0 10px 8px rgba(29, 43, 54, 0.16));
 }
 
@@ -1411,6 +1448,57 @@ small {
   overscroll-behavior: contain;
 }
 
+@media (max-width: 520px) {
+  .shop-sticky-top {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .shop-header h2 {
+    font-size: 21px;
+  }
+  .shop-header .home-eyebrow {
+    font-size: 9px;
+  }
+  .shop-close {
+    width: 34px;
+    height: 34px;
+    font-size: 22px;
+  }
+  .shop-tab {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .shop-scroll-body {
+    padding: 10px 12px 20px;
+    gap: 10px;
+  }
+}
+
+@media (max-height: 520px) {
+  .shop-sticky-top {
+    gap: 6px;
+    padding: 8px 14px;
+  }
+  .shop-header .home-eyebrow {
+    display: none;
+  }
+  .shop-header h2 {
+    font-size: 20px;
+  }
+  .shop-close {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+  }
+  .shop-tabs {
+    padding: 3px;
+  }
+  .shop-tab {
+    padding: 6px 10px;
+    font-size: 12.5px;
+  }
+}
+
 .shop-header {
   display: flex;
   flex-wrap: wrap;
@@ -1496,15 +1584,15 @@ small {
 
 .shop-selected-stage svg {
   width: 100%;
-  max-width: 128px;
-  height: 152px;
+  max-width: 156px;
+  height: 182px;
   justify-self: center;
   filter: drop-shadow(0 10px 8px rgba(29, 43, 54, 0.18));
 }
 
 .road-preview-canvas {
   width: 100%;
-  height: 140px;
+  height: 176px;
   border-radius: 12px;
   border: 2px solid rgba(29, 43, 54, 0.25);
   background: #1d2b36;
@@ -1519,35 +1607,35 @@ small {
 }
 
 .shop-grid .character-option {
-  min-height: 132px;
-  padding: 10px 6px 10px;
-  font-size: 13.5px;
-  gap: 4px;
+  min-height: 178px;
+  padding: 12px 8px 12px;
+  font-size: 14.5px;
+  gap: 6px;
 }
 
 .shop-grid .character-option .mini-portrait {
-  width: 68px;
-  height: 78px;
+  width: 104px;
+  height: 118px;
 }
 
 .shop-grid .character-option .mini-portrait svg {
-  width: 66px;
-  height: 76px;
+  width: 100px;
+  height: 114px;
 }
 
 .shop-grid .character-option .hero-lock-badge {
-  width: 48px;
-  height: 48px;
+  width: 58px;
+  height: 58px;
 }
 
 .shop-grid .character-option .hero-lock-badge svg {
-  width: 25px;
-  height: 25px;
+  width: 30px;
+  height: 30px;
 }
 
 .shop-grid .hero-cost-pill {
-  padding: 2px 8px;
-  font-size: 11px;
+  padding: 3px 9px;
+  font-size: 11.5px;
 }
 
 .shop-road-grid {
@@ -1598,24 +1686,24 @@ small {
 
 .road-thumb {
   width: 100%;
-  height: 96px;
+  height: 134px;
   border-radius: 11px;
   border: 1px solid rgba(29, 43, 54, 0.2);
   display: block;
 }
 
 .shop-road-card .road-thumb-wrap .hero-lock-badge {
-  width: 54px;
-  height: 54px;
+  width: 62px;
+  height: 62px;
 }
 
 .shop-road-card .road-thumb-wrap .hero-lock-badge svg {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
 }
 
 .shop-road-card strong {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.25;
 }
 
@@ -1647,6 +1735,7 @@ small {
   justify-content: center;
   padding: 16px;
   background: rgba(10, 16, 22, 0.55);
+  -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
 }
 
@@ -1749,15 +1838,15 @@ small {
 }
 
 .character-option .mini-portrait {
-  width: 44px;
-  height: 52px;
+  width: 62px;
+  height: 72px;
   display: grid;
   place-items: center;
 }
 
 .character-option .mini-portrait svg {
-  width: 42px;
-  height: 50px;
+  width: 60px;
+  height: 70px;
 }
 
 .hero-lock-badge {
@@ -2016,8 +2105,40 @@ small {
   .shop-grid,
   .shop-road-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
     padding-bottom: 42vh;
+  }
+  .shop-grid .character-option {
+    min-height: 194px;
+    padding: 12px 8px 12px;
+    font-size: 15px;
+  }
+  .shop-grid .character-option .mini-portrait {
+    width: 116px;
+    height: 132px;
+  }
+  .shop-grid .character-option .mini-portrait svg {
+    width: 112px;
+    height: 128px;
+  }
+  .shop-road-card {
+    padding: 10px;
+  }
+  .road-thumb {
+    height: 124px;
+  }
+  .road-preview-canvas {
+    height: 156px;
+  }
+  .shop-selected-stage svg {
+    max-width: 164px;
+    height: 190px;
+  }
+}
+
+@media (max-width: 350px) {
+  .shop-road-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -4763,7 +4884,13 @@ addEventListener('touchstart',()=>{if(CG.sdk&&CG.deviceType==='desktop')return;p
 rotateB.addEventListener('click',requestMobilePlayMode);
 /* ---------- drawing ---------- */
 function resize(){const w=wrap.clientWidth||800,h=wrap.clientHeight||Math.round(w*H/W),d=Math.min(globalThis.devicePixelRatio||1,3);cv.width=Math.round(w*d);cv.height=Math.round(h*d);K=cv.width/W;const soundLeft=sndB.getBoundingClientRect().left-wrap.getBoundingClientRect().left;hudRight=Math.max(100,(soundLeft-8)*W/w)}
-addEventListener('resize',resize);if(globalThis.ResizeObserver)new ResizeObserver(resize).observe(wrap);
+let lastHomeCols=homeVisibleRunnerCount();
+addEventListener('resize',()=>{
+ resize();
+ const nc=homeVisibleRunnerCount();
+ if(nc!==lastHomeCols){lastHomeCols=nc;if(S.st==='menu')homeScreen()}
+});
+if(globalThis.ResizeObserver)new ResizeObserver(resize).observe(wrap);
 function isDarkRoad(){
  const r=H0.road||resolveRoad();
  return ['neon','rain','highway','bridge','volcano','space','harbor','burjkhalifa','eiffel','statue'].includes(r)||(S.background==='night');
