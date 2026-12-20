@@ -1689,21 +1689,78 @@ small {
 
 .hero-lock-badge {
   position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 18px;
-  height: 18px;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
+  border: 2.5px solid rgba(255, 255, 255, 0.9);
   border-radius: 50%;
-  background: rgba(29, 43, 54, 0.85);
-  color: #fff;
-  font-size: 10px;
-  line-height: 1;
+  background: rgba(15, 23, 34, 0.86);
+  color: #ffd166;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
 }
 
-.character-option.can-unlock .hero-lock-badge {
-  background: #2e9e6b;
+.hero-lock-badge svg {
+  width: 21px;
+  height: 21px;
+}
+
+.character-option.can-unlock .hero-lock-badge,
+.shop-road-card.can-unlock .hero-lock-badge {
+  background: rgba(22, 130, 82, 0.94);
+  color: #fff;
+  border-color: #ffe57f;
+}
+
+.road-thumb-wrap {
+  position: relative;
+  width: 100%;
+  display: block;
+}
+
+.road-thumb-wrap .hero-lock-badge {
+  top: 50%;
+  width: 46px;
+  height: 46px;
+}
+
+.road-thumb-wrap .hero-lock-badge svg {
+  width: 24px;
+  height: 24px;
+}
+
+.stage-lock-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+
+.stage-lock-wrap .hero-lock-badge {
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  border-width: 3px;
+}
+
+.stage-lock-wrap .hero-lock-badge svg {
+  width: 30px;
+  height: 30px;
+}
+
+.stage-lock-wrap.is-locked > svg,
+.stage-lock-wrap.is-locked > canvas {
+  filter: grayscale(0.55) brightness(0.75);
+}
+
+.stage-lock-wrap.can-unlock > svg,
+.stage-lock-wrap.can-unlock > canvas {
+  filter: none;
 }
 
 .hero-cost-pill {
@@ -2388,6 +2445,165 @@ small {
   text-shadow: 0 3px 0 #3b2414;
   letter-spacing: 1px;
 }
+
+/* Complete Dark Mode surface overrides so NO card turns white-on-white or blank */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #ov.home-view .card,
+  :root:not([data-theme="light"]) #ov.shop-view .card {
+    background: var(--home-color, #131c26);
+    color: var(--home-ink, #f1f5f9);
+  }
+  :root:not([data-theme="light"]) .home-panel,
+  :root:not([data-theme="light"]) .home-side,
+  :root:not([data-theme="light"]) .home-chapter,
+  :root:not([data-theme="light"]) .chapter-tile,
+  :root:not([data-theme="light"]) .home-continue {
+    background: rgba(27, 40, 54, 0.9);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #f1f5f9;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+  }
+  :root:not([data-theme="light"]) .chapter-tile.locked {
+    background: rgba(20, 31, 42, 0.72);
+  }
+  :root:not([data-theme="light"]) .character-option,
+  :root:not([data-theme="light"]) .shop-road-card,
+  :root:not([data-theme="light"]) .home-controls kbd {
+    background: rgba(33, 49, 66, 0.92);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #f1f5f9;
+  }
+  :root:not([data-theme="light"]) .character-option[aria-pressed="true"],
+  :root:not([data-theme="light"]) .shop-road-card.is-active {
+    background: rgba(228, 87, 46, 0.22);
+    border-color: var(--acc);
+  }
+  :root:not([data-theme="light"]) .character-option.can-unlock,
+  :root:not([data-theme="light"]) .shop-road-card.can-unlock {
+    background: linear-gradient(180deg, rgba(244, 180, 0, 0.28), rgba(33, 49, 66, 0.95));
+    border-color: #f4b400;
+    color: #fff;
+  }
+  :root:not([data-theme="light"]) .hero-cost-pill {
+    background: rgba(255, 255, 255, 0.14);
+    color: #f1f5f9;
+  }
+  :root:not([data-theme="light"]) .character-option.more-card {
+    background: linear-gradient(155deg, rgba(228, 87, 46, 0.24), rgba(244, 180, 0, 0.2));
+    color: #fff;
+  }
+  :root:not([data-theme="light"]) .shop-tabs {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+  :root:not([data-theme="light"]) .shop-tab {
+    color: #e2e8f0;
+  }
+  :root:not([data-theme="light"]) .shop-tab[aria-selected="true"] {
+    background: #22313f;
+    color: #ff9a1f;
+    border-color: #ff9a1f;
+  }
+  :root:not([data-theme="light"]) .home-brand h2 {
+    color: #ffb347;
+    -webkit-text-stroke: 2px #0f172a;
+    text-shadow: 0 3px 0 #0f172a;
+  }
+  :root:not([data-theme="light"]) .chapter-map-sticky {
+    background: #1b2836;
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+  }
+  :root:not([data-theme="light"]) .hero-stage {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  }
+  :root:not([data-theme="light"]) .hero-stage .hero-caption {
+    color: #1d2b36;
+  }
+  :root:not([data-theme="light"]) #ov.home-view .card::before {
+    border-color: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 32px rgba(255, 255, 255, 0.025), 0 0 0 64px rgba(255, 255, 255, 0.015);
+  }
+}
+
+:root[data-theme="dark"] #ov.home-view .card,
+:root[data-theme="dark"] #ov.shop-view .card {
+  background: var(--home-color, #131c26);
+  color: var(--home-ink, #f1f5f9);
+}
+:root[data-theme="dark"] .home-panel,
+:root[data-theme="dark"] .home-side,
+:root[data-theme="dark"] .home-chapter,
+:root[data-theme="dark"] .chapter-tile,
+:root[data-theme="dark"] .home-continue {
+  background: rgba(27, 40, 54, 0.9);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f1f5f9;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+}
+:root[data-theme="dark"] .chapter-tile.locked {
+  background: rgba(20, 31, 42, 0.72);
+}
+:root[data-theme="dark"] .character-option,
+:root[data-theme="dark"] .shop-road-card,
+:root[data-theme="dark"] .home-controls kbd {
+  background: rgba(33, 49, 66, 0.92);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f1f5f9;
+}
+:root[data-theme="dark"] .character-option[aria-pressed="true"],
+:root[data-theme="dark"] .shop-road-card.is-active {
+  background: rgba(228, 87, 46, 0.22);
+  border-color: var(--acc);
+}
+:root[data-theme="dark"] .character-option.can-unlock,
+:root[data-theme="dark"] .shop-road-card.can-unlock {
+  background: linear-gradient(180deg, rgba(244, 180, 0, 0.28), rgba(33, 49, 66, 0.95));
+  border-color: #f4b400;
+  color: #fff;
+}
+:root[data-theme="dark"] .hero-cost-pill {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f1f5f9;
+}
+:root[data-theme="dark"] .character-option.more-card {
+  background: linear-gradient(155deg, rgba(228, 87, 46, 0.24), rgba(244, 180, 0, 0.2));
+  color: #fff;
+}
+:root[data-theme="dark"] .shop-tabs {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+:root[data-theme="dark"] .shop-tab {
+  color: #e2e8f0;
+}
+:root[data-theme="dark"] .shop-tab[aria-selected="true"] {
+  background: #22313f;
+  color: #ff9a1f;
+  border-color: #ff9a1f;
+}
+:root[data-theme="dark"] .home-brand h2 {
+  color: #ffb347;
+  -webkit-text-stroke: 2px #0f172a;
+  text-shadow: 0 3px 0 #0f172a;
+}
+:root[data-theme="dark"] .chapter-map-sticky {
+  background: #1b2836;
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+:root[data-theme="dark"] .hero-stage {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+:root[data-theme="dark"] .hero-stage .hero-caption {
+  color: #1d2b36;
+}
+:root[data-theme="dark"] #ov.home-view .card::before {
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 32px rgba(255, 255, 255, 0.025), 0 0 0 64px rgba(255, 255, 255, 0.015);
+}
+:root[data-theme="dark"] #ov.home-view .settings-sheet {
+  background: #1c2a38;
+  color: #f1f5f9;
+}
 </style>
 </head>
 <body>
@@ -2395,7 +2611,6 @@ small {
   <header id="bar">
     <h1>Run Home</h1>
     <span>
-      <button id="skip" hidden>Skip</button>
       <button id="snd" aria-label="Toggle sound">🔊</button>
     </span>
 
@@ -2451,7 +2666,7 @@ const CG={sdk:null,playing:false,
  }
 };
 CG.init();
-const cv=document.getElementById('c'),cx=cv.getContext('2d'),ov=document.getElementById('ov'),skipB=document.getElementById('skip'),wrap=document.getElementById('wrap'),ctl=document.getElementById('ctl'),sndB=document.getElementById('snd'),padEl=document.getElementById('pad'),rotateB=document.getElementById('rotate'),fsB={hidden:true};
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),ov=document.getElementById('ov'),wrap=document.getElementById('wrap'),ctl=document.getElementById('ctl'),sndB=document.getElementById('snd'),padEl=document.getElementById('pad'),rotateB=document.getElementById('rotate'),fsB={hidden:true};
 if(typeof cx.roundRect!=='function'){cx.roundRect=function(x,y,w,h,r){r=Math.min(typeof r==='number'?r:0,w/2,h/2);this.moveTo(x+r,y);this.lineTo(x+w-r,y);this.quadraticCurveTo(x+w,y,x+w,y+r);this.lineTo(x+w,y+h-r);this.quadraticCurveTo(x+w,y+h,x+w-r,y+h);this.lineTo(x+r,y+h);this.quadraticCurveTo(x,y+h,x,y+h-r);this.lineTo(x,y+r);this.quadraticCurveTo(x,y,x+r,y);this.closePath();return this};}
 const W=800,H=450,G=335,RETURN_HOME_X=64,F='"Lilita One","Trebuchet MS",sans-serif',coarsePointer=matchMedia('(pointer: coarse)');
 const g=(x,w)=>[x,G,w,H-G];
@@ -2759,6 +2974,8 @@ function completionNotice(message){
 const DIAMOND_VALUE=100;
 const COIN_SVG='<svg class="coin-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f4b400" stroke="#a97800" stroke-width="2"/><circle cx="12" cy="12" r="7.4" fill="none" stroke="#ffe57f" stroke-width="1.2" opacity=".75"/><text x="12" y="16" text-anchor="middle" font-family="Lilita One,Trebuchet MS,sans-serif" font-weight="700" font-size="12" fill="#8a5d00">$</text></svg>';
 const DIAMOND_SVG='<svg class="diamond-ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 18,4 22,10 12,21 2,10" fill="#38bdf8" stroke="#0369a1" stroke-width="1.8" stroke-linejoin="round"/><polygon points="6,4 18,4 12,10" fill="#bae6fd"/><polygon points="2,10 12,10 12,21" fill="#e0f2fe" opacity=".82"/></svg>';
+const LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4" y="11" width="16" height="10" rx="2.5" fill="currentColor" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="15.8" r="1.7" fill="#0f1722"/></svg>';
+const UNLOCK_SVG='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 9.5-2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4" y="11" width="16" height="10" rx="2.5" fill="currentColor" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="15.8" r="1.7" fill="#0e5435"/></svg>';
 const fmtNum=n=>Math.max(0,Math.floor(n||0)).toLocaleString('en-IN');
 const totalWealth=()=>S.wallet+S.diamonds*DIAMOND_VALUE;
 function spendForUnlock(cost){
@@ -2773,26 +2990,46 @@ function spendForUnlock(cost){
 const HEROES=[
  {id:'aarav',name:'Aarav',gender:'boy',cost:0,skin:'#e8b58a',skinDark:'#c98f63',hair:'#241a16',hairHi:'#4d3a30',shirt:'#1f6fd1',shirtDark:'#144c91',tee:'#f5f7fa',pants:'#2f3844',shoe:'#e4572e',accent:'#ffd166',hairStyle:'side',backpack:'#3a4b5c',tagline:'Fearless street runner. Unlocked from day one!'},
  {id:'zara',name:'Zara',gender:'girl',cost:1000,skin:'#c78661',skinDark:'#9c6041',hair:'#1e1518',hairHi:'#473339',shirt:'#e4572e',shirtDark:'#aa3818',tee:'#fff5e6',pants:'#2d4570',shoe:'#f5f7fa',accent:'#ffd166',hairStyle:'ponytail',scarf:'#ffd166',tagline:'Fast-footed explorer with unstoppable energy.'},
- {id:'rohan',name:'Rohan',gender:'boy',cost:2500,skin:'#d49a70',skinDark:'#ae744c',hair:'#1b1715',hairHi:'#423934',shirt:'#1f8f5c',shirtDark:'#135c3b',tee:'#ffffff',pants:'#2b333d',shoe:'#f4b400',accent:'#e8f7ee',hairStyle:'curly',shorts:true,tagline:'Quick striker who leaps over every hurdle.'},
- {id:'ananya',name:'Ananya',gender:'girl',cost:5000,skin:'#e6b38f',skinDark:'#c28b65',hair:'#33201b',hairHi:'#644238',shirt:'#a63a79',shirtDark:'#702250',tee:'#fff3f8',pants:'#24314f',shoe:'#ff8fb1',accent:'#ffd166',hairStyle:'long',tagline:'Graceful college sprinter chasing the sunset.'},
- {id:'kabir',name:'Kabir',gender:'boy',cost:10000,skin:'#a86d4c',skinDark:'#7e4d32',hair:'#191618',hairHi:'#3d353b',shirt:'#e09a16',shirtDark:'#9c6608',tee:'#232931',pants:'#4c5742',shoe:'#f5f7fa',accent:'#5cc8ff',hairStyle:'quiff',headphones:true,tagline:'Urban skater who glides past wild traps.'},
- {id:'meera',name:'Meera',gender:'girl',cost:18000,skin:'#c2835b',skinDark:'#955c39',hair:'#211618',hairHi:'#4a3337',shirt:'#1d7f85',shirtDark:'#115257',tee:'#eafaf9',pants:'#2b2f3a',shoe:'#e4572e',accent:'#f4b400',hairStyle:'bun',scarf:'#f4b400',tagline:'Jungle trail champion born to run wild.'},
- {id:'vikram',name:'Vikram',gender:'boy',cost:30000,skin:'#cfa078',skinDark:'#a67852',hair:'#18181b',hairHi:'#3f3f46',shirt:'#1f242d',shirtDark:'#11141a',tee:'#e4572e',pants:'#1c2026',shoe:'#f4b400',accent:'#e4572e',hairStyle:'fade',headband:'#e4572e',tagline:'Pro sprinter built for the express highway.'},
- {id:'diya',name:'Diya',gender:'girl',cost:50000,skin:'#d9a074',skinDark:'#b37b52',hair:'#261714',hairHi:'#593831',shirt:'#d6336c',shirtDark:'#941d46',tee:'#fff0b3',pants:'#4a2545',shoe:'#f4b400',accent:'#ffd166',hairStyle:'long',scarf:'#ffd166',tagline:'Golden festival runner dazzling every road.'},
- {id:'arjun',name:'Arjun',gender:'boy',cost:75000,skin:'#be8560',skinDark:'#946142',hair:'#161820',hairHi:'#3a4057',shirt:'#3b2f9e',shirtDark:'#231a63',tee:'#5cc8ff',pants:'#192030',shoe:'#38bdf8',accent:'#38bdf8',hairStyle:'quiff',headband:'#38bdf8',backpack:'#25324a',tagline:'Elite marathoner mastering skybridges & rain.'},
- {id:'isha',name:'Isha',gender:'girl',cost:100000,skin:'#e8ba96',skinDark:'#c4926c',hair:'#1d151c',hairHi:'#523850',shirt:'#f1f5f9',shirtDark:'#cbd5e1',tee:'#e4572e',pants:'#1e293b',shoe:'#f4b400',accent:'#f4b400',hairStyle:'ponytail',headband:'#f4b400',scarf:'#e4572e',tagline:'Legendary Champion of Run Home!' }
+ {id:'rohan',name:'Rohan',gender:'boy',cost:2000,skin:'#d49a70',skinDark:'#ae744c',hair:'#1b1715',hairHi:'#423934',shirt:'#1f8f5c',shirtDark:'#135c3b',tee:'#ffffff',pants:'#2b333d',shoe:'#f4b400',accent:'#e8f7ee',hairStyle:'curly',shorts:true,tagline:'Quick striker who leaps over every hurdle.'},
+ {id:'ananya',name:'Ananya',gender:'girl',cost:3500,skin:'#e6b38f',skinDark:'#c28b65',hair:'#33201b',hairHi:'#644238',shirt:'#a63a79',shirtDark:'#702250',tee:'#fff3f8',pants:'#24314f',shoe:'#ff8fb1',accent:'#ffd166',hairStyle:'long',tagline:'Graceful college sprinter chasing the sunset.'},
+ {id:'kabir',name:'Kabir',gender:'boy',cost:5500,skin:'#a86d4c',skinDark:'#7e4d32',hair:'#191618',hairHi:'#3d353b',shirt:'#e09a16',shirtDark:'#9c6608',tee:'#232931',pants:'#4c5742',shoe:'#f5f7fa',accent:'#5cc8ff',hairStyle:'quiff',headphones:true,tagline:'Urban skater who glides past wild traps.'},
+ {id:'meera',name:'Meera',gender:'girl',cost:8000,skin:'#c2835b',skinDark:'#955c39',hair:'#211618',hairHi:'#4a3337',shirt:'#1d7f85',shirtDark:'#115257',tee:'#eafaf9',pants:'#2b2f3a',shoe:'#e4572e',accent:'#f4b400',hairStyle:'bun',scarf:'#f4b400',tagline:'Jungle trail champion born to run wild.'},
+ {id:'vikram',name:'Vikram',gender:'boy',cost:11000,skin:'#cfa078',skinDark:'#a67852',hair:'#18181b',hairHi:'#3f3f46',shirt:'#1f242d',shirtDark:'#11141a',tee:'#e4572e',pants:'#1c2026',shoe:'#f4b400',accent:'#e4572e',hairStyle:'fade',headband:'#e4572e',tagline:'Pro sprinter built for the express highway.'},
+ {id:'diya',name:'Diya',gender:'girl',cost:15000,skin:'#d9a074',skinDark:'#b37b52',hair:'#261714',hairHi:'#593831',shirt:'#d6336c',shirtDark:'#941d46',tee:'#fff0b3',pants:'#4a2545',shoe:'#f4b400',accent:'#ffd166',hairStyle:'long',scarf:'#ffd166',tagline:'Golden festival runner dazzling every road.'},
+ {id:'arjun',name:'Arjun',gender:'boy',cost:20000,skin:'#be8560',skinDark:'#946142',hair:'#161820',hairHi:'#3a4057',shirt:'#3b2f9e',shirtDark:'#231a63',tee:'#5cc8ff',pants:'#192030',shoe:'#38bdf8',accent:'#38bdf8',hairStyle:'quiff',headband:'#38bdf8',backpack:'#25324a',tagline:'Elite marathoner mastering skybridges & rain.'},
+ {id:'isha',name:'Isha',gender:'girl',cost:26000,skin:'#e8ba96',skinDark:'#c4926c',hair:'#1d151c',hairHi:'#523850',shirt:'#f1f5f9',shirtDark:'#cbd5e1',tee:'#e4572e',pants:'#1e293b',shoe:'#f4b400',accent:'#f4b400',hairStyle:'ponytail',headband:'#f4b400',scarf:'#e4572e',tagline:'Silver-white champion chasing the skyline.'},
+ {id:'dev',name:'Dev',gender:'boy',cost:33000,skin:'#b87c56',skinDark:'#8a583a',hair:'#171210',hairHi:'#42322d',shirt:'#c2410c',shirtDark:'#7c2d12',tee:'#fef3c7',pants:'#292524',shoe:'#f59e0b',accent:'#fef08a',hairStyle:'side',headband:'#f59e0b',tagline:'Red canyon runner with fearless speed.'},
+ {id:'priya',name:'Priya',gender:'girl',cost:40000,skin:'#d69b75',skinDark:'#ad734f',hair:'#2b1917',hairHi:'#5e3a36',shirt:'#7e22ce',shirtDark:'#581c87',tee:'#fae8ff',pants:'#1e1b4b',shoe:'#f472b6',accent:'#f9a8d4',hairStyle:'bun',scarf:'#f9a8d4',tagline:'Violet breeze sprinter gliding across hills.'},
+ {id:'sid',name:'Siddharth',gender:'boy',cost:48000,skin:'#e0ae86',skinDark:'#ba875f',hair:'#1c1917',hairHi:'#44403c',shirt:'#0f766e',shirtDark:'#115e59',tee:'#ccfbf1',pants:'#1e293b',shoe:'#2dd4bf',accent:'#5eead4',hairStyle:'curly',backpack:'#134e4a',tagline:'Coastal trail runner chasing ocean waves.'},
+ {id:'kavya',name:'Kavya',gender:'girl',cost:56000,skin:'#c98a64',skinDark:'#9e6442',hair:'#1c1518',hairHi:'#4a353e',shirt:'#be123c',shirtDark:'#881337',tee:'#ffe4e6',pants:'#1f2937',shoe:'#fb7185',accent:'#fda4af',hairStyle:'long',headband:'#fda4af',tagline:'Sakura park dancer swift as falling petals.'},
+ {id:'ryan',name:'Ryan',gender:'boy',cost:64000,skin:'#ecc19c',skinDark:'#c49672',hair:'#3b2b1e',hairHi:'#6e523a',shirt:'#0284c7',shirtDark:'#075985',tee:'#e0f2fe',pants:'#334155',shoe:'#38bdf8',accent:'#7dd3fc',hairStyle:'fade',headphones:true,tagline:'Airport jetsetter sprinting down the runway.'},
+ {id:'tara',name:'Tara',gender:'girl',cost:72000,skin:'#b67956',skinDark:'#8a5639',hair:'#161214',hairHi:'#3d3137',shirt:'#4338ca',shirtDark:'#312e81',tee:'#e0e7ff',pants:'#0f172a',shoe:'#818cf8',accent:'#c7d2fe',hairStyle:'ponytail',scarf:'#818cf8',tagline:'Starlight runner born for galaxy skyways.'},
+ {id:'neel',name:'Neel',gender:'boy',cost:80000,skin:'#d19c73',skinDark:'#a6744e',hair:'#1e293b',hairHi:'#475569',shirt:'#334155',shirtDark:'#0f172a',tee:'#facc15',pants:'#1e293b',shoe:'#facc15',accent:'#fde047',hairStyle:'quiff',shorts:true,tagline:'Harbor dock parkour ace leaping containers.'},
+ {id:'riya',name:'Riya',gender:'girl',cost:87000,skin:'#e4b08a',skinDark:'#bd8862',hair:'#2e1a12',hairHi:'#5c3828',shirt:'#ea580c',shirtDark:'#9a3412',tee:'#ffedd5',pants:'#3f3f46',shoe:'#fb923c',accent:'#fdba74',hairStyle:'long',backpack:'#7c2d12',tagline:'Autumn forest runner brave through fire & rain.'},
+ {id:'veer',name:'Veer',gender:'boy',cost:94000,skin:'#9f6545',skinDark:'#73452d',hair:'#111827',hairHi:'#374151',shirt:'#991b1b',shirtDark:'#450a0a',tee:'#fef08a',pants:'#18181b',shoe:'#ef4444',accent:'#facc15',hairStyle:'fade',headband:'#facc15',scarf:'#ef4444',tagline:'Volcano ridge warrior unstoppable at night.'},
+ {id:'naina',name:'Naina',gender:'girl',cost:100000,skin:'#e9bc9a',skinDark:'#c29472',hair:'#18131d',hairHi:'#493857',shirt:'#f8fafc',shirtDark:'#94a3b8',tee:'#00d4ff',pants:'#0f172a',shoe:'#00f5ff',accent:'#ff2e93',hairStyle:'ponytail',headband:'#00f5ff',scarf:'#ff2e93',tagline:'Ultimate Legend of All 20 Roads!'}
 ];
 const ROADS=[
  {id:'road',name:'Country Road',cost:0,top:'#a9d8e6',bottom:'#89b963',desc:'Scenic village fields, wooden fences, farmhouse & tar road.'},
  {id:'jungle',name:'Jungle Village',cost:1000,top:'#7ec4a6',bottom:'#2f7d41',desc:'Dense banyan trees, bamboo, hanging vines, huts & dirt track.'},
- {id:'town',name:'Town Road',cost:2500,top:'#9cc3e0',bottom:'#e8c49b',desc:'Colorful town buildings, chai & bakery shops, lamps & curb road.'},
- {id:'highway',name:'Express Highway',cost:5000,top:'#8cb8dc',bottom:'#3b4249',desc:'Live 2-lane highway with moving cars, SUVs, taxis & buses!'},
- {id:'desert',name:'Desert Highway',cost:10000,top:'#f7d488',bottom:'#d8a24f',desc:'Golden dunes, cacti, oasis palms & cruising desert trucks!'},
- {id:'coastal',name:'Beach Coast',cost:18000,top:'#7dd3fc',bottom:'#0284c7',desc:'Sparkling ocean waves, sailboats, lighthouse & coconut palms.'},
- {id:'snow',name:'Snow Mountain',cost:30000,top:'#bae6fd',bottom:'#e2e8f0',desc:'Snow-capped alpine peaks, frosted pines, cabins & snowfall!'},
- {id:'rain',name:'Monsoon City',cost:50000,top:'#475569',bottom:'#1e293b',desc:'Slanting monsoon rain, lit city skyline & glossy wet asphalt.'},
- {id:'bridge',name:'Metro Skybridge',cost:75000,top:'#7c8db5',bottom:'#334155',desc:'Cable-stayed bridge towers, moving metro train & cars below!'},
- {id:'neon',name:'Neon Highway',cost:100000,top:'#12092b',bottom:'#2d1157',desc:'Futuristic glowing city, neon sports cars & cyber gantry!'}
+ {id:'town',name:'Town Road',cost:2000,top:'#9cc3e0',bottom:'#e8c49b',desc:'Colorful town buildings, chai & bakery shops, lamps & curb road.'},
+ {id:'highway',name:'Express Highway',cost:3500,top:'#8cb8dc',bottom:'#3b4249',desc:'Live 2-lane highway with moving cars, SUVs, taxis & buses!'},
+ {id:'desert',name:'Desert Highway',cost:5500,top:'#f7d488',bottom:'#d8a24f',desc:'Golden dunes, cacti, oasis palms & cruising desert trucks!'},
+ {id:'coastal',name:'Beach Coast',cost:8000,top:'#7dd3fc',bottom:'#0284c7',desc:'Sparkling ocean waves, sailboats, lighthouse & coconut palms.'},
+ {id:'snow',name:'Snow Mountain',cost:11000,top:'#bae6fd',bottom:'#e2e8f0',desc:'Snow-capped alpine peaks, frosted pines, cabins & snowfall!'},
+ {id:'rain',name:'Monsoon City',cost:15000,top:'#475569',bottom:'#1e293b',desc:'Slanting monsoon rain, lit city skyline & glossy wet asphalt.'},
+ {id:'bridge',name:'Metro Skybridge',cost:20000,top:'#7c8db5',bottom:'#334155',desc:'Cable-stayed bridge towers, moving metro train & cars below!'},
+ {id:'neon',name:'Neon Highway',cost:26000,top:'#12092b',bottom:'#2d1157',desc:'Futuristic glowing city, neon sports cars & cyber gantry!'},
+ {id:'forest',name:'Autumn Forest',cost:33000,top:'#fed7aa',bottom:'#9a3412',desc:'Golden-crimson maple woods with drifting autumn leaves.'},
+ {id:'canyon',name:'Red Canyon',cost:40000,top:'#fdba74',bottom:'#b45309',desc:'Towering terracotta mesas & cruising canyon roadsters.'},
+ {id:'sakura',name:'Sakura Park',cost:48000,top:'#fbcfe8',bottom:'#be185d',desc:'Blossoming cherry trees, torii gate & drifting pink petals.'},
+ {id:'volcano',name:'Volcano Ridge',cost:56000,top:'#451a03',bottom:'#dc2626',desc:'Obsidian volcanic peaks, glowing magma & drifting embers.'},
+ {id:'farm',name:'Windmill Farm',cost:64000,top:'#bae6fd',bottom:'#ca8a04',desc:'Spinning white windmills, red barn & golden wheat fields.'},
+ {id:'suburban',name:'Sunset Suburbs',cost:72000,top:'#fde68a',bottom:'#64748b',desc:'Cozy neighborhood cottages, picket fences & warm lamps.'},
+ {id:'airport',name:'Airport Runway',cost:80000,top:'#93c5fd',bottom:'#334155',desc:'Control tower, approach lights & soaring jet airplane!'},
+ {id:'harbor',name:'Harbor Dock',cost:87000,top:'#38bdf8',bottom:'#1e3a5f',desc:'Shipping cranes, colorful cargo containers & sea dock.'},
+ {id:'lavender',name:'Lavender Hills',cost:94000,top:'#e9d5ff',bottom:'#7e22ce',desc:'Rolling violet lavender fields & sunlit hillside cottage.'},
+ {id:'space',name:'Galaxy Skyway',cost:100000,top:'#090a1f',bottom:'#312e81',desc:'Starfield, ringed planet, glowing nebula & zooming shuttle!'}
 ];
 const roadById=id=>ROADS.find(r=>r.id===id)||ROADS[0];
 const isRoadUnlocked=id=>id==='road'||(Array.isArray(S.unlockedRoads)&&S.unlockedRoads.includes(id));
@@ -2817,7 +3054,7 @@ const HOME_COLORS=[
 ];
 const LT=['Oops! Try again','Ouch! That hurt','So close!','Not this time!','Whoops! Watch your step','Almost had it!'],WT={1:['Level cleared!','You made it!'],2:['Great job!','Well played!'],3:['Perfect run!','Flawless!']};
 const pick=a=>a[Math.random()*a.length|0];
-let P,S={st:'menu',lv:0,tm:0,deaths:0,best:Array(LV.length).fill(0),sr:Array(LV.length).fill(0),un:1,u2:1,c2:false,d2:0,sh:0,wallet:0,diamonds:0,unlockedHeroes:['aarav'],unlockedRoads:['road'],character:'aarav',background:'sunset',road:'road',theme:'system',homeColor:'default'},T=[],PL=[],CO=[],DM=[],H0={},PT=[],FW=[],GB=[],TRAFFIC=[],worldW=W,camX=0,playAge=0,coinStreak=0,coinStreakTimer=0,keys={l:0,r:0,j:0},mute=false,K=1,hudRight=W-14,autoPauseTimer=0,pointerAway=false,mobileFullscreenOwned=false;
+let P,S={st:'menu',lv:0,tm:0,deaths:0,best:Array(LV.length).fill(0),sr:Array(LV.length).fill(0),un:1,u2:1,c2:false,d2:0,sh:0,wallet:0,diamonds:0,unlockedHeroes:['aarav'],unlockedRoads:['road'],character:'aarav',background:'sunset',road:'road',theme:'system',homeColor:'default',lastLv:null,lastWon:false},T=[],PL=[],CO=[],DM=[],H0={},PT=[],FW=[],GB=[],TRAFFIC=[],worldW=W,camX=0,playAge=0,coinStreak=0,coinStreakTimer=0,keys={l:0,r:0,j:0},mute=false,K=1,hudRight=W-14,autoPauseTimer=0,pointerAway=false,mobileFullscreenOwned=false;
 const keyboardKeys={l:0,r:0,j:0},touchPointers=new Map();
 function syncKeys(){for(const k of ['l','r','j'])keys[k]=Boolean(keyboardKeys[k]||Array.from(touchPointers.values()).includes(k));
  if(typeof padEl!=='undefined')padEl.querySelectorAll('button[data-k]').forEach(b=>b.classList.toggle('down',Boolean(keys[b.dataset.k])))}
@@ -2840,7 +3077,7 @@ function canvasKey(e){
 function setTouchInput(id,k){touchPointers.set(id,k);syncKeys()}
 function releaseTouchInput(id){touchPointers.delete(id);syncKeys()}
 function resetInputs(){keyboardKeys.l=keyboardKeys.r=keyboardKeys.j=0;touchPointers.clear();syncKeys()}
-function applySave(raw){try{const d=JSON.parse(raw||'null');if(d){S.best=d.b||S.best;S.un=d.u||1;S.u2=d.u2||1;S.c2=!!d.c2;S.d2=d.d2===-1||d.d2===1?d.d2:0;S.sr=d.s||S.sr;S.character=d.c||S.character;S.background=d.bg||S.background;S.road=d.rd||'road';S.theme=d.th||S.theme;S.homeColor=d.hc||S.homeColor;mute=!!d.m;S.best=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.best[i])?S.best[i]:0);S.sr=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.sr[i])?S.sr[i]:0);S.wallet=Number.isFinite(d.wl)?Math.max(0,Math.floor(d.wl)):S.best.reduce((a,b)=>a+b,0);S.diamonds=Number.isFinite(d.dm)?Math.max(0,Math.floor(d.dm)):S.sr.reduce((a,b)=>a+b,0);S.unlockedHeroes=Array.isArray(d.uh)?Array.from(new Set(['aarav',...d.uh.filter(id=>HEROES.some(h=>h.id===id))])):['aarav'];S.unlockedRoads=Array.isArray(d.ur)?Array.from(new Set(['road',...d.ur.filter(id=>ROADS.some(r=>r.id===id))])):['road']}}catch(e){}}
+function applySave(raw){try{const d=JSON.parse(raw||'null');if(d){S.best=d.b||S.best;S.un=d.u||1;S.u2=d.u2||1;S.c2=!!d.c2;S.d2=d.d2===-1||d.d2===1?d.d2:0;S.sr=d.s||S.sr;S.character=d.c||S.character;S.background=d.bg||S.background;S.road=d.rd||'road';S.theme=d.th||S.theme;S.homeColor=d.hc||S.homeColor;mute=!!d.m;S.best=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.best[i])?S.best[i]:0);S.sr=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.sr[i])?S.sr[i]:0);S.wallet=Number.isFinite(d.wl)?Math.max(0,Math.floor(d.wl)):S.best.reduce((a,b)=>a+b,0);S.diamonds=Number.isFinite(d.dm)?Math.max(0,Math.floor(d.dm)):S.sr.reduce((a,b)=>a+b,0);S.unlockedHeroes=Array.isArray(d.uh)?Array.from(new Set(['aarav',...d.uh.filter(id=>HEROES.some(h=>h.id===id))])):['aarav'];S.unlockedRoads=Array.isArray(d.ur)?Array.from(new Set(['road',...d.ur.filter(id=>ROADS.some(r=>r.id===id))])):['road'];S.lastLv=Number.isFinite(d.ll)?Math.max(0,Math.min(LV.length-1,Math.floor(d.ll))):null;S.lastWon=!!d.lw}}catch(e){}}
 try{applySave(localStorage.getItem('gc1'))}catch(e){}
 S.best=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.best[i])?S.best[i]:0);
 S.sr=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.sr[i])?S.sr[i]:0);
@@ -2879,7 +3116,14 @@ function applyHomeColor(){
  ov.style.setProperty('--home-ink',luminance<.42?'#f5f7fa':'#1d2b36');
 }
 applyTheme();
-const save=()=>{const str=JSON.stringify({b:S.best,u:S.un,u2:S.u2,c2:S.c2,d2:S.d2,s:S.sr,m:mute,c:S.character,bg:S.background,rd:S.road,th:S.theme,hc:S.homeColor,wl:S.wallet,dm:S.diamonds,uh:S.unlockedHeroes,ur:S.unlockedRoads});try{localStorage.setItem('gc1',str)}catch(e){}CG.saveData(str)};
+const save=()=>{const str=JSON.stringify({b:S.best,u:S.un,u2:S.u2,c2:S.c2,d2:S.d2,s:S.sr,m:mute,c:S.character,bg:S.background,rd:S.road,th:S.theme,hc:S.homeColor,wl:S.wallet,dm:S.diamonds,uh:S.unlockedHeroes,ur:S.unlockedRoads,ll:S.lastLv,lw:S.lastWon});try{localStorage.setItem('gc1',str)}catch(e){}CG.saveData(str)};
+function getContinueIndex(){
+ if(S.lastLv!==null&&Number.isFinite(S.lastLv)){
+  return S.lastWon?Math.min(LV.length-1,S.lastLv+1):Math.max(0,Math.min(LV.length-1,S.lastLv));
+ }
+ const c2=S.c2||S.un>=CHAPTERS[0].end;
+ return c2?CHAPTERS[1].start+Math.min(CHAPTERS[1].end-CHAPTERS[1].start-1,S.u2-1):Math.min(CHAPTERS[0].end-1,Math.max(0,S.un-1));
+}
 const total=()=>S.best.reduce((a,b)=>a+b,0);
 const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function getPlatformY(x) {
@@ -2950,20 +3194,32 @@ function buildWorldPlatforms(d,screens){
  return merged;
 }
 function buildWorldTraps(d,screens,homeX,i,difficultyScale){
- const traps=[];
+ const rawTraps=[];
+ const groundPlats=buildWorldPlatforms(d,screens).filter(q=>q.y===G);
+ const onSolidGround=(l,r)=>groundPlats.some(q=>l>=q.x+4&&r<=q.x+q.w-4);
+ const isCh2=i>=CHAPTERS[1].start;
+ const localLv=isCh2?i-CHAPTERS[1].start:i;
+ // Gradual, fair trap budget that climbs smoothly level by level!
+ // Ch1: L1=2, L2=3, ..., L50=10, L100=17
+ // Ch2: L1=5, ..., L50=14, L100=22
+ const maxGroundTraps=isCh2
+  ?Math.min(22,Math.max(5,Math.round(5+localLv*0.17)))
+  :Math.min(17,Math.max(2,2+Math.floor(localLv*0.15)+(localLv>=1?1:0)));
+ // Generous minimum horizontal gap between consecutive ground traps
+ const MIN_TRAP_GAP=(!isCh2&&localLv<20)?135:((!isCh2&&localLv<60)||(isCh2&&localLv<30))?112:92;
  for(let seg=0;seg<screens;seg++){
   const offset=seg*W;
   for(const src of d.t){
    const isChaser=src.k==='wolf'||src.k==='ghost';
    if(isChaser&&seg>0)continue;
-   if(src.k==='bird'&&seg>0&&seg%2===1)continue;
+   if(src.k==='bird'&&seg>0)continue;
    const t=Object.assign({},src);
    if(!isChaser){
     if(typeof t.x==='number')t.x+=offset;
     if(typeof t.x1==='number')t.x1+=offset;
     if(typeof t.x2==='number')t.x2+=offset;
-    // Give breathing room at the start of screen 0 and each subsequent screen
-    const minEntry=seg===0?105:offset+65;
+    // Breathing room at start of screen 0 and subsequent segments
+    const minEntry=seg===0?140:offset+85;
     const fp=trapFootprint(t);
     if(fp.l<minEntry){
      const shift=minEntry-fp.l;
@@ -2971,10 +3227,10 @@ function buildWorldTraps(d,screens,homeX,i,difficultyScale){
      if(typeof t.x1==='number')t.x1+=shift;
      if(typeof t.x2==='number')t.x2+=shift;
     }
-    // Keep the doorway to HOME clear on the final screen
+    // Keep doorway to HOME completely clear
     if(seg===screens-1){
      const fp2=trapFootprint(t);
-     if(fp2.r>homeX-52)continue;
+     if(fp2.r>homeX-88)continue;
     }
    }
    const initDir=seg%2?-1:1;
@@ -2985,30 +3241,78 @@ function buildWorldTraps(d,screens,homeX,i,difficultyScale){
     t.k=='vent'?{phase:((t.phase||0)+seg*47)%(t.period||200),active:false,warning:false}:{},
     t.k=='drop'?{y:40,vy:0,s:0}:{},
     t.k=='pop'?{up:0}:{},
-    t.k=='monster'?{timer:t.delay||90,attackIndex:seg%MONSTER_ATTACKS.length,attack:'stomp',dir:1,warning:false,active:false,attackLeft:0}:{},
+    t.k=='monster'?{timer:Math.max(100,t.delay||105),attackIndex:seg%MONSTER_ATTACKS.length,attack:'stomp',dir:1,warning:false,active:false,attackLeft:0}:{},
     t.k=='blade'?{cx:initDir===1?t.x1:t.x2,d:initDir,angle:0}:{},
     t.k=='pit'?{cx:initDir===1?t.x1:t.x2,d:initDir,phase:((t.phase||0)+seg*43)%(t.period||190),open:false,warning:false}:{},
     t.k=='loop'?{angle:0}:{},
-    t.k=='bird'?{cx:t.x1,d:1,timer:t.delay||90,bombs:[]}:{},
-    t.k=='wolf'?{cx:t.x,timer:t.delay||90,warning:false,lungeLeft:0,pounced:false}:{},
-    t.k=='ghost'?{cx:t.x,timer:t.delay||90,warning:false,active:false,attackLeft:0}:{}
+    t.k=='bird'?{cx:t.x1,d:1,timer:Math.max(115,t.delay||115),bombs:[]}:{},
+    t.k=='wolf'?{cx:t.x,timer:Math.max(115,t.delay||115),warning:false,lungeLeft:0,pounced:false}:{},
+    t.k=='ghost'?{cx:t.x,timer:Math.max(120,t.delay||120),warning:false,active:false,attackLeft:0}:{}
    );
    if(t.k=='flame'||t.k=='crusher'){
     trap.phase=((t.phase||0)+seg*41)%(t.period||165);
     trap.active=false;
     trap.warning=false;
    }
-   if(i>=CHAPTERS[1].start){
+   if(isCh2){
     if(typeof trap.s==='number')trap.s*=difficultyScale;
     if(typeof trap.spin==='number')trap.spin*=difficultyScale;
     if(typeof trap.period==='number')trap.period/=difficultyScale;
     if(typeof trap.on==='number')trap.on*=difficultyScale;
     if(typeof trap.delay==='number')trap.delay/=difficultyScale;
    }
-   traps.push(trap);
+   // Fair timing & speed guarantees so every level is fun and winnable
+   if(typeof trap.period==='number'&&typeof trap.on==='number'){
+    trap.period=Math.max(160,trap.period);
+    trap.on=Math.min(trap.on,Math.floor(trap.period*0.38));
+   }
+   if(trap.k==='saw'||trap.k==='blade'||trap.k==='goose'){
+    if(typeof trap.s==='number')trap.s=Math.min(2.0,trap.s);
+   }
+   if(trap.k==='pit'&&typeof trap.s==='number'){
+    trap.s=Math.min(0.75,trap.s);
+   }
+   rawTraps.push(trap);
   }
  }
- return traps;
+ const aerialOrChaser=rawTraps.filter(t=>t.k==='wolf'||t.k==='ghost'||t.k==='bird');
+ const allGround=rawTraps.filter(t=>t.k!=='wolf'&&t.k!=='ghost'&&t.k!=='bird')
+  .sort((a,b)=>trapFootprint(a).l-trapFootprint(b).l);
+ // Evenly select up to maxGroundTraps across the full multi-screen world so every screen feels balanced!
+ let pickedGround=allGround;
+ if(allGround.length>maxGroundTraps){
+  pickedGround=[];
+  const step=(allGround.length-1)/Math.max(1,maxGroundTraps-1);
+  const used=new Set();
+  for(let k=0;k<maxGroundTraps;k++){
+   const idx=maxGroundTraps===1?0:Math.round(k*step);
+   if(!used.has(idx)){used.add(idx);pickedGround.push(allGround[idx])}
+  }
+ }
+ // Enforce generous minimum horizontal gap between EVERY consecutive ground trap
+ const spaced=[];
+ let prevRight=-999;
+ for(const trap of pickedGround){
+  const fp=trapFootprint(trap);
+  const width=fp.r-fp.l;
+  let shift=0;
+  if(prevRight>-999&&fp.l<prevRight+MIN_TRAP_GAP){
+   shift=prevRight+MIN_TRAP_GAP-fp.l;
+  }
+  const newL=fp.l+shift;
+  const newR=newL+width;
+  if(newR>homeX-88)continue;
+  if(shift>0&&groundPlats.length>1&&!onSolidGround(newL,newR))continue;
+  if(shift>0){
+   if(typeof trap.x==='number')trap.x+=shift;
+   if(typeof trap.x1==='number')trap.x1+=shift;
+   if(typeof trap.x2==='number')trap.x2+=shift;
+   if(typeof trap.cx==='number')trap.cx+=shift;
+  }
+  spaced.push(trap);
+  prevRight=newR;
+ }
+ return [...spaced,...aerialOrChaser];
 }
 function findCoinSurface(platforms,x){
  let best=null;
@@ -3027,16 +3331,18 @@ function hasSolidNear(platforms,x,dir,maxDist){
 }
 function generateCoins(platforms,traps,homeX){
  const coins=[];
- // Alternate clearly between LOW (niche, easy running pickup) and HIGH (uper, jump pickup)
- const pattern=[0,0,1,1,0,1];
+ // Fresh random layout every run: varying density, starting offset, gaps & high/low rhythms!
+ const style=Math.floor(Math.random()*4); // 0=wave, 1=bursts, 2=alternating, 3=mixed
+ const skipChance=0.06+Math.random()*0.2;
+ const highBias=0.35+Math.random()*0.32;
+ let x=96+Math.random()*58;
  let slot=0;
- let x=112;
  const endX=homeX-68;
  while(x<=endX){
   const surf=findCoinSurface(platforms,x);
   let y=null;
-  let skip=false;
-  if(surf){
+  let skip=Math.random()<skipChance;
+  if(!skip&&surf){
    let hazardUnder=false;
    let dropNear=false;
    let monsterBody=false;
@@ -3056,16 +3362,20 @@ function generateCoins(platforms,traps,homeX){
    if(monsterBody){
     skip=true;
    }else{
-    const wantHigh=hazardUnder||dropNear||pattern[slot%pattern.length]===1;
-    // Runner center standing: surf.y-13; apex center: surf.y-100; pickup radius: 22
-    y=wantHigh?surf.y-76:surf.y-22;
+    let wantHigh=hazardUnder||dropNear;
+    if(!wantHigh){
+     if(style===0)wantHigh=Math.sin(slot*0.95+Math.random()*0.5)>0;
+     else if(style===1)wantHigh=Math.floor(slot/2)%2===1;
+     else if(style===2)wantHigh=slot%2===0;
+     else wantHigh=Math.random()<highBias;
+    }
+    y=wantHigh?surf.y-(72+Math.random()*10):surf.y-(20+Math.random()*8);
     if(hazardUnder)y=surf.y-80;
     y=Math.max(58,Math.min(G-20,y));
    }
-  }else{
-   // Reward jumping across short gaps with an upper arc coin
+  }else if(!skip){
    if(hasSolidNear(platforms,x,-1,95)&&hasSolidNear(platforms,x,1,95)){
-    y=G-76;
+    y=G-(72+Math.random()*10);
    }else{
     skip=true;
    }
@@ -3076,26 +3386,38 @@ function generateCoins(platforms,traps,homeX){
    }
   }
   slot++;
-  // Clear visible horizontal gap between consecutive coins
-  x+=64+((slot*5)%9);
+  // Random visible horizontal gap between consecutive coins
+  x+=58+Math.random()*46;
  }
  return coins;
 }
 function generateDiamonds(platforms,traps,coins,homeX,screens){
  const diamonds=[];
- const count=Math.max(1,Math.min(3,Math.floor(screens/2)));
- for(let k=0;k<count;k++){
-  const targetX=Math.round((k+1)*(homeX-160)/(count+1))+80;
-  let bestX=targetX,bestY=G-84;
-  const surf=findCoinSurface(platforms,bestX);
-  if(surf)bestY=Math.max(56,surf.y-82);
-  // Nudge slightly away from coins so diamond stands out clearly
-  if(coins.some(c=>Math.hypot(c.x-bestX,c.y-bestY)<34)){
-   bestX+=26;
-   const s2=findCoinSurface(platforms,bestX);
-   bestY=s2?Math.max(56,s2.y-86):G-86;
+ // Randomly 1 up to (screens + 1) diamonds per run so every play feels different!
+ const maxDm=Math.max(2,Math.min(7,screens+1));
+ const count=1+Math.floor(Math.random()*maxDm);
+ const span=Math.max(180,homeX-250);
+ for(let tries=0;tries<count*18&&diamonds.length<count;tries++){
+  const bx=Math.round(140+Math.random()*span);
+  if(diamonds.some(d=>Math.abs(d.x-bx)<135))continue;
+  const surf=findCoinSurface(platforms,bx);
+  let by=G-80;
+  if(surf){
+   by=Math.random()<0.7?surf.y-(74+Math.random()*14):surf.y-(26+Math.random()*8);
+  }else if(hasSolidNear(platforms,bx,-1,95)&&hasSolidNear(platforms,bx,1,95)){
+   by=G-82;
+  }else{
+   continue;
   }
-  if(bestX<homeX-75)diamonds.push({x:bestX,y:bestY,got:0});
+  by=Math.round(Math.max(56,Math.min(G-22,by)));
+  if(coins.some(c=>Math.hypot(c.x-bx,c.y-by)<38))continue;
+  diamonds.push({x:bx,y:by,got:0});
+ }
+ // Always guarantee at least 1 diamond appears on the run
+ if(diamonds.length===0){
+  const fx=Math.round(160+Math.random()*span);
+  const surf=findCoinSurface(platforms,fx);
+  diamonds.push({x:fx,y:surf?Math.max(56,surf.y-82):G-82,got:0});
  }
  return diamonds;
 }
@@ -3144,15 +3466,15 @@ function start(i,pv){
  camX=0;
  playAge=0;
  coinStreak=0;coinStreakTimer=0;
- S.lv=i;S.c2=i>=CHAPTERS[1].start;save();S.st=pv?'prev':'play';S.tm=300;PT=[];FW=[];GB=[];S.sh=0;S.door=0;S.returnRun=false;S.returnHomeReached=false;S.returnHomeReveal=0;S.donkey=null;S.pitFall=false;resetInputs();fsB.hidden=false;if(!CG.sdk){document.body.classList.add('mobile-game');requestMobilePlayMode()}
+ S.lv=i;S.c2=i>=CHAPTERS[1].start;S.lastLv=i;S.lastWon=false;save();S.st='play';S.tm=0;PT=[];FW=[];GB=[];S.sh=0;S.door=0;S.returnRun=false;S.returnHomeReached=false;S.returnHomeReveal=0;S.donkey=null;S.pitFall=false;resetInputs();fsB.hidden=false;if(!CG.sdk){document.body.classList.add('mobile-game');requestMobilePlayMode()}
  P={x:40,y:G-26,w:16,h:26,vx:0,vy:0,on:true,f:1,ph:0,jp:0,jb:0,coy:0};
  PL=buildWorldPlatforms(d,screens);
  T=buildWorldTraps(d,screens,homeX,i,difficultyScale);
  CO=generateCoins(PL,T,homeX);
  DM=generateDiamonds(PL,T,CO,homeX,screens);
- TRAFFIC=['highway','desert','bridge','neon'].includes(road)?initTraffic():[];
+ TRAFFIC=['highway','desert','bridge','neon','canyon','airport'].includes(road)?initTraffic():[];
  H0=Object.assign({},d,{home:homeX,baseHome:d.home||765,worldW,screens,road});
- ov.classList.remove('on');skipB.hidden=!pv;
+ ov.classList.remove('on');
 }
 function bounds(t){
  if(t.k=='saw')return{x:t.x1-t.r,y:G-2*t.r,w:t.x2-t.x1+2*t.r,h:2*t.r};
@@ -3179,7 +3501,7 @@ function monsterHitbox(t){
 function die(why){if(S.st!='play')return;S.st='dead';S.tm=why=='fall'?40:75;S.deaths++;S.why=why;S.sh=12;SFX.die();mkGibs()}
 function circHit(c,r){const nx=Math.max(r.x,Math.min(c.x,r.x+r.w)),ny=Math.max(r.y,Math.min(c.y,r.y+r.h));return (c.x-nx)**2+(c.y-ny)**2<c.r*c.r}
 function stepTraffic(){
- if(['highway','desert','bridge','neon'].includes(H0.road)&&TRAFFIC.length){
+ if(['highway','desert','bridge','neon','canyon','airport'].includes(H0.road)&&TRAFFIC.length){
   for(const car of TRAFFIC){
    car.x+=car.dir*car.speed;
    if(car.x>1220)car.x=-180;
@@ -3332,7 +3654,7 @@ function update(){
  if(S.returnRun&&S.returnHomeReached&&S.returnHomeReveal<=0&&P.x<=24&&P.y+P.h>G-50&&P.y<G)return beginWin();
  if(!H0.chase&&Math.abs(P.x+8-H0.home)<18&&P.y+P.h>G-50&&P.y<G)beginWin();
 }
-function go(){S.st='play';skipB.hidden=true}
+function go(){S.st='play'}
 function launchFirework(x,y){
  const colors=['#f4b400','#e4572e','#2e9e6b','#5cc8ff','#c06bff','#fff'];
  for(let i=0;i<34;i++){
@@ -3369,6 +3691,7 @@ function win(){
  const prevBest=S.best[S.lv]||0;
  const isNewBest=n>prevBest&&prevBest>0;
  S.best[S.lv]=Math.max(S.best[S.lv],n);S.sr[S.lv]=Math.max(S.sr[S.lv],sn);
+ S.lastLv=S.lv;S.lastWon=true;
  S.wallet+=totalCoinsEarned;
  S.diamonds+=dmEarned;
  if(S.lv<CHAPTERS[0].end)S.un=Math.max(S.un,Math.min(CHAPTERS[0].end,S.lv+2));
@@ -3389,12 +3712,11 @@ function win(){
 }
 function lose(){
  S.st='lose';SFX.lose();
- show(`<div class="stage sad">${face('sad')}</div><div class="cbody"><h2>${pick(LT)}</h2><p>${TIPS[S.why]||'Give it another go.'}</p><small>Tries on this level: ${S.deaths}</small><div class="nav"><button data-a="menu">Exit</button><button data-a="again">Retry</button></div></div>`,'two');
+ show(`<div class="stage sad">${face('sad')}</div><div class="cbody"><h2>${pick(LT)}</h2><p>${TIPS[S.why]||'Give it another go.'}</p><div class="nav"><button data-a="menu">Home</button><button data-a="again">Retry</button></div></div>`,'two');
 }
 function show(h,cls){
  ov.innerHTML='<div class="card">'+h+'</div>';
  ov.className='on '+(cls||'');
- skipB.hidden=true;
  fsB.hidden=cls=='home-view'||cls=='chapter-view'||cls=='help-view';
 }
 function heroPortrait(hero,mood='neutral'){
@@ -3473,16 +3795,15 @@ function homeScreen(){
  const completed=S.sr.filter(stars=>stars>0).length;
  const chapterOne=CHAPTERS[0],chapterTwo=CHAPTERS[1],chapterTwoLength=chapterTwo.end-chapterTwo.start;
  const completionMessage=chapterCompletionMessage(isChapterComplete(chapterOne),isChapterComplete(chapterTwo));
- const continueInChapterTwo=S.c2||S.un>=chapterOne.end;
- const continueIndex=continueInChapterTwo?chapterTwo.start+Math.min(chapterTwoLength-1,S.u2-1):Math.min(chapterOne.end-1,Math.max(0,S.un-1));
+ const continueIndex=getContinueIndex();
  const continueChapter=chapterForLevel(continueIndex),continueLocalLevel=continueIndex-continueChapter.start+1;
- const continueLabel=completed===0?'Start Chapter '+continueChapter.number+' · Level '+continueLocalLevel:completed===LV.length?'Replay Chapter '+continueChapter.number+' · Level '+continueLocalLevel:'Continue Chapter '+continueChapter.number+' · Level '+continueLocalLevel;
+ const continueLabel=S.lastLv===null?'Start Chapter '+continueChapter.number+' · Level '+continueLocalLevel:S.lastWon?'Next: Chapter '+continueChapter.number+' · Level '+continueLocalLevel:'Continue Chapter '+continueChapter.number+' · Level '+continueLocalLevel;
  const maxShow=homeVisibleRunnerCount();
  const sortedHeroes=[heroById(S.character),...HEROES.filter(h=>h.id!==S.character)].slice(0,maxShow);
  const characters=sortedHeroes.map(item=>{
   const unlocked=isHeroUnlocked(item.id),selected=item.id===S.character,canUnlock=!unlocked&&wealth>=item.cost;
   const cls=['character-option',selected?'is-active':'',unlocked?'':'is-locked',canUnlock?'can-unlock':'',shakeHeroId===item.id?'shake':''].filter(Boolean).join(' ');
-  const badge=unlocked?'':`<span class="hero-lock-badge" aria-hidden="true">${canUnlock?'🔓':'🔒'}</span>`;
+  const badge=unlocked?'':`<span class="hero-lock-badge" aria-hidden="true">${canUnlock?UNLOCK_SVG:LOCK_SVG}</span>`;
   const pill=selected?'<span class="hero-cost-pill">ACTIVE</span>':unlocked?'<span class="hero-cost-pill">OPEN</span>':`<span class="hero-cost-pill">${COIN_SVG}${fmtNum(item.cost)}</span>`;
   return `<button class="${cls}" data-a="character" data-value="${item.id}" aria-label="${item.name}${unlocked?'':', locked, '+fmtNum(item.cost)+' coins'}" aria-pressed="${selected}">${badge}<span class="mini-portrait">${heroPortrait(item)}</span><span>${item.name}</span>${pill}</button>`;
  }).join('');
@@ -3501,7 +3822,7 @@ function homeScreen(){
   return `<section class="chapter-tile${unlocked?'':' locked'}"><div class="chapter-card"><p class="home-eyebrow">CHAPTER ${chapter.number}${unlocked?'':' · LOCKED'}</p><h3>${chapter.title}</h3><p>${count} levels · ${cleared} completed</p><p class="chapter-description">${chapter.description}</p></div><div class="chapter-progress"><small>${chapterPercent}% complete</small><div class="progress-track"><div class="progress-fill" style="width:${chapterPercent}%"></div></div></div><button data-a="chapter" data-chapter="${index}">${unlocked?'Explore levels':'Preview chapter'}</button></section>`;
  }).join('');
  const toastHtml=homeToastMsg?`<div class="home-toast ${homeToastKind}" role="status">${homeToastMsg}</div>`:'';
- show(`${toastHtml}<header class="home-header"><div class="home-brand"><div class="home-logo" aria-hidden="true">⌂</div><div><p class="home-eyebrow">YOUR NEXT LITTLE BIG ADVENTURE</p><h2>Run Home</h2><p class="home-subtitle">Pick a real runner, unlock epic roads &amp; run home.</p></div></div><div class="home-header-actions">${walletBarHtml()}<button class="help-button" data-a="help" aria-label="How to play" title="How to play">?</button><button data-a="settings-toggle" aria-controls="home-settings" aria-expanded="${settingsOpen}">⚙</button></div></header><div class="home-main"><section class="home-panel"><div class="hero-stage" style="--scene-top:${scene.top};--scene-bottom:${scene.bottom}">${heroPortrait(displayHero)}<div class="hero-caption"><p class="home-eyebrow">${displayUnlocked?'YOUR RUNNER':'LOCKED RUNNER'}</p><h3>${displayHero.name}</h3><p>${displayHero.tagline}</p>${stageCta}</div></div><p class="option-label">Runners (${S.unlockedHeroes.length}/${HEROES.length} open)</p><div class="character-options" style="grid-template-columns:repeat(${maxShow+1},minmax(0,1fr))">${characters}${moreBtn}</div></section><aside class="home-side"><div><p class="home-eyebrow">THE WAY HOME IS NEVER BORING</p><h3>10 Runners.<br>10 Real Roads.</h3><p>Collect Coins &amp; Diamonds! <b>1 Diamond = 100 Coins</b> — both count together to unlock new Runners &amp; Roads inside <b>More</b>.</p><div class="home-feature-list"><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">${COIN_SVG}</span><span>Total Power: ${fmtNum(wealth)} coins</span></div><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">🛣</span><span>${S.unlockedRoads.length}/${ROADS.length} roads unlocked</span></div><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">${DIAMOND_SVG}</span><span>1 Diamond = 100 Coins</span></div></div></div><div style="display:flex;gap:8px;margin-top:14px"><button class="primary" style="flex:1" data-a="open-shop" data-tab="runners">Shop Runners ›</button><button style="flex:1" data-a="open-shop" data-tab="roads">Shop Roads ›</button></div><div class="home-controls"><span>MOVE</span><kbd>←</kbd><kbd>→</kbd><span>JUMP</span><kbd>↑</kbd><span>or</span><kbd>SPACE</kbd></div></aside></div><section class="home-chapter"></section>${diamondModalHtml()}<div id="home-settings" class="settings-backdrop" data-a="settings-backdrop" role="dialog" aria-modal="true" aria-label="Settings"${settingsOpen?'':' hidden'}><div class="settings-sheet home-panel"><div class="home-header settings-head"><div><h3 class="settings-title">Settings</h3><p class="settings-help">Make the game feel like yours.</p></div><div class="settings-actions"><button data-a="sound" aria-label="${mute?'Turn sound on':'Turn sound off'}">${mute?'🔇 Sound off':'🔊 Sound on'}</button><button class="settings-close" data-a="settings-close" aria-label="Close settings">×</button></div></div><p class="option-label">Background scene</p><p class="settings-description">Changes the sky and time of day while you play.</p><div class="scene-options">${scenes}</div><p class="option-label">Home background color</p><p class="settings-description">Changes the menu background only; it does not change the in-game scene.</p><div class="home-color-options">${homeColors}</div><label class="home-color-picker"><span>Choose RGB color</span><input type="color" data-a="home-color-custom" aria-label="Custom RGB home background color" value="${customColor}"><output>${customColor.toUpperCase()}</output></label><p class="option-label">Display theme</p><div class="theme-options">${themes}</div></div></div>`, 'home-view');
+ show(`${toastHtml}<header class="home-header"><div class="home-brand"><div class="home-logo" aria-hidden="true">⌂</div><div><p class="home-eyebrow">YOUR NEXT LITTLE BIG ADVENTURE</p><h2>Run Home</h2><p class="home-subtitle">Pick a real runner, unlock epic roads &amp; run home.</p></div></div><div class="home-header-actions">${walletBarHtml()}<button class="help-button" data-a="help" aria-label="How to play" title="How to play">?</button><button data-a="settings-toggle" aria-controls="home-settings" aria-expanded="${settingsOpen}">⚙</button></div></header><div class="home-main"><section class="home-panel"><div class="hero-stage" style="--scene-top:${scene.top};--scene-bottom:${scene.bottom}"><div class="stage-lock-wrap${displayUnlocked?'':displayCanUnlock?' can-unlock':' is-locked'}">${displayUnlocked?'':`<span class="hero-lock-badge" aria-hidden="true">${displayCanUnlock?UNLOCK_SVG:LOCK_SVG}</span>`}${heroPortrait(displayHero)}</div><div class="hero-caption"><p class="home-eyebrow">${displayUnlocked?'YOUR RUNNER':'LOCKED RUNNER'}</p><h3>${displayHero.name}</h3><p>${displayHero.tagline}</p>${stageCta}</div></div><p class="option-label">Runners (${S.unlockedHeroes.length}/${HEROES.length} open)</p><div class="character-options" style="grid-template-columns:repeat(${maxShow+1},minmax(0,1fr))">${characters}${moreBtn}</div></section><aside class="home-side"><div><p class="home-eyebrow">THE WAY HOME IS NEVER BORING</p><h3>20 Runners.<br>20 Real Roads.</h3><p>Collect Coins &amp; Diamonds! <b>1 Diamond = 100 Coins</b> — both count together to unlock new Runners &amp; Roads inside <b>More</b>.</p><div class="home-feature-list"><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">${COIN_SVG}</span><span>Total Power: ${fmtNum(wealth)} coins</span></div><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">🛣</span><span>${S.unlockedRoads.length}/${ROADS.length} roads unlocked</span></div><div class="home-feature"><span class="home-feature-icon" aria-hidden="true">${DIAMOND_SVG}</span><span>1 Diamond = 100 Coins</span></div></div></div><div style="display:flex;gap:8px;margin-top:14px"><button class="primary" style="flex:1" data-a="open-shop" data-tab="runners">Shop Runners ›</button><button style="flex:1" data-a="open-shop" data-tab="roads">Shop Roads ›</button></div><div class="home-controls"><span>MOVE</span><kbd>←</kbd><kbd>→</kbd><span>JUMP</span><kbd>↑</kbd><span>or</span><kbd>SPACE</kbd></div></aside></div><section class="home-chapter"></section>${diamondModalHtml()}<div id="home-settings" class="settings-backdrop" data-a="settings-backdrop" role="dialog" aria-modal="true" aria-label="Settings"${settingsOpen?'':' hidden'}><div class="settings-sheet home-panel"><div class="home-header settings-head"><div><h3 class="settings-title">Settings</h3><p class="settings-help">Make the game feel like yours.</p></div><div class="settings-actions"><button data-a="sound" aria-label="${mute?'Turn sound on':'Turn sound off'}">${mute?'🔇 Sound off':'🔊 Sound on'}</button><button class="settings-close" data-a="settings-close" aria-label="Close settings">×</button></div></div><p class="option-label">Background scene</p><p class="settings-description">Changes the sky and time of day while you play.</p><div class="scene-options">${scenes}</div><p class="option-label">Home background color</p><p class="settings-description">Changes the menu background only; it does not change the in-game scene.</p><div class="home-color-options">${homeColors}</div><label class="home-color-picker"><span>Choose RGB color</span><input type="color" data-a="home-color-custom" aria-label="Custom RGB home background color" value="${customColor}"><output>${customColor.toUpperCase()}</output></label><p class="option-label">Display theme</p><div class="theme-options">${themes}</div></div></div>`, 'home-view');
  const chapterHost=ov.querySelector('.home-chapter');
  chapterHost.className='home-chapter-list';
  chapterHost.innerHTML=`${chapterCards}${completionNotice(completionMessage)}<section class="home-continue"><div><p class="home-eyebrow">READY WHEN YOU ARE</p><h3>${continueLabel}</h3><p>${completed} of ${LV.length} levels completed · ${percent}% overall</p></div><button class="primary" data-a="continue">${completed===LV.length?'Play again':'Continue adventure →'}</button></section>`;
@@ -3534,6 +3855,16 @@ function renderRoadPreviewCanvas(canvas,roadId){
 function drawRoadPreviewScene(ctx,roadId,scene,isDark){
  const sk=ctx.createLinearGradient(0,0,0,H);
  if(roadId==='neon'){sk.addColorStop(0,'#0e0726');sk.addColorStop(1,'#3b1566')}
+ else if(roadId==='space'){sk.addColorStop(0,'#040614');sk.addColorStop(1,'#1e1b4b')}
+ else if(roadId==='volcano'){sk.addColorStop(0,'#2b0d06');sk.addColorStop(1,'#991b1b')}
+ else if(roadId==='forest'){sk.addColorStop(0,'#fdba74');sk.addColorStop(1,'#fef3c7')}
+ else if(roadId==='canyon'){sk.addColorStop(0,'#f97316');sk.addColorStop(1,'#fde68a')}
+ else if(roadId==='sakura'){sk.addColorStop(0,'#fce7f3');sk.addColorStop(1,'#fbcfe8')}
+ else if(roadId==='lavender'){sk.addColorStop(0,'#ddd6fe');sk.addColorStop(1,'#f3e8ff')}
+ else if(roadId==='farm'){sk.addColorStop(0,'#7dd3fc');sk.addColorStop(1,'#fef9c3')}
+ else if(roadId==='suburban'){sk.addColorStop(0,'#93c5fd');sk.addColorStop(1,'#fde68a')}
+ else if(roadId==='airport'){sk.addColorStop(0,'#60a5fa');sk.addColorStop(1,'#dbeafe')}
+ else if(roadId==='harbor'){sk.addColorStop(0,'#0ea5e9');sk.addColorStop(1,'#bae6fd')}
  else if(roadId==='rain'){sk.addColorStop(0,'#334155');sk.addColorStop(1,'#64748b')}
  else if(roadId==='snow'){sk.addColorStop(0,'#7dd3fc');sk.addColorStop(1,'#e2e8f0')}
  else if(roadId==='desert'){sk.addColorStop(0,'#f59e0b');sk.addColorStop(1,'#fde68a')}
@@ -3602,6 +3933,45 @@ function drawRoadPreviewScene(ctx,roadId,scene,isDark){
    for(let i=0;i<10;i++){const h=90+(i*43)%130;ctx.fillStyle='#1e293b';ctx.fillRect(i*84,G-h,76,h);ctx.fillStyle='#fde047';for(let wy=G-h+16;wy<G-24;wy+=24)ctx.fillRect(i*84+14,wy,12,14)}
    ctx.strokeStyle='rgba(186,230,253,0.65)';ctx.lineWidth=2;for(let i=0;i<50;i++){const rx=(i*57)%W,ry=(i*37)%G;ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(rx-12,ry+26);ctx.stroke()}
    ctx.fillStyle='#0f172a';ctx.fillRect(0,G,W,H-G);ctx.fillStyle='#38bdf8';ctx.globalAlpha=0.35;ctx.fillRect(100,G+16,180,10);ctx.fillRect(450,G+24,200,10);ctx.globalAlpha=1;
+  }else if(roadId==='forest'){
+   for(const [tx,c] of [[110,'#ea580c'],[260,'#dc2626'],[420,'#eab308'],[580,'#c2410c'],[720,'#b91c1c']]){ctx.fillStyle='#5c3a21';ctx.fillRect(tx-8,G-115,16,115);ctx.fillStyle=c;ctx.beginPath();ctx.arc(tx,G-130,44,0,7);ctx.fill()}
+   ctx.fillStyle='#78350f';ctx.fillRect(0,G,W,H-G);
+  }else if(roadId==='canyon'){
+   for(const [mx,mw,mh,c] of [[0,220,165,'#c2410c'],[200,260,120,'#9a3412'],[440,210,185,'#b45309'],[620,200,145,'#9a3412']]){ctx.fillStyle=c;ctx.fillRect(mx,G-mh,mw,mh)}
+   ctx.fillStyle='#574d44';ctx.fillRect(0,G-40,W,40);ctx.fillStyle='#f4c542';for(let x=20;x<W;x+=66)ctx.fillRect(x,G-20,30,4);
+  }else if(roadId==='sakura'){
+   for(const tx of [120,340,660]){ctx.fillStyle='#5c3e2e';ctx.fillRect(tx-7,G-110,14,110);ctx.fillStyle='#f472b6';ctx.beginPath();ctx.arc(tx,G-125,42,0,7);ctx.fill();ctx.fillStyle='#fbcfe8';ctx.beginPath();ctx.arc(tx-10,G-134,26,0,7);ctx.fill()}
+   ctx.fillStyle='#dc2626';ctx.fillRect(460,G-120,12,120);ctx.fillRect(540,G-120,12,120);ctx.fillRect(440,G-124,132,14);
+   ctx.fillStyle='#64748b';ctx.fillRect(0,G,W,H-G);
+  }else if(roadId==='volcano'){
+   ctx.fillStyle='#1c1917';ctx.beginPath();ctx.moveTo(140,G);ctx.lineTo(390,90);ctx.lineTo(640,G);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#ef4444';ctx.fillRect(0,G-26,W,26);ctx.fillStyle='#facc15';for(let x=0;x<W;x+=90)ctx.fillRect(x,G-16,52,6);
+   ctx.fillStyle='#292524';ctx.fillRect(0,G,W,H-G);
+  }else if(roadId==='farm'){
+   ctx.fillStyle='#eab308';ctx.fillRect(0,G-50,W,50);
+   ctx.fillStyle='#b91c1c';ctx.fillRect(140,G-95,110,60);ctx.fillStyle='#fff';ctx.fillRect(180,G-65,30,30);
+   ctx.fillStyle='#f8fafc';ctx.fillRect(560,G-145,22,115);ctx.strokeStyle='#1e293b';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(571,G-140);ctx.lineTo(525,G-180);ctx.moveTo(571,G-140);ctx.lineTo(617,G-100);ctx.moveTo(571,G-140);ctx.lineTo(617,G-180);ctx.moveTo(571,G-140);ctx.lineTo(525,G-100);ctx.stroke();
+   ctx.fillStyle='#78716c';ctx.fillRect(0,G,W,H-G);
+  }else if(roadId==='suburban'){
+   for(const [hx,c] of [[80,'#fef3c7'],[290,'#dbeafe'],[500,'#fce7f3'],[660,'#dcfce7']]){ctx.fillStyle=c;ctx.fillRect(hx,G-95,120,65);ctx.fillStyle='#475569';ctx.beginPath();ctx.moveTo(hx-10,G-95);ctx.lineTo(hx+60,G-135);ctx.lineTo(hx+130,G-95);ctx.closePath();ctx.fill()}
+   ctx.fillStyle='#475569';ctx.fillRect(0,G,W,H-G);
+  }else if(roadId==='airport'){
+   ctx.fillStyle='#64748b';ctx.fillRect(130,G-170,28,135);ctx.fillRect(112,G-196,64,28);ctx.fillStyle='#38bdf8';ctx.fillRect(118,G-188,52,12);
+   ctx.fillStyle='#f8fafc';ctx.beginPath();ctx.moveTo(410,130);ctx.lineTo(560,115);ctx.lineTo(540,145);ctx.lineTo(410,145);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#1e293b';ctx.fillRect(0,G,W,H-G);ctx.fillStyle='#fff';for(let x=20;x<W;x+=80)ctx.fillRect(x,G+20,44,6);
+  }else if(roadId==='harbor'){
+   for(const [cx0,c] of [[120,'#dc2626'],[220,'#2563eb'],[320,'#16a34a'],[420,'#eab308']]){ctx.fillStyle=c;ctx.fillRect(cx0,G-72,92,40)}
+   ctx.strokeStyle='#ea580c';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(610,G-32);ctx.lineTo(610,90);ctx.lineTo(450,90);ctx.stroke();
+   ctx.fillStyle='#1e3a5f';ctx.fillRect(0,G-32,W,32);ctx.fillStyle='#334155';ctx.fillRect(0,G,W,H-G);
+  }else if(roadId==='lavender'){
+   ctx.fillStyle='#a855f7';ctx.beginPath();ctx.moveTo(0,G);ctx.quadraticCurveTo(220,G-120,460,G-50);ctx.quadraticCurveTo(640,G-120,800,G-40);ctx.lineTo(800,G);ctx.fill();
+   ctx.fillStyle='#7e22ce';for(let x=0;x<W;x+=28)ctx.fillRect(x,G-28,16,28);
+   ctx.fillStyle='#4c1d95';ctx.fillRect(0,G,W,H-G);
+  }else if(roadId==='space'){
+   ctx.fillStyle='#fff';for(let i=0;i<60;i++)ctx.fillRect((i*73)%W,(i*41)%G,2,2);
+   ctx.fillStyle='#818cf8';ctx.beginPath();ctx.arc(580,120,56,0,7);ctx.fill();
+   ctx.strokeStyle='#c084fc';ctx.lineWidth=10;ctx.beginPath();ctx.ellipse(580,120,104,22,-0.25,0,7);ctx.stroke();
+   ctx.fillStyle='#1e1b4b';ctx.fillRect(0,G,W,H-G);ctx.fillStyle='#38bdf8';ctx.fillRect(0,G+2,W,4);
   }else{
    // Country road
    ctx.fillStyle='#89b963';ctx.fillRect(0,G-65,W,65);
@@ -3632,11 +4002,11 @@ function shopScreen(tab=shopTab){
   const grid=HEROES.map(item=>{
    const open=isHeroUnlocked(item.id),sel=item.id===S.character,can=!open&&wealth>=item.cost;
    const cls=['character-option',sel?'is-active':'',open?'':'is-locked',can?'can-unlock':'',shakeHeroId===item.id?'shake':''].filter(Boolean).join(' ');
-   const badge=open?'':`<span class="hero-lock-badge" aria-hidden="true">${can?'🔓':'🔒'}</span>`;
+   const badge=open?'':`<span class="hero-lock-badge" aria-hidden="true">${can?UNLOCK_SVG:LOCK_SVG}</span>`;
    const pill=sel?'<span class="hero-cost-pill">SELECTED</span>':open?'<span class="hero-cost-pill">OPEN</span>':`<span class="hero-cost-pill">${COIN_SVG}${fmtNum(item.cost)}</span>`;
    return `<button class="${cls}" data-a="character" data-value="${item.id}" aria-pressed="${sel}">${badge}<span class="mini-portrait">${heroPortrait(item)}</span><span>${item.name}</span>${pill}</button>`;
   }).join('');
-  body=`<section class="shop-selected-stage" style="--scene-top:${scene.top};--scene-bottom:${scene.bottom}">${heroPortrait(disp)}<div><p class="home-eyebrow">${dispOpen?'SELECTED RUNNER':'LOCKED RUNNER'}</p><h3 style="margin:2px 0;font-size:30px">${disp.name}</h3><p style="margin:4px 0 8px;opacity:.85">${disp.tagline}</p>${cta}</div></section><p class="option-label" style="margin:4px 0 0">All 10 Runners (1 Open, 9 Locked)</p><div class="shop-grid">${grid}</div>`;
+  body=`<section class="shop-selected-stage" style="--scene-top:${scene.top};--scene-bottom:${scene.bottom}"><div class="stage-lock-wrap${dispOpen?'':dispCan?' can-unlock':' is-locked'}">${dispOpen?'':`<span class="hero-lock-badge" aria-hidden="true">${dispCan?UNLOCK_SVG:LOCK_SVG}</span>`}${heroPortrait(disp)}</div><div><p class="home-eyebrow">${dispOpen?'SELECTED RUNNER':'LOCKED RUNNER'}</p><h3 style="margin:2px 0;font-size:30px">${disp.name}</h3><p style="margin:4px 0 8px;opacity:.85">${disp.tagline}</p>${cta}</div></section><p class="option-label" style="margin:4px 0 0">All ${HEROES.length} Runners (1 Open, ${HEROES.length-1} Locked)</p><div class="shop-grid">${grid}</div>`;
  }else{
   const dispR=roadById(previewRoadId&&ROADS.some(r=>r.id===previewRoadId)?previewRoadId:S.road);
   const dispOpen=isRoadUnlocked(dispR.id),dispCan=!dispOpen&&wealth>=dispR.cost;
@@ -3646,11 +4016,11 @@ function shopScreen(tab=shopTab){
   const grid=ROADS.map(item=>{
    const open=isRoadUnlocked(item.id),sel=item.id===S.road,can=!open&&wealth>=item.cost;
    const cls=['shop-road-card',sel?'is-active':'',open?'':'is-locked',can?'can-unlock':'',shakeRoadId===item.id?'shake':''].filter(Boolean).join(' ');
-   const badge=open?'':`<span class="hero-lock-badge" aria-hidden="true">${can?'🔓':'🔒'}</span>`;
+   const badge=open?'':`<span class="hero-lock-badge" aria-hidden="true">${can?UNLOCK_SVG:LOCK_SVG}</span>`;
    const pill=sel?'<span class="hero-cost-pill" style="background:var(--acc);color:#fff">ACTIVE</span>':open?'<span class="hero-cost-pill">OPEN</span>':`<span class="hero-cost-pill">${COIN_SVG}${fmtNum(item.cost)}</span>`;
-   return `<button class="${cls}" data-a="road" data-value="${item.id}" aria-pressed="${sel}">${badge}<canvas class="road-thumb" width="240" height="120" data-road-preview="${item.id}"></canvas><strong>${item.name}</strong><small>${item.desc}</small><div>${pill}</div></button>`;
+   return `<button class="${cls}" data-a="road" data-value="${item.id}" aria-pressed="${sel}"><span class="road-thumb-wrap"><canvas class="road-thumb" width="240" height="120" data-road-preview="${item.id}"></canvas>${badge}</span><strong>${item.name}</strong><small>${item.desc}</small><div>${pill}</div></button>`;
   }).join('');
-  body=`<section class="shop-selected-stage road-stage"><canvas class="road-preview-canvas" width="480" height="220" data-road-preview="${dispR.id}"></canvas><div><p class="home-eyebrow">${dispOpen?'SELECTED ROAD':'LOCKED ROAD'}</p><h3 style="margin:2px 0;font-size:28px">${dispR.name}</h3><p style="margin:4px 0 10px;opacity:.82">${dispR.desc}</p>${cta}</div></section><p class="option-label" style="margin:4px 0 0">All 10 Roads (1 Open, 9 Locked)</p><div class="shop-road-grid">${grid}</div>`;
+  body=`<section class="shop-selected-stage road-stage"><div class="stage-lock-wrap${dispOpen?'':dispCan?' can-unlock':' is-locked'}"><canvas class="road-preview-canvas" width="480" height="220" data-road-preview="${dispR.id}"></canvas>${dispOpen?'':`<span class="hero-lock-badge" aria-hidden="true">${dispCan?UNLOCK_SVG:LOCK_SVG}</span>`}</div><div><p class="home-eyebrow">${dispOpen?'SELECTED ROAD':'LOCKED ROAD'}</p><h3 style="margin:2px 0;font-size:28px">${dispR.name}</h3><p style="margin:4px 0 10px;opacity:.82">${dispR.desc}</p>${cta}</div></section><p class="option-label" style="margin:4px 0 0">All ${ROADS.length} Roads (1 Open, ${ROADS.length-1} Locked)</p><div class="shop-road-grid">${grid}</div>`;
  }
  show(`${toastHtml}<header class="shop-header"><div><p class="home-eyebrow">UNLOCK &amp; CUSTOMIZE</p><h2>Runners &amp; Roads</h2></div><div class="shop-header-right">${walletBarHtml()}<button class="shop-close" data-a="home" aria-label="Back to home">×</button></div></header>${tabs}${rateBanner}${body}${diamondModalHtml()}`,'shop-view');
  ov.querySelectorAll('canvas[data-road-preview]').forEach(c=>drawRoadPreviewScene(c.getContext('2d'),c.dataset.roadPreview,scene,Boolean(scene.night)));
@@ -3683,7 +4053,7 @@ function helpScreen(){
  S.st='help';settingsOpen=false;
  const trapNames={bomb:'Falling bomb',fall:'Gaps and falling',donkey:'Donkey chase'};
  const traps=Object.entries(TIPS).map(([key,tip])=>`<article class="help-trap"><strong>${NAMES[key]||trapNames[key]}</strong><p>${tip}</p></article>`).join('');
- show(`<header class="help-header"><div><p class="home-eyebrow">RUN HOME FIELD GUIDE</p><h2>How to play this game!</h2><p>Learn the controls, read each warning, and make it safely home.</p></div><button data-a="home">Back</button></header><section class="help-section"><h3>Your goal</h3><p>Reach the little house at the right side of every level. Walk and jump over hazards. At the start of a level, trap names are shown for 5 seconds so you can plan your route. You can retry whenever you need to.</p></section><section class="help-section"><h3>Home and game buttons</h3><div class="help-controls"><p><strong>?:</strong> Opens this guide.</p><p><strong>Settings:</strong> Toggle sound and choose the game scene, menu color, or display theme.</p><p><strong>Character cards:</strong> Choose the runner you want to play.</p><p><strong>Explore levels / Choose level:</strong> Open a chapter map and select an unlocked level.</p><p><strong>Continue adventure:</strong> Start the next unlocked level.</p><p><strong>Skip:</strong> Hide the 5-second trap preview and begin playing.</p></div></section><section class="help-section"><h3>Controls</h3><div class="help-controls"><p><strong>Move:</strong> Left/Right arrows or A/D</p><p><strong>Jump:</strong> Up arrow, W, or Space</p><p><strong>Pause / resume:</strong> P or the pause button</p><p><strong>Retry:</strong> R or the retry button</p><p><strong>Sound:</strong> M or the sound button in Settings</p><p><strong>Touch:</strong> Use the on-screen arrows and jump button, or tap/drag across the game area.</p></div></section><section class="help-section"><h3>Coins and stars</h3><p>Collect coins as you run. Finish a level for 1 star, collect at least 2 coins for 2 stars, and collect all 3 coins for 3 stars. Finish levels in order to unlock the next one.</p></section><section class="help-section"><h3>Every trap and how to beat it</h3><div class="help-traps">${traps}</div></section>`, 'help-view');
+ show(`<header class="help-header"><div><p class="home-eyebrow">RUN HOME FIELD GUIDE</p><h2>How to play this game!</h2><p>Learn the controls, read each warning, and make it safely home.</p></div><button data-a="home">Back</button></header><section class="help-section"><h3>Your goal</h3><p>Reach the little house at the right side of every level. Walk and jump over hazards. At the start of a level, trap names are shown for 5 seconds so you can plan your route. You can retry whenever you need to.</p></section><section class="help-section"><h3>Home and game buttons</h3><div class="help-controls"><p><strong>?:</strong> Opens this guide.</p><p><strong>Settings:</strong> Toggle sound and choose the game scene, menu color, or display theme.</p><p><strong>Character cards:</strong> Choose the runner you want to play.</p><p><strong>Explore levels / Choose level:</strong> Open a chapter map and select an unlocked level.</p><p><strong>Continue adventure:</strong> Start the next unlocked level.</p><p><strong>Continue adventure:</strong> Opens your last played level (or the next one if you won it).</p></div></section><section class="help-section"><h3>Controls</h3><div class="help-controls"><p><strong>Move:</strong> Left/Right arrows or A/D</p><p><strong>Jump:</strong> Up arrow, W, or Space</p><p><strong>Pause / resume:</strong> P or the pause button</p><p><strong>Retry:</strong> R or the retry button</p><p><strong>Sound:</strong> M or the sound button in Settings</p><p><strong>Touch:</strong> Use the on-screen arrows and jump button, or tap/drag across the game area.</p></div></section><section class="help-section"><h3>Coins and stars</h3><p>Collect coins as you run. Finish a level for 1 star, collect at least 2 coins for 2 stars, and collect all 3 coins for 3 stars. Finish levels in order to unlock the next one.</p></section><section class="help-section"><h3>Every trap and how to beat it</h3><div class="help-traps">${traps}</div></section>`, 'help-view');
 }
 function menu(){
  homeScreen();
@@ -3691,7 +4061,7 @@ function menu(){
  show('<h2>Run Home</h2><p>Get from the start line to your home. Each level shows its traps for 5 seconds when it begins. Collect coins and earn stars.</p><div id="grid">'+LV.map((_,i)=>`<button data-a="lv" data-i="${i}" ${i<S.un?'':'disabled'} aria-label="Level ${i+1}">${i+1}<br><small>${i<S.un?(S.sr[i]?'★'.repeat(S.sr[i])+'☆'.repeat(3-S.sr[i]):'new'):'locked'}</small></button>`).join('')+`</div><p>Total coins: <b>${total()}</b></p>`);
 }
 function pause(){if(S.st!='play'&&S.st!='prev')return;clearAutoPause();S.pst=S.st;S.st='pause';keys.l=keys.r=keys.j=0;const chapter=chapterForLevel(S.lv),level=S.lv-chapter.start+1;show('<button class="pause-close" data-a="resume" aria-label="Resume">×</button><h2>Paused</h2><p>Chapter '+chapter.number+' · Level '+level+' of '+(chapter.end-chapter.start)+'</p><div class="nav"><button data-a="menu">Exit</button><button data-a="again">Retry</button><button data-a="resume">Resume</button></div>','pause')}
-function resume(){if(S.st!='pause')return;S.st=S.pst;ov.classList.remove('on');skipB.hidden=S.st!='prev'}
+function resume(){if(S.st!='pause')return;S.st=S.pst;ov.classList.remove('on')}
 const nextLv=()=>{if(S.st!='win')return;S.deaths=0;const n=S.lv+1;CG.midgame(()=>start(n,true))};
 function lockMobileLandscape(){
  if(!screen.orientation||typeof screen.orientation.lock!='function')return;
@@ -3737,7 +4107,7 @@ ov.onclick=e=>{
  else if(a=='again'){if(S.st=='lose'&&S.deaths>=3&&S.deaths%3==0){const l=S.lv;CG.midgame(()=>start(l,false))}else start(S.lv,false)}
  else if(a=='menu'||a=='home')menu();
  else if(a=='chapter'){settingsOpen=false;chapterScreen(Number(b.dataset.chapter)||0)}
- else if(a=='continue'){settingsOpen=false;S.deaths=0;const continueChapterTwo=S.c2||S.un>=CHAPTERS[0].end;const continueIndex=continueChapterTwo?CHAPTERS[1].start+Math.min(CHAPTERS[1].end-CHAPTERS[1].start-1,S.u2-1):Math.min(CHAPTERS[0].end-1,Math.max(0,S.un-1));start(continueIndex,true)}
+ else if(a=='continue'){settingsOpen=false;S.deaths=0;start(getContinueIndex(),false)}
  else if(a=='settings-toggle'){settingsOpen=true;homeScreen()}
  else if(a=='settings-close'){closeSettings()}
  else if(a=='open-shop'){settingsOpen=false;diamondInfoOpen=false;shopScreen(b.dataset.tab||'runners')}
@@ -3783,7 +4153,7 @@ ov.onclick=e=>{
  }
  else if(a=='background'){S.background=b.dataset.value;save();homeScreen()}
  else if(a=='home-color'){S.homeColor=b.dataset.value;save();homeScreen()}
- else if(a=='theme'){S.theme=b.dataset.value;applyTheme();save();homeScreen()}
+ else if(a=='theme'){S.theme=b.dataset.value;S.homeColor='default';applyTheme();save();homeScreen()}
  else if(a=='sound'){toggleMute();homeScreen()}
  else if(a=='resume')resume()
 };
@@ -3801,7 +4171,6 @@ ov.addEventListener('input',e=>updateHomeColorPicker(e,false));
 ov.addEventListener('change',e=>updateHomeColorPicker(e,true));
 document.getElementById('pz').onclick=pause;
 document.getElementById('rt').onclick=()=>{if(S.st=='play'||S.st=='prev'||S.st=='dead')start(S.lv,false)};
-skipB.onclick=()=>{if(S.st=='prev')go()};
 function clearAutoPause(){clearTimeout(autoPauseTimer);autoPauseTimer=0}
 function scheduleAutoPause(leaving=false){
  if(leaving)pointerAway=true;
@@ -3851,17 +4220,26 @@ rotateB.addEventListener('click',requestMobilePlayMode);
 /* ---------- drawing ---------- */
 function resize(){const w=wrap.clientWidth||800,h=wrap.clientHeight||Math.round(w*H/W),d=Math.min(globalThis.devicePixelRatio||1,3);cv.width=Math.round(w*d);cv.height=Math.round(h*d);K=cv.width/W;const soundLeft=sndB.getBoundingClientRect().left-wrap.getBoundingClientRect().left;hudRight=Math.max(100,(soundLeft-8)*W/w)}
 addEventListener('resize',resize);if(globalThis.ResizeObserver)new ResizeObserver(resize).observe(wrap);
+function isDarkRoad(){
+ const r=H0.road||resolveRoad();
+ return ['neon','rain','highway','bridge','volcano','space','harbor'].includes(r)||(S.background==='night');
+}
 function spikes(x,y,w,h,col){
  const metal=col==='#e4572e';
  if(metal&&y>=G-2){
-  // Grounded contact shadow & bolted dark-steel mounting rail recessed directly into the road
-  cx.fillStyle='rgba(0,0,0,0.38)';
+  const dk=isDarkRoad();
+  // Grounded contact shadow + high-contrast visibility halo on dark roads
+  if(dk){
+   cx.fillStyle='rgba(255,107,53,0.34)';
+   cx.beginPath();cx.ellipse(x+w/2,y+2,w/2+8,6.5,0,0,Math.PI*2);cx.fill();
+  }
+  cx.fillStyle='rgba(0,0,0,0.4)';
   cx.beginPath();cx.ellipse(x+w/2,y+3.5,w/2+4,4.2,0,0,Math.PI*2);cx.fill();
   cx.fillStyle='#2a3238';cx.fillRect(x-3,y-2,w+6,7);
-  cx.fillStyle='#4b5660';cx.fillRect(x-2,y-2,w+4,2.5);
-  cx.strokeStyle='#181e23';cx.lineWidth=1.2;cx.strokeRect(x-3,y-2,w+6,7);
+  cx.fillStyle=dk?'#ff9a3c':'#4b5660';cx.fillRect(x-2,y-2,w+4,2.6);
+  cx.strokeStyle=dk?'#ffd166':'#181e23';cx.lineWidth=1.4;cx.strokeRect(x-3,y-2,w+6,7);
   // Corner anchor bolts
-  cx.fillStyle='#9aa5ae';
+  cx.fillStyle='#e2e8f0';
   cx.beginPath();cx.arc(x+1,y+1.5,1.2,0,Math.PI*2);cx.arc(x+w-1,y+1.5,1.2,0,Math.PI*2);cx.fill();
  }
  const count=Math.max(1,Math.floor(w/10));
@@ -3869,11 +4247,11 @@ function spikes(x,y,w,h,col){
   const sx=x+i*10;
   cx.beginPath();cx.moveTo(sx,y);cx.lineTo(sx+5,y-h);cx.lineTo(sx+10,y);cx.closePath();
   if(metal){
-   cx.fillStyle='#cfd8de';cx.fill();
-   cx.fillStyle='#7e8c96';cx.beginPath();cx.moveTo(sx+5,y-h);cx.lineTo(sx+10,y);cx.lineTo(sx+5,y);cx.closePath();cx.fill();
-   // Subtle crimson warning tip
-   if(h>=8){cx.fillStyle='#e4572e';cx.beginPath();cx.moveTo(sx+3.2,y-h*0.64);cx.lineTo(sx+5,y-h);cx.lineTo(sx+6.8,y-h*0.64);cx.closePath();cx.fill()}
-   cx.strokeStyle='#313a42';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(sx,y);cx.lineTo(sx+5,y-h);cx.lineTo(sx+10,y);cx.closePath();cx.stroke();
+   cx.fillStyle='#e2e8f0';cx.fill();
+   cx.fillStyle='#8b99a6';cx.beginPath();cx.moveTo(sx+5,y-h);cx.lineTo(sx+10,y);cx.lineTo(sx+5,y);cx.closePath();cx.fill();
+   // Bold crimson warning tip for instant readability on every road
+   if(h>=8){cx.fillStyle='#ff3b1f';cx.beginPath();cx.moveTo(sx+3,y-h*0.62);cx.lineTo(sx+5,y-h);cx.lineTo(sx+7,y-h*0.62);cx.closePath();cx.fill()}
+   cx.strokeStyle='#181e23';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(sx,y);cx.lineTo(sx+5,y-h);cx.lineTo(sx+10,y);cx.closePath();cx.stroke();
   }else{cx.fillStyle=col;cx.fill()}
  }
 }
@@ -3904,12 +4282,13 @@ function drawStone(t){
  cx.strokeStyle='rgba(47,54,60,.6)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(t.x+t.w*.8,t.y);cx.lineTo(t.x+t.w*.7,t.y+t.h*.3);cx.lineTo(t.x+t.w*.78,t.y+t.h*.45);cx.stroke();
 }
 function drawGoose(t){
- // Grounded contact shadow on the road directly beneath goose
- cx.fillStyle='rgba(0,0,0,0.32)';
- cx.beginPath();cx.ellipse(t.cx,G+2.5,16,3.8,0,0,Math.PI*2);cx.fill();
+ // Grounded contact shadow & bold dark outline so white goose pops clearly even on Snow road!
+ const brightRoad=['snow','coastal','desert','sakura','lavender','farm','suburban','airport'].includes(H0.road);
+ cx.fillStyle='rgba(0,0,0,0.36)';
+ cx.beginPath();cx.ellipse(t.cx,G+2.5,17,4,0,0,Math.PI*2);cx.fill();
  cx.save();cx.translate(t.cx,G+1);cx.scale(t.d,1);
- cx.strokeStyle='#ff8a1f';cx.lineWidth=2.5;cx.lineCap='round';cx.beginPath();cx.moveTo(-8,-4);cx.lineTo(-8,0);cx.lineTo(-4,0);cx.moveTo(3,-4);cx.lineTo(3,0);cx.lineTo(7,0);cx.stroke();
- cx.fillStyle='#fff';cx.strokeStyle='#3f4a53';cx.lineWidth=1.6;
+ cx.strokeStyle='#ff8a1f';cx.lineWidth=2.6;cx.lineCap='round';cx.beginPath();cx.moveTo(-8,-4);cx.lineTo(-8,0);cx.lineTo(-4,0);cx.moveTo(3,-4);cx.lineTo(3,0);cx.lineTo(7,0);cx.stroke();
+ cx.fillStyle='#fff';cx.strokeStyle=brightRoad?'#0f172a':'#2d3748';cx.lineWidth=brightRoad?2.3:1.8;
  cx.beginPath();cx.moveTo(-17,-16);cx.lineTo(-24,-24);cx.lineTo(-12,-20);cx.closePath();cx.fill();cx.stroke();
  cx.beginPath();cx.ellipse(-2,-12,16,10,0,0,Math.PI*2);cx.fill();cx.stroke();
  cx.beginPath();cx.moveTo(6,-18);cx.quadraticCurveTo(10,-12,6,-8);cx.lineTo(0,-8);cx.quadraticCurveTo(2,-16,6,-18);cx.fill();
@@ -3990,40 +4369,183 @@ function drawGhost(t){
  if(t.warning||t.active)label(t.active?'GHOST SWOOP!':'GHOST AHEAD!',t.cx,y-25);
 }
 function drawMonster(t){
- const x=t.x,hitbox=monsterHitbox(t);
- // Heavy grounded shadow on road under both feet
- cx.fillStyle='rgba(0,0,0,0.38)';
- cx.beginPath();cx.ellipse(x,G+3.5,44,6.5,0,0,Math.PI*2);cx.fill();
+ const x=t.x,hitbox=monsterHitbox(t),now=Date.now();
+ const breathe=Math.sin(now/340+x*0.02)*2.6;
+ const rage=Boolean(t.warning||t.active);
+ const skinTop='#4a1c28',skinMid='#2e111b',skinDark='#1b0910';
+ const gold='#e8b53a',goldDark='#9c7216',crimson='#b81f2c',crimsonDark='#6b0f18';
+ // Heavy grounded shadow on the road under both feet
  cx.save();
- cx.lineCap='round';cx.lineJoin='round';
- cx.fillStyle='#564176';cx.strokeStyle='#35254f';cx.lineWidth=4;
- cx.beginPath();cx.ellipse(x,G-142,35,27,0,0,Math.PI*2);cx.fill();cx.stroke();
- cx.beginPath();cx.moveTo(x-25,G-158);cx.lineTo(x-38,G-178);cx.lineTo(x-9,G-160);cx.closePath();cx.fill();cx.stroke();
- cx.beginPath();cx.moveTo(x+25,G-158);cx.lineTo(x+38,G-178);cx.lineTo(x+9,G-160);cx.closePath();cx.fill();cx.stroke();
- cx.fillStyle='#fff';cx.beginPath();cx.ellipse(x-12,G-145,7,9,0,0,Math.PI*2);cx.ellipse(x+12,G-145,7,9,0,0,Math.PI*2);cx.fill();
- cx.fillStyle='#e4572e';cx.beginPath();cx.arc(x-11,G-145,3,0,Math.PI*2);cx.arc(x+13,G-145,3,0,Math.PI*2);cx.fill();
- cx.fillStyle='#39264d';cx.fillRect(x-33,G-119,66,75);
- cx.strokeStyle='#564176';cx.lineWidth=17;
- cx.beginPath();cx.moveTo(x-29,G-106);cx.lineTo(x-47,G-72);cx.moveTo(x+29,G-106);cx.lineTo(x+47,G-72);cx.stroke();
- cx.lineWidth=13;cx.beginPath();cx.moveTo(x-17,G-46);cx.lineTo(x-21,G-14);cx.moveTo(x+17,G-46);cx.lineTo(x+21,G-14);cx.stroke();
- cx.fillStyle='#35254f';cx.fillRect(x-38,G-15,34,15);cx.fillRect(x+4,G-15,34,15);
- if(t.active){
-  cx.strokeStyle='#704d9d';cx.lineWidth=t.attack=='kick'?19:17;
-  cx.beginPath();
-  if(t.attack=='punch'){cx.moveTo(x+t.dir*25,G-105);cx.lineTo(x+t.dir*(reachFor(t)-8),G-48)}
-  else if(t.attack=='kick'){cx.moveTo(x+t.dir*15,G-42);cx.lineTo(x+t.dir*130,G-20)}
-  else{cx.moveTo(x+t.dir*17,G-48);cx.lineTo(x+t.dir*22,G-7)}
-  cx.stroke();
-  cx.fillStyle='#35254f';
-  if(t.attack=='punch'){cx.beginPath();cx.arc(x+t.dir*reachFor(t),G-48,17,0,Math.PI*2);cx.fill()}
-  else if(t.attack=='kick'){cx.beginPath();cx.ellipse(x+t.dir*140,G-20,25,11,0,0,Math.PI*2);cx.fill()}
-  else cx.fillRect(x+t.dir*20-23,G-15,48,15);
+ cx.fillStyle='rgba(0,0,0,0.44)';
+ cx.beginPath();cx.ellipse(x,G+4,52,7.5,0,0,Math.PI*2);cx.fill();
+ if(rage){
+  // Subtle fiery ground aura when Rakshas attacks
+  const aura=cx.createRadialGradient(x,G-60,8,x,G-60,88);
+  aura.addColorStop(0,'rgba(228,87,46,0.28)');aura.addColorStop(1,'rgba(228,87,46,0)');
+  cx.fillStyle=aura;cx.beginPath();cx.arc(x,G-60,88,0,Math.PI*2);cx.fill();
  }
- if(t.warning||t.active){
-  cx.fillStyle=t.active?'rgba(228,87,46,.3)':'rgba(244,180,0,.22)';
-  cx.strokeStyle=t.active?'#e4572e':'#f4b400';cx.lineWidth=2;
+ cx.lineCap='round';cx.lineJoin='round';
+
+ // Muscular Back Legs
+ const drawRakshasLeg=(ox,raise=0)=>{
+  const footY=G+1-raise;
+  // Thigh
+  cx.fillStyle=skinMid;cx.strokeStyle=skinDark;cx.lineWidth=2.5;
+  cx.beginPath();cx.roundRect(x+ox-13,G-62-raise*0.4,26,34,9);cx.fill();cx.stroke();
+  // Calf
+  cx.fillStyle=skinTop;
+  cx.beginPath();cx.roundRect(x+ox-11,G-36-raise*0.8,22,28,7);cx.fill();cx.stroke();
+  // Bronze ankle cuff
+  cx.fillStyle=gold;cx.fillRect(x+ox-12,footY-14,24,6);cx.strokeStyle=goldDark;cx.lineWidth=1.5;cx.strokeRect(x+ox-12,footY-14,24,6);
+  // Broad clawed Rakshas foot
+  cx.fillStyle=skinDark;
+  cx.beginPath();cx.roundRect(x+ox-17,footY-9,34,11,4);cx.fill();
+  cx.fillStyle='#efe6d2';
+  for(const cx0 of [-12,-2,8])cx.beginPath(),cx.moveTo(x+ox+cx0,footY),cx.lineTo(x+ox+cx0+3,footY+3.5),cx.lineTo(x+ox+cx0+6,footY),cx.closePath(),cx.fill();
+ };
+ const stompRaise=(t.warning&&t.attack==='stomp')?16:0;
+ drawRakshasLeg(-22,t.dir<0?stompRaise:0);
+ drawRakshasLeg(22,t.dir>0?stompRaise:0);
+
+ // Torn Royal-Crimson Dhoti / War Skirt + Golden Waist Belt
+ cx.fillStyle=crimson;cx.strokeStyle=crimsonDark;cx.lineWidth=2.4;
+ cx.beginPath();
+ cx.moveTo(x-38,G-68+breathe*0.4);cx.lineTo(x+38,G-68+breathe*0.4);
+ cx.lineTo(x+44,G-30);cx.lineTo(x+26,G-38);cx.lineTo(x+12,G-24);cx.lineTo(x-4,G-36);cx.lineTo(x-20,G-26);cx.lineTo(x-42,G-34);
+ cx.closePath();cx.fill();cx.stroke();
+ cx.fillStyle=gold;cx.fillRect(x-39,G-74+breathe*0.4,78,10);
+ cx.fillStyle=crimson;cx.strokeStyle=goldDark;cx.lineWidth=2;
+ cx.beginPath();cx.ellipse(x,G-69+breathe*0.4,10,8,0,0,Math.PI*2);cx.fill();cx.stroke();
+ cx.fillStyle='#ff5e3a';cx.beginPath();cx.arc(x,G-69+breathe*0.4,4.2,0,Math.PI*2);cx.fill();
+
+ // Broad Muscular Torso & Chest Shading
+ const torsoY=G-126+breathe;
+ const tg=cx.createLinearGradient(x-44,torsoY,x+44,torsoY);
+ tg.addColorStop(0,skinDark);tg.addColorStop(0.5,skinTop);tg.addColorStop(1,skinDark);
+ cx.fillStyle=tg;cx.strokeStyle=skinDark;cx.lineWidth=3;
+ cx.beginPath();cx.moveTo(x-46,torsoY+8);cx.quadraticCurveTo(x,torsoY-8,x+46,torsoY+8);cx.lineTo(x+36,G-70+breathe*0.4);cx.lineTo(x-36,G-70+breathe*0.4);cx.closePath();cx.fill();cx.stroke();
+ // Sculpted pectorals & abs lines
+ cx.strokeStyle='rgba(0,0,0,0.45)';cx.lineWidth=2;
+ cx.beginPath();cx.moveTo(x-30,torsoY+22);cx.quadraticCurveTo(x-12,torsoY+30,x,torsoY+20);cx.quadraticCurveTo(x+12,torsoY+30,x+30,torsoY+22);cx.stroke();
+ cx.beginPath();cx.moveTo(x,torsoY+22);cx.lineTo(x,G-78+breathe*0.4);cx.moveTo(x-14,torsoY+37);cx.lineTo(x+14,torsoY+37);cx.moveTo(x-12,torsoY+48);cx.lineTo(x+12,torsoY+48);cx.stroke();
+ // Sacred golden warrior chest chain / rudraksha garland
+ cx.strokeStyle=gold;cx.lineWidth=3.2;cx.setLineDash([4,4]);
+ cx.beginPath();cx.moveTo(x-28,torsoY+6);cx.quadraticCurveTo(x,torsoY+42,x+28,torsoY+6);cx.stroke();cx.setLineDash([]);
+
+ // Spiked Bronze Shoulder Pauldrons
+ for(const side of [-1,1]){
+  const px=x+side*44,py=torsoY+10;
+  cx.fillStyle=goldDark;cx.strokeStyle='#3d2a08';cx.lineWidth=2;
+  cx.beginPath();cx.ellipse(px,py,16,13,side*0.25,0,Math.PI*2);cx.fill();cx.stroke();
+  cx.fillStyle='#e8edf2';
+  cx.beginPath();cx.moveTo(px+side*2,py-10);cx.lineTo(px+side*14,py-24);cx.lineTo(px+side*10,py-6);cx.closePath();cx.fill();cx.stroke();
+ }
+
+ // Muscular Arms (articulated for Punch / Idle / Warning)
+ const drawArm=(side,angle,punchX=0,punchY=0,isPunching=false)=>{
+  const sx=x+side*45,sy=torsoY+16;
+  if(isPunching){
+   cx.strokeStyle=skinTop;cx.lineWidth=20;
+   cx.beginPath();cx.moveTo(sx,sy);cx.lineTo(punchX,punchY);cx.stroke();
+   cx.strokeStyle=skinDark;cx.lineWidth=2;cx.beginPath();cx.moveTo(sx,sy-8);cx.lineTo(punchX,punchY-8);cx.stroke();
+   // Heavy bronze wrist bracer
+   cx.fillStyle=gold;cx.beginPath();cx.arc(punchX-side*16,punchY,10,0,Math.PI*2);cx.fill();
+   // Glowing giant fist
+   cx.fillStyle=skinDark;cx.strokeStyle='#ff5e3a';cx.lineWidth=2.5;
+   cx.beginPath();cx.arc(punchX,punchY,19,0,Math.PI*2);cx.fill();cx.stroke();
+   return;
+  }
+  const ex=sx+side*14+Math.sin(angle)*10,ey=sy+26;
+  const hx=ex+side*4,hy=ey+24;
+  cx.strokeStyle=skinTop;cx.lineWidth=18;
+  cx.beginPath();cx.moveTo(sx,sy);cx.lineTo(ex,ey);cx.lineTo(hx,hy);cx.stroke();
+  cx.fillStyle=gold;cx.fillRect(ex-9,ey+8,18,7);
+  cx.fillStyle=skinDark;cx.beginPath();cx.arc(hx,hy+4,11,0,Math.PI*2);cx.fill();
+ };
+ if(t.active&&t.attack==='punch'){
+  drawArm(-t.dir,0.15);
+  drawArm(t.dir,0,x+t.dir*reachFor(t),G-48,true);
+ }else if(t.active&&t.attack==='kick'){
+  drawArm(-1,0.3);drawArm(1,-0.3);
+  cx.strokeStyle=skinTop;cx.lineWidth=22;
+  cx.beginPath();cx.moveTo(x+t.dir*18,G-48);cx.lineTo(x+t.dir*132,G-22);cx.stroke();
+  cx.fillStyle=gold;cx.beginPath();cx.arc(x+t.dir*118,G-24,11,0,Math.PI*2);cx.fill();
+  cx.fillStyle=skinDark;cx.strokeStyle='#ff5e3a';cx.lineWidth=2.5;
+  cx.beginPath();cx.ellipse(x+t.dir*142,G-22,26,12,0,0,Math.PI*2);cx.fill();cx.stroke();
+ }else{
+  const sway=Math.sin(now/380)*0.18;
+  drawArm(-1,sway);drawArm(1,-sway);
+  if(t.active&&t.attack==='stomp'){
+   // Shockwave rings exploding on road surface!
+   cx.strokeStyle='#ff6b35';cx.lineWidth=4;
+   cx.beginPath();cx.ellipse(x+t.dir*12,G+2,44,10,0,0,Math.PI*2);cx.stroke();
+   cx.strokeStyle='#ffd166';cx.lineWidth=2;
+   cx.beginPath();cx.ellipse(x+t.dir*12,G+2,58,13,0,0,Math.PI*2);cx.stroke();
+  }
+ }
+
+ // Flowing wild dark mane / hair behind head
+ const headY=torsoY-22;
+ const maneSway=Math.sin(now/260)*4;
+ cx.fillStyle='#140a0e';
+ cx.beginPath();
+ cx.moveTo(x-30,headY-12);cx.quadraticCurveTo(x-48-maneSway,headY+18,x-36,headY+38);
+ cx.lineTo(x+36,headY+38);cx.quadraticCurveTo(x+48+maneSway,headY+18,x+30,headY-12);cx.closePath();cx.fill();
+
+ // Ridged Curved Bull / Demon Horns
+ for(const side of [-1,1]){
+  cx.fillStyle='#e8dcc0';cx.strokeStyle='#4a3b28';cx.lineWidth=2.2;
+  cx.beginPath();
+  cx.moveTo(x+side*18,headY-14);
+  cx.quadraticCurveTo(x+side*46,headY-18,x+side*42,headY-48);
+  cx.quadraticCurveTo(x+side*31,headY-24,x+side*10,headY-20);
+  cx.closePath();cx.fill();cx.stroke();
+ }
+
+ // Pointed Ears + Heavy Gold Hoop Earrings
+ for(const side of [-1,1]){
+  cx.fillStyle=skinMid;cx.beginPath();cx.moveTo(x+side*25,headY-4);cx.lineTo(x+side*40,headY-12);cx.lineTo(x+side*28,headY+10);cx.closePath();cx.fill();
+  cx.strokeStyle=gold;cx.lineWidth=2.8;cx.beginPath();cx.arc(x+side*32,headY+12,5.5,0,Math.PI*2);cx.stroke();
+ }
+
+ // Sculpted Fierce Rakshas Head & Jaw
+ const hg=cx.createRadialGradient(x,headY-6,4,x,headY,30);
+ hg.addColorStop(0,'#692435');hg.addColorStop(1,skinDark);
+ cx.fillStyle=hg;cx.strokeStyle='#12060a';cx.lineWidth=2.8;
+ cx.beginPath();cx.ellipse(x,headY,28,25,0,0,Math.PI*2);cx.fill();cx.stroke();
+ // Heavy golden forehead crown band + blazing red tilak
+ cx.fillStyle=gold;cx.fillRect(x-25,headY-16,50,5.5);
+ cx.fillStyle='#ff3b1f';cx.beginPath();cx.moveTo(x,headY-15);cx.lineTo(x-4,headY-4);cx.lineTo(x,headY-1);cx.lineTo(x+4,headY-4);cx.closePath();cx.fill();
+ // Glowing Fierce Eyes + Vertical Slit Pupils + Angry Furrowed Brows
+ for(const side of [-1,1]){
+  cx.fillStyle=rage?'#ffeb3b':'#ff9800';
+  cx.beginPath();cx.ellipse(x+side*11,headY-2,6.5,4.2,side*-0.22,0,Math.PI*2);cx.fill();
+  cx.fillStyle='#b71c1c';cx.fillRect(x+side*11-1.2,headY-5.5,2.4,7);
+  cx.strokeStyle='#140509';cx.lineWidth=3.4;
+  cx.beginPath();cx.moveTo(x+side*3,headY-5);cx.lineTo(x+side*20,headY-12);cx.stroke();
+ }
+ // Wide snout nose
+ cx.fillStyle='#240b14';cx.beginPath();cx.ellipse(x-3,headY+6,2.2,1.6,0,0,Math.PI*2);cx.ellipse(x+3,headY+6,2.2,1.6,0,0,Math.PI*2);cx.fill();
+ // Fierce grinning mouth with sharp teeth & curved IVORY TUSKS!
+ cx.fillStyle='#140407';cx.beginPath();cx.roundRect(x-16,headY+10,32,9,4);cx.fill();
+ cx.fillStyle='#fff';
+ for(let tx=-10;tx<=10;tx+=5)cx.fillRect(x+tx-1.5,headY+11,3,3);
+ for(const side of [-1,1]){
+  cx.fillStyle='#fff8e1';cx.strokeStyle='#6b5839';cx.lineWidth=1.2;
+  cx.beginPath();cx.moveTo(x+side*13,headY+18);cx.quadraticCurveTo(x+side*20,headY+14,x+side*17,headY+4);cx.quadraticCurveTo(x+side*12,headY+11,x+side*9,headY+17);cx.closePath();cx.fill();cx.stroke();
+ }
+ // Fiery embers drifting upward during warning/attack
+ if(rage){
+  for(let k=0;k<6;k++){
+   const ex=x+Math.sin(now/180+k*1.7)*38;
+   const ey=G-30-((now/12+k*28)%135);
+   cx.fillStyle=k%2?'#ffd166':'#ff4d2e';
+   cx.beginPath();cx.arc(ex,ey,2.5+(k%2),0,Math.PI*2);cx.fill();
+  }
+  cx.fillStyle=t.active?'rgba(228,87,46,.32)':'rgba(244,180,0,.22)';
+  cx.strokeStyle=t.active?'#e4572e':'#f4b400';cx.lineWidth=2.2;
   cx.setLineDash(t.active?[]:[7,5]);cx.fillRect(hitbox.x,hitbox.y,hitbox.w,hitbox.h);cx.strokeRect(hitbox.x,hitbox.y,hitbox.w,hitbox.h);cx.setLineDash([]);
-  label((t.active?'NOW! ':'JUMP! ')+t.attack.toUpperCase(),x,G-180);
+  label((t.active?'NOW! ':'JUMP! ')+t.attack.toUpperCase(),x,headY-52);
  }
  cx.restore();
 }
@@ -4050,11 +4572,11 @@ function drawPit(t){
  if(t.open){
   // Clean cutaway cutting right through the 2.5D road deck (G-10 down to H)
   cx.fillStyle='#101820';cx.fillRect(t.cx,G-10,t.w,H-G+30);
-  cx.fillStyle='#060a0e';cx.fillRect(t.cx+5,G+6,Math.max(0,t.w-10),H-G);
-  // Broken road lip edges & caution rim
-  cx.fillStyle='#475569';cx.fillRect(t.cx-4,G-10,5,18);cx.fillRect(t.cx+t.w-1,G-10,5,18);
-  cx.fillStyle='#f4b400';cx.fillRect(t.cx-4,G-10,5,4);cx.fillRect(t.cx+t.w-1,G-10,5,4);
-  cx.strokeStyle='#71828c';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(t.cx,G+2);cx.lineTo(t.cx+8,G+16);cx.moveTo(t.cx+t.w,G+2);cx.lineTo(t.cx+t.w-8,G+16);cx.stroke();
+  cx.fillStyle='#04070a';cx.fillRect(t.cx+5,G+6,Math.max(0,t.w-10),H-G);
+  // High-contrast bright caution curbs on both sides so pits stand out on dark & light roads alike!
+  cx.fillStyle='#f4b400';cx.fillRect(t.cx-5,G-10,6,20);cx.fillRect(t.cx+t.w-1,G-10,6,20);
+  cx.fillStyle='#e4572e';cx.fillRect(t.cx-5,G-10,6,5);cx.fillRect(t.cx+t.w-1,G-10,6,5);
+  cx.strokeStyle='#ffd166';cx.lineWidth=2.2;cx.beginPath();cx.moveTo(t.cx,G+2);cx.lineTo(t.cx+8,G+16);cx.moveTo(t.cx+t.w,G+2);cx.lineTo(t.cx+t.w-8,G+16);cx.stroke();
  }else if(t.warning){
   // Hazard stripe strip painted flush across the road deck before opening
   cx.fillStyle='#f4b400';cx.fillRect(t.cx,G-6,t.w,14);
@@ -4081,14 +4603,16 @@ function drawLoop(t){
 }
 function drawVent(t){
  // Bolted recessed steel grate embedded directly into the road surface
+ const dk=isDarkRoad();
+ if(dk){cx.fillStyle='rgba(255,160,60,0.24)';cx.beginPath();cx.ellipse(t.x+t.w/2,G+2,t.w/2+8,6,0,0,Math.PI*2);cx.fill()}
  cx.fillStyle='rgba(0,0,0,0.34)';cx.beginPath();cx.ellipse(t.x+t.w/2,G+4,t.w/2+5,4.2,0,0,Math.PI*2);cx.fill();
  cx.fillStyle='#2a3238';cx.fillRect(t.x-3,G-6,t.w+6,13);
- cx.fillStyle=t.warning||t.active?'#5c2f24':'#53616b';cx.fillRect(t.x,G-8,t.w,10);
- cx.fillStyle='#91a0a8';cx.fillRect(t.x+2,G-9,t.w-4,4);
+ cx.fillStyle=t.warning||t.active?'#7a2e1d':'#5b6975';cx.fillRect(t.x,G-8,t.w,10);
+ cx.fillStyle=dk?'#ffd166':'#cbd5e1';cx.fillRect(t.x+2,G-9,t.w-4,4);
  // Grate slats & bolts
  cx.fillStyle='#1d242a';
  for(let gx=t.x+5;gx<t.x+t.w-4;gx+=7)cx.fillRect(gx,G-5,3,6);
- cx.strokeStyle='#181e23';cx.lineWidth=1.5;cx.strokeRect(t.x-3,G-6,t.w+6,13);
+ cx.strokeStyle=dk?'#ffd166':'#181e23';cx.lineWidth=1.5;cx.strokeRect(t.x-3,G-6,t.w+6,13);
  if(t.active){
   for(let i=0;i<3;i++){
    const x=t.x+5+i*11;
@@ -4800,6 +5324,184 @@ function drawRoadScenery(roadId,scene,isDark){
   for(const car of TRAFFIC)if(car.lane===1)drawVehicle(Object.assign({},car,{color:'#00d4ff',dark:'#0369a1'}),hTop+44,true);
   return;
  }
+ if(roadId==='forest'){
+  const fOff=-((camX*0.4)%W);
+  for(const ox of [fOff,fOff+W]){
+   const colors=['#ea580c','#dc2626','#eab308','#c2410c','#b91c1c'];
+   for(let x=40,i=0;x<W;x+=118,i++){
+    cx.fillStyle=isDark?'#362112':'#5c3a21';cx.fillRect(ox+x-7,G-115,14,115);
+    cx.fillStyle=colors[i%colors.length];
+    cx.beginPath();cx.arc(ox+x,G-124,36,0,Math.PI*2);cx.arc(ox+x-24,G-108,22,0,Math.PI*2);cx.arc(ox+x+24,G-108,22,0,Math.PI*2);cx.fill();
+   }
+  }
+  const st=Date.now()/1000;
+  for(let i=0;i<24;i++){
+   const lx=((i*79+st*(22+(i%4)*8)-camX*0.5)%W+W)%W;
+   const ly=(i*47+st*(24+(i%3)*10))%G;
+   cx.fillStyle=i%3===0?'#f97316':i%3===1?'#ef4444':'#facc15';
+   cx.beginPath();cx.ellipse(lx,ly,4.5,2.2,st+i,0,Math.PI*2);cx.fill();
+  }
+  return;
+ }
+ if(roadId==='canyon'){
+  const cOff=-((camX*0.22)%W);
+  for(const ox of [cOff,cOff+W]){
+   for(const [mx,mw,mh,col] of [[0,220,145,'#c2410c'],[190,250,105,'#9a3412'],[430,210,165,'#b45309'],[620,200,125,'#7c2d12']]){
+    cx.fillStyle=col;cx.fillRect(ox+mx,G-mh,mw,mh);
+    cx.fillStyle='rgba(255,214,153,0.22)';cx.fillRect(ox+mx,G-mh+18,mw,8);cx.fillRect(ox+mx,G-mh+46,mw,6);
+   }
+  }
+  const hTop=G-58;
+  cx.fillStyle='#574d44';cx.fillRect(0,hTop,W,48);
+  cx.fillStyle='#f4c542';
+  for(let dx=-((camX*0.75)%64);dx<W+64;dx+=64)cx.fillRect(dx,hTop+22,30,3);
+  for(const car of TRAFFIC)if(car.lane===0)drawVehicle(car,hTop+20,isDark);
+  for(const car of TRAFFIC)if(car.lane===1)drawVehicle(car,hTop+42,isDark);
+  return;
+ }
+ if(roadId==='sakura'){
+  const sOff=-((camX*0.42)%W);
+  for(const ox of [sOff,sOff+W]){
+   for(const tx of [120,360,670]){
+    cx.fillStyle='#5c3e2e';cx.fillRect(ox+tx-7,G-110,14,110);
+    cx.fillStyle='#f472b6';cx.beginPath();cx.arc(ox+tx,G-122,38,0,Math.PI*2);cx.arc(ox+tx-26,G-108,24,0,Math.PI*2);cx.arc(ox+tx+26,G-108,24,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#fbcfe8';cx.beginPath();cx.arc(ox+tx-8,G-130,22,0,Math.PI*2);cx.fill();
+   }
+   // Red Japanese Torii gate
+   cx.fillStyle='#dc2626';
+   cx.fillRect(ox+480,G-118,11,118);cx.fillRect(ox+556,G-118,11,118);
+   cx.fillRect(ox+462,G-122,124,12);cx.fillRect(ox+470,G-100,108,7);
+  }
+  const st=Date.now()/1000;
+  cx.fillStyle='#fbcfe8';
+  for(let i=0;i<30;i++){
+   const px=((i*67+st*(18+(i%4)*6)-camX*0.5)%W+W)%W;
+   const py=(i*43+st*(20+(i%3)*8))%G;
+   cx.beginPath();cx.ellipse(px,py,3.8,2,st*1.5+i,0,Math.PI*2);cx.fill();
+  }
+  return;
+ }
+ if(roadId==='volcano'){
+  const vOff=-((camX*0.2)%W);
+  for(const ox of [vOff,vOff+W]){
+   cx.fillStyle='#1c1917';
+   cx.beginPath();cx.moveTo(ox+80,G);cx.lineTo(ox+310,72);cx.lineTo(ox+560,G);cx.closePath();cx.fill();
+   cx.beginPath();cx.moveTo(ox+460,G);cx.lineTo(ox+680,104);cx.lineTo(ox+840,G);cx.closePath();cx.fill();
+   // Glowing lava vent at peak
+   cx.fillStyle='#f97316';cx.beginPath();cx.ellipse(ox+310,76,22,6,0,0,Math.PI*2);cx.fill();
+  }
+  // Glowing lava river behind road
+  cx.fillStyle='#dc2626';cx.fillRect(0,G-24,W,16);
+  const lavaOff=-((Date.now()/40+camX*0.5)%90);
+  cx.fillStyle='#facc15';
+  for(let lx=lavaOff;lx<W+90;lx+=90)cx.fillRect(lx,G-18,46,4);
+  const st=Date.now()/1000;
+  for(let i=0;i<26;i++){
+   const ex=((i*63-camX*0.4)%W+W)%W;
+   const ey=G-((i*59+st*(35+(i%4)*14))%G);
+   cx.fillStyle=i%2?'#facc15':'#fb923c';cx.beginPath();cx.arc(ex,ey,2,0,Math.PI*2);cx.fill();
+  }
+  return;
+ }
+ if(roadId==='farm'){
+  const fOff=-((camX*0.3)%W);
+  for(const ox of [fOff,fOff+W]){
+   cx.fillStyle='#eab308';cx.fillRect(ox,G-44,W,44);
+   // Red barn
+   cx.fillStyle='#b91c1c';cx.fillRect(ox+150,G-86,102,60);
+   cx.fillStyle='#7f1d1d';cx.beginPath();cx.moveTo(ox+138,G-84);cx.lineTo(ox+201,G-116);cx.lineTo(ox+264,G-84);cx.closePath();cx.fill();
+   cx.fillStyle='#fff';cx.fillRect(ox+186,G-58,30,32);
+   // Spinning Windmill
+   const wx=ox+570,wy=G-136,ang=Date.now()/950;
+   cx.fillStyle='#f8fafc';cx.fillRect(wx-9,wy,18,120);
+   cx.save();cx.translate(wx,wy+6);cx.rotate(ang);
+   cx.strokeStyle='#1e293b';cx.lineWidth=4;
+   for(let k=0;k<4;k++){cx.rotate(Math.PI/2);cx.beginPath();cx.moveTo(0,0);cx.lineTo(0,-42);cx.stroke();cx.fillStyle='rgba(255,255,255,0.85)';cx.fillRect(2,-40,8,28)}
+   cx.restore();
+  }
+  return;
+ }
+ if(roadId==='suburban'){
+  const sOff=-((camX*0.4)%W);
+  for(const ox of [sOff,sOff+W]){
+   for(const [hx,wall,roof] of [[60,'#fef3c7','#475569'],[270,'#dbeafe','#334155'],[490,'#fce7f3','#64748b'],[680,'#dcfce7','#475569']]){
+    cx.fillStyle=wall;cx.fillRect(ox+hx,G-86,112,68);
+    cx.fillStyle=roof;cx.beginPath();cx.moveTo(ox+hx-10,G-84);cx.lineTo(ox+hx+56,G-122);cx.lineTo(ox+hx+122,G-84);cx.closePath();cx.fill();
+    cx.fillStyle=isDark?'#fde047':'#93c5fd';cx.fillRect(ox+hx+18,G-68,20,18);cx.fillRect(ox+hx+74,G-68,20,18);
+    cx.fillStyle='#78350f';cx.fillRect(ox+hx+46,G-48,20,30);
+   }
+   // White picket fence
+   cx.fillStyle='#f8fafc';
+   for(let fx=0;fx<W;fx+=18)cx.fillRect(ox+fx,G-24,6,16);
+   cx.fillRect(ox,G-20,W,3);
+  }
+  return;
+ }
+ if(roadId==='airport'){
+  const aOff=-((camX*0.26)%W);
+  for(const ox of [aOff,aOff+W]){
+   // Control tower
+   cx.fillStyle='#64748b';cx.fillRect(ox+140,G-168,26,120);
+   cx.fillStyle='#e2e8f0';cx.fillRect(ox+120,G-196,66,30);
+   cx.fillStyle='#38bdf8';cx.fillRect(ox+126,G-189,54,13);
+   // Hangar
+   cx.fillStyle='#475569';cx.beginPath();cx.arc(ox+500,G-58,76,Math.PI,0);cx.fill();
+  }
+  // Soaring Jet Airplane overhead!
+  const px=((Date.now()/10-camX*0.3)%(W+360)+W+360)%(W+360)-160;
+  cx.save();cx.translate(px,108+Math.sin(Date.now()/500)*8);
+  cx.fillStyle='#f8fafc';cx.beginPath();cx.ellipse(0,0,44,10,0,0,Math.PI*2);cx.fill();
+  cx.fillStyle='#0284c7';cx.beginPath();cx.moveTo(-40,-2);cx.lineTo(-54,-22);cx.lineTo(-26,-4);cx.closePath();cx.fill();
+  cx.fillStyle='#cbd5e1';cx.beginPath();cx.moveTo(-6,4);cx.lineTo(14,4);cx.lineTo(-10,20);cx.closePath();cx.fill();
+  cx.restore();
+  // Service road vehicles
+  const hTop=G-58;
+  cx.fillStyle='#334155';cx.fillRect(0,hTop,W,48);
+  cx.fillStyle='#fff';for(let dx=-((camX*0.75)%72);dx<W+72;dx+=72)cx.fillRect(dx,hTop+22,36,3.5);
+  for(const car of TRAFFIC)if(car.lane===0)drawVehicle(car,hTop+20,isDark);
+  for(const car of TRAFFIC)if(car.lane===1)drawVehicle(car,hTop+42,isDark);
+  return;
+ }
+ if(roadId==='harbor'){
+  const hOff=-((camX*0.24)%W);
+  for(const ox of [hOff,hOff+W]){
+   // Shipping cranes
+   cx.strokeStyle='#ea580c';cx.lineWidth=6;
+   cx.beginPath();cx.moveTo(ox+600,G-30);cx.lineTo(ox+600,82);cx.lineTo(ox+430,82);cx.moveTo(ox+600,82);cx.lineTo(ox+670,110);cx.stroke();
+   // Colorful stacked cargo containers
+   for(const [bx,bw,c] of [[100,84,'#dc2626'],[188,84,'#2563eb'],[276,84,'#16a34a'],[144,84,'#eab308']]){
+    cx.fillStyle=c;cx.fillRect(ox+bx,G-68-(bx===144?30:0),bw,34);
+   }
+  }
+  cx.fillStyle='#0c4a6e';cx.fillRect(0,G-30,W,20);
+  return;
+ }
+ if(roadId==='lavender'){
+  const lOff=-((camX*0.26)%W);
+  for(const ox of [lOff,lOff+W]){
+   cx.fillStyle='#a855f7';
+   cx.beginPath();cx.moveTo(ox,G);cx.quadraticCurveTo(ox+210,G-115,ox+430,G-48);cx.quadraticCurveTo(ox+640,G-120,ox+800,G-40);cx.lineTo(ox+800,G);cx.fill();
+   cx.fillStyle='#7e22ce';
+   for(let rx=0;rx<W;rx+=24)cx.fillRect(ox+rx,G-28,12,24);
+   // Stone cottage
+   cx.fillStyle='#f3e8ff';cx.fillRect(ox+310,G-82,56,42);
+   cx.fillStyle='#581c87';cx.beginPath();cx.moveTo(ox+302,G-80);cx.lineTo(ox+338,G-106);cx.lineTo(ox+374,G-80);cx.closePath();cx.fill();
+  }
+  return;
+ }
+ if(roadId==='space'){
+  // Starfield + ringed planet + zooming shuttle
+  cx.fillStyle='#fff';
+  for(let i=0;i<55;i++)cx.fillRect((i*79+19)%W,(i*47+11)%240,1.8,1.8);
+  const px=580-((camX*0.04)%160);
+  cx.fillStyle='#818cf8';cx.beginPath();cx.arc(px,118,52,0,Math.PI*2);cx.fill();
+  cx.strokeStyle='#c084fc';cx.lineWidth=9;cx.beginPath();cx.ellipse(px,118,96,19,-0.25,0,Math.PI*2);cx.stroke();
+  // Zooming space shuttle
+  const sx=((Date.now()/7-camX*0.25)%(W+320)+W+320)%(W+320)-140;
+  cx.fillStyle='#e2e8f0';cx.beginPath();cx.moveTo(sx+32,160);cx.lineTo(sx-22,150);cx.lineTo(sx-22,170);cx.closePath();cx.fill();
+  cx.fillStyle='#38bdf8';cx.fillRect(sx-42,157,20,6);
+  return;
+ }
  // Default: Scenic Country Village Road ('road')
  const fOff=-((camX*0.24)%W);
  for(const ox of [fOff,fOff+W]){
@@ -4861,6 +5563,16 @@ function drawPlatformSurface(q,roadId){
   rain:{back:'#475569',deck:'#253140',deckShade:'#1b2430',front:'#334155',under:'#0f172a',stroke:'#020617'},
   bridge:{back:'#94a3b8',deck:'#334155',deckShade:'#263140',front:'#64748b',under:'#1e293b',stroke:'#0f172a'},
   neon:{back:'#00f5ff',deck:'#1a103b',deckShade:'#120b2b',front:'#ff2e93',under:'#0b061d',stroke:'#00f5ff'},
+  forest:{back:'#ea580c',deck:'#6c4b32',deckShade:'#523824',front:'#c2410c',under:'#362316',stroke:'#24160d'},
+  canyon:{back:'#f97316',deck:'#695040',deckShade:'#4f3c2f',front:'#b45309',under:'#3b2210',stroke:'#26150a'},
+  sakura:{back:'#f472b6',deck:'#64748b',deckShade:'#475569',front:'#fbcfe8',under:'#334155',stroke:'#1e293b'},
+  volcano:{back:'#f97316',deck:'#292524',deckShade:'#1c1917',front:'#dc2626',under:'#0c0a09',stroke:'#f97316'},
+  farm:{back:'#eab308',deck:'#78716c',deckShade:'#57534e',front:'#a16207',under:'#44403c',stroke:'#292524'},
+  suburban:{back:'#cbd5e1',deck:'#475569',deckShade:'#334155',front:'#94a3b8',under:'#1e293b',stroke:'#0f172a'},
+  airport:{back:'#e2e8f0',deck:'#1e293b',deckShade:'#0f172a',front:'#64748b',under:'#020617',stroke:'#38bdf8'},
+  harbor:{back:'#94a3b8',deck:'#334155',deckShade:'#1e293b',front:'#ea580c',under:'#0f172a',stroke:'#020617'},
+  lavender:{back:'#c084fc',deck:'#5b4c73',deckShade:'#443859',front:'#a855f7',under:'#2e1065',stroke:'#1e1b4b'},
+  space:{back:'#38bdf8',deck:'#1e1b4b',deckShade:'#0f172a',front:'#c084fc',under:'#040614',stroke:'#38bdf8'},
   road:{back:'#5fae3d',deck:'#4a5056',deckShade:'#3b4045',front:'#b8a482',under:'#342f29',stroke:'#24201c'}
  };
  const st=roadStyles[roadId]||roadStyles.road;
@@ -4927,7 +5639,7 @@ function drawPlatformSurface(q,roadId){
 function bg(){
  const scene=SCENES.find(item=>item.id===S.background)||SCENES[0];
  const roadId=H0.road||resolveRoad(S.lv||0);
- const isDark=Boolean(scene.night||roadId==='neon'||roadId==='rain'||(H0.night&&['prev','play','dead','celebrate'].includes(S.st)&&P&&P.x>H0.home*0.42)||scene.id==='sunset');
+ const isDark=Boolean(scene.night||['neon','rain','volcano','space','harbor'].includes(roadId)||(H0.night&&['prev','play','dead','celebrate'].includes(S.st)&&P&&P.x>H0.home*0.42)||scene.id==='sunset');
  const sk=cx.createLinearGradient(0,0,0,H);sk.addColorStop(0,scene.top);sk.addColorStop(1,scene.bottom);cx.fillStyle=sk;cx.fillRect(0,0,W,H);
  if(scene.night){
   cx.fillStyle='rgba(255,255,255,.8)';
@@ -5107,19 +5819,21 @@ function draw(){
   if(t.k=='spike')spikes(t.x,G,t.w,14,'#e4572e');
   else if(t.k=='pop'){if(t.up)spikes(t.x,G,t.w,14*t.up,'#e4572e')}
   else if(t.k=='saw'){
-   // Recessed steel slot/track embedded RIGHT INTO the road across saw patrol range
+   // Recessed steel slot/track embedded RIGHT INTO the road with high-contrast rim on dark roads
+   const dk=isDarkRoad();
    cx.save();
-   cx.fillStyle='rgba(0,0,0,0.34)';cx.beginPath();cx.ellipse(t.cx,G+3.5,t.r*0.95,4,0,0,Math.PI*2);cx.fill();
+   if(dk){cx.fillStyle='rgba(255,107,53,0.28)';cx.beginPath();cx.ellipse(t.cx,G+2,t.r+6,6,0,0,Math.PI*2);cx.fill()}
+   cx.fillStyle='rgba(0,0,0,0.38)';cx.beginPath();cx.ellipse(t.cx,G+3.5,t.r*0.95,4,0,0,Math.PI*2);cx.fill();
    cx.fillStyle='#1f262c';cx.fillRect(t.x1-t.r,G-2,t.x2-t.x1+t.r*2,7);
-   cx.fillStyle='#525e68';cx.fillRect(t.x1-t.r+1,G-2,t.x2-t.x1+t.r*2-2,2);
-   cx.strokeStyle='#11161a';cx.lineWidth=1.2;cx.strokeRect(t.x1-t.r,G-2,t.x2-t.x1+t.r*2,7);
+   cx.fillStyle=dk?'#ff9a3c':'#64748b';cx.fillRect(t.x1-t.r+1,G-2,t.x2-t.x1+t.r*2-2,2.2);
+   cx.strokeStyle=dk?'#ffd166':'#11161a';cx.lineWidth=1.4;cx.strokeRect(t.x1-t.r,G-2,t.x2-t.x1+t.r*2,7);
    // Saw blade seated half inside the slot
    cx.translate(t.cx,G-t.r+3);cx.rotate(Date.now()/80);
-   cx.fillStyle='#cfd8de';cx.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8,r=i%2?t.r-5:t.r+3;cx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}cx.fill();
-   cx.strokeStyle='#364047';cx.lineWidth=2;cx.stroke();
-   cx.strokeStyle='#8f9ba3';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,t.r-9,0,7);cx.stroke();
-   cx.fillStyle='#5c6870';cx.beginPath();cx.arc(0,0,6,0,7);cx.fill();
-   cx.strokeStyle='#e4572e';cx.lineWidth=1.6;cx.beginPath();cx.arc(0,0,2.6,0,7);cx.stroke();
+   cx.fillStyle='#e2e8f0';cx.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8,r=i%2?t.r-5:t.r+3;cx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}cx.fill();
+   cx.strokeStyle='#1e293b';cx.lineWidth=2.2;cx.stroke();
+   cx.strokeStyle='#ff3b1f';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,t.r-8,0,7);cx.stroke();
+   cx.fillStyle='#475569';cx.beginPath();cx.arc(0,0,6,0,7);cx.fill();
+   cx.strokeStyle='#ffd166';cx.lineWidth=1.8;cx.beginPath();cx.arc(0,0,2.8,0,7);cx.stroke();
    cx.restore();
   }
   else if(t.k=='goose')drawGoose(t);
@@ -5181,18 +5895,15 @@ function draw(){
    cx.fillStyle='#e4572e';cx.fillRect(180,82,440*S.tm/300,10);
   }
  }
- const activeChapter=chapterForLevel(S.lv),chapterLevel=S.lv-activeChapter.start+1,hudColor=(H0.night&&P.x>H0.home*.55)||roadId==='neon'||roadId==='rain'?'#fff':'#1d2b36';
+ const activeChapter=chapterForLevel(S.lv),chapterLevel=S.lv-activeChapter.start+1,hudColor=(H0.night&&P.x>H0.home*.55)||['neon','rain','volcano','space'].includes(roadId)?'#fff':'#1d2b36';
  cx.fillStyle=hudColor;cx.font='20px '+F;cx.textAlign='center';cx.fillText('CHAPTER '+activeChapter.number+' · '+chapterLevel+'/'+(activeChapter.end-activeChapter.start),W/2,28);
- // Crisp vector gold coin + blue diamond icons in top-right HUD (no emoji dependency!)
+ // Crisp vector gold coin + blue diamond icons in top-right HUD (live collected count only, no /total spoiler!)
  {
-  const cTxt=CO.filter(c=>c.got).length+'/'+CO.length;
-  const dTxt=DM.filter(d=>d.got).length+'/'+DM.length;
-  const tTxt='Tries '+(S.deaths+1);
+  const cTxt=String(CO.filter(c=>c.got).length);
+  const dTxt=String(DM.filter(d=>d.got).length);
   cx.font='16px '+F;cx.textAlign='right';cx.textBaseline='middle';
   let rx=hudRight;
-  cx.fillStyle=hudColor;cx.fillText(tTxt,rx,23);
-  rx-=cx.measureText(tTxt).width+16;
-  cx.fillText(dTxt,rx,23);
+  cx.fillStyle=hudColor;cx.fillText(dTxt,rx,23);
   rx-=cx.measureText(dTxt).width+12;
   // Mini Diamond icon
   cx.save();cx.translate(rx,22);
@@ -5200,7 +5911,7 @@ function draw(){
   cx.beginPath();cx.moveTo(-4,-6);cx.lineTo(4,-6);cx.lineTo(7,-1);cx.lineTo(0,7);cx.lineTo(-7,-1);cx.closePath();cx.fill();cx.stroke();
   cx.fillStyle='#bae6fd';cx.beginPath();cx.moveTo(-4,-6);cx.lineTo(4,-6);cx.lineTo(0,-1);cx.closePath();cx.fill();
   cx.restore();
-  rx-=20;
+  rx-=22;
   cx.fillStyle=hudColor;cx.fillText(cTxt,rx,23);
   rx-=cx.measureText(cTxt).width+12;
   // Mini Gold Coin '$' icon matching in-game coin
@@ -5210,6 +5921,17 @@ function draw(){
   cx.fillStyle='#8a5d00';cx.font='bold 9px '+F;cx.textAlign='center';cx.textBaseline='middle';cx.fillText('$',0,0.5);
   cx.restore();
   cx.textBaseline='alphabetic';
+ }
+ // Brief non-blocking road & distance banner at level start (replaces old blocking preview/skip!)
+ if(S.st==='play'&&playAge<150){
+  const alpha=Math.min(1,(150-playAge)/35);
+  const roadMeta=ROADS.find(r=>r.id===roadId)||ROADS[0];
+  cx.save();cx.globalAlpha=alpha;
+  cx.fillStyle='rgba(19,28,38,0.84)';
+  cx.beginPath();cx.roundRect(W/2-125,52,250,24,12);cx.fill();
+  cx.fillStyle='#ffd166';cx.font='bold 11.5px '+F;cx.textAlign='center';cx.textBaseline='middle';
+  cx.fillText(roadMeta.name.toUpperCase()+'  •  HOME '+H0.screens+'× →',W/2,64);
+  cx.restore();
  }
  if(S.st!=='prev')drawProgressHud(hudColor);
  // Sleek edge directional arrow indicator until HOME enters full screen area
