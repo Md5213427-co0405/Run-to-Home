@@ -3179,7 +3179,7 @@ const CHAPTER_TWO_LAST_LEVELS=CHAPTER_TWO_FINAL_LEVEL_INFO.map((level,levelIndex
 });
 LEVEL_NAMES.push(...CHAPTER_TWO_FINAL_LEVEL_INFO.map(level=>level.name));
 LV.push(...CHAPTER_TWO_LAST_LEVELS);
-// Chapter 3: 60 Timed "Rush Before Dawn" levels (gradually increasing difficulty!)
+// Chapter 3: 80 Timed "Rush Before Dawn" levels (gradually increasing difficulty!)
 const CHAPTER_THREE_INFO=[
  {name:'Morning Sprint',t:[{k:'spike',x:280,w:34},{k:'spike',x:540,w:34}]},
  {name:'Clockwork Meadow',t:[{k:'saw',x1:260,x2:380,r:16,s:1.2},{k:'spike',x:570,w:34}]},
@@ -3240,7 +3240,27 @@ const CHAPTER_THREE_INFO=[
  {name:'Sky Wolf Rampage',t:[{k:'bird',x1:145,x2:660,y:64,s:1.36,period:132,delay:80},{k:'wolf',x:6,s:3.32,delay:95},{k:'pit',x1:185,x2:280,w:52,s:0.6,period:160,on:46,phase:92},{k:'flame',x:410,w:28,h:48,period:156,on:45,phase:86},{k:'monster',x:605}],night:true},
  {name:'Inferno Blade Wave',t:[{k:'blade',x1:150,x2:255,y:295,r:21,s:1.8,spin:.29},{k:'flame',x:335,w:28,h:48,period:154,on:45,phase:86},{k:'crusher',x:455,w:30,h:44,period:156,on:44,phase:80},{k:'blade',x1:575,x2:690,y:295,r:21,s:1.8,spin:.29}],night:true},
  {name:'Starlight Marathon',t:[{k:'ghost',x:2,s:3.34,delay:94},{k:'bird',x1:140,x2:660,y:64,s:1.38,period:130,delay:78},{k:'monster',x:255},{k:'loop',x:445,y:G-28,r:20,spin:.086},{k:'pit',x1:545,x2:640,w:52,s:0.6,period:158,on:46,phase:85},{k:'spike',x:700,w:32}],night:true},
- {name:'Final Dawn Legend',t:[{k:'ghost',x:2,s:3.36,delay:92},{k:'wolf',x:6,s:3.36,delay:106},{k:'bird',x1:140,x2:660,y:62,s:1.4,period:128,delay:76},{k:'flame',x:185,w:28,h:48,period:152,on:45,phase:85},{k:'monster',x:410},{k:'blade',x1:580,x2:695,y:295,r:21,s:1.82,spin:.3}],night:true}
+ {name:'Final Dawn Legend',t:[{k:'ghost',x:2,s:3.36,delay:92},{k:'wolf',x:6,s:3.36,delay:106},{k:'bird',x1:140,x2:660,y:62,s:1.4,period:128,delay:76},{k:'flame',x:185,w:28,h:48,period:152,on:45,phase:85},{k:'monster',x:410},{k:'blade',x1:580,x2:695,y:295,r:21,s:1.82,spin:.3}],night:true},
+ {name:'Comet Ridge Rush',t:[{k:'saw',x1:150,x2:255,r:16,s:1.82},{k:'flame',x:320,w:28,h:48,period:150,on:45,phase:84},{k:'pit',x1:430,x2:525,w:52,s:0.62,period:156,on:46,phase:88},{k:'blade',x1:595,x2:705,y:295,r:21,s:1.84,spin:.3}],night:true},
+ {name:'Crimson Spire Dash',t:[{k:'crusher',x:150,w:30,h:44,period:154,on:44,phase:90},{k:'vent',x:285,w:34,h:48,period:152,on:45,phase:82},{k:'monster',x:465},{k:'pop',x:670,w:34}]},
+ {name:'Twin Phantom Blitz',t:[{k:'ghost',x:2,s:3.38,delay:90},{k:'crusher',x:165,w:30,h:44,period:152,on:44,phase:86},{k:'flame',x:320,w:28,h:48,period:150,on:45,phase:76},{k:'saw',x1:455,x2:565,r:16,s:1.84},{k:'drop',x:685,w:36,h:28}],night:true},
+ {name:'Meteor Track Sprint',t:[{k:'bird',x1:140,x2:665,y:62,s:1.42,period:126,delay:74},{k:'pit',x1:185,x2:280,w:52,s:0.62,period:156,on:46,phase:84},{k:'loop',x:385,y:G-28,r:20,spin:.09},{k:'blade',x1:505,x2:625,y:295,r:21,s:1.85,spin:.31},{k:'spike',x:700,w:32}],night:true},
+ {name:'Iron Storm Corridor',t:[{k:'saw',x1:150,x2:250,r:16,s:1.86},{k:'crusher',x:315,w:30,h:44,period:150,on:44,phase:84},{k:'saw',x1:430,x2:535,r:16,s:1.86},{k:'flame',x:635,w:28,h:48,period:148,on:45,phase:72}],night:true},
+ {name:'Shadow Wolf Chase',t:[{k:'wolf',x:6,s:3.4,delay:90},{k:'goose',x1:160,x2:265,s:1.65},{k:'pit',x1:340,x2:435,w:52,s:0.64,period:154,on:46,phase:82},{k:'monster',x:585}],night:true},
+ {name:'Aurora Blade Trial',t:[{k:'blade',x1:150,x2:255,y:295,r:21,s:1.86,spin:.31},{k:'vent',x:320,w:34,h:48,period:150,on:45,phase:80},{k:'blade',x1:445,x2:555,y:295,r:21,s:1.86,spin:.31},{k:'flame',x:660,w:28,h:48,period:148,on:45,phase:74}],night:true},
+ {name:'Twin Giant Citadel',t:[{k:'ghost',x:2,s:3.4,delay:88},{k:'monster',x:235},{k:'pit',x1:395,x2:485,w:52,s:0.64,period:154,on:46,phase:80},{k:'monster',x:630}],night:true},
+ {name:'Hyper Dawn Gauntlet',t:[{k:'bird',x1:140,x2:670,y:60,s:1.44,period:124,delay:72},{k:'wolf',x:6,s:3.4,delay:96},{k:'flame',x:180,w:28,h:48,period:148,on:45,phase:78},{k:'crusher',x:325,w:30,h:44,period:150,on:44,phase:76},{k:'blade',x1:475,x2:595,y:295,r:21,s:1.88,spin:.32},{k:'spike',x:695,w:32}],night:true},
+ {name:'Infinity Dawn Finale',t:[{k:'ghost',x:2,s:3.42,delay:86},{k:'wolf',x:6,s:3.42,delay:100},{k:'bird',x1:140,x2:670,y:60,s:1.45,period:122,delay:70},{k:'flame',x:175,w:28,h:48,period:146,on:45,phase:76},{k:'monster',x:395},{k:'pit',x1:545,x2:630,w:52,s:0.65,period:152,on:46,phase:78},{k:'drop',x:695,w:36,h:28}],night:true},
+ {name:'Nova Spike Alley',t:[{k:'spike',x:150,w:32},{k:'saw',x1:265,x2:375,r:16,s:1.88},{k:'flame',x:475,w:28,h:48,period:145,on:45,phase:74},{k:'blade',x1:595,x2:705,y:295,r:21,s:1.9,spin:.32}],night:true},
+ {name:'Eclipse Crusher Run',t:[{k:'crusher',x:150,w:30,h:44,period:146,on:44,phase:82},{k:'pit',x1:275,x2:370,w:52,s:0.66,period:150,on:46,phase:80},{k:'crusher',x:485,w:30,h:44,period:146,on:44,phase:40},{k:'saw',x1:605,x2:705,r:16,s:1.9}]},
+ {name:'Twin Vent Tempest',t:[{k:'bird',x1:135,x2:670,y:60,s:1.46,period:120,delay:68},{k:'vent',x:185,w:34,h:48,period:145,on:45,phase:78},{k:'goose',x1:330,x2:445,s:1.68},{k:'vent',x:545,w:34,h:48,period:145,on:45,phase:40},{k:'spike',x:695,w:32}],night:true},
+ {name:'Blood Moon Pitfalls',t:[{k:'ghost',x:2,s:3.44,delay:84},{k:'pit',x1:165,x2:260,w:52,s:0.66,period:148,on:46,phase:80},{k:'flame',x:370,w:28,h:48,period:144,on:45,phase:70},{k:'pit',x1:495,x2:590,w:52,s:0.66,period:148,on:46,phase:44},{k:'drop',x:690,w:36,h:28}],night:true},
+ {name:'Cyber Blade Corridor',t:[{k:'blade',x1:145,x2:250,y:295,r:21,s:1.9,spin:.32},{k:'loop',x:355,y:G-28,r:20,spin:.092},{k:'saw',x1:460,x2:565,r:16,s:1.92},{k:'blade',x1:615,x2:715,y:295,r:21,s:1.92,spin:.33}],night:true},
+ {name:'Titan Flame Trial',t:[{k:'wolf',x:6,s:3.45,delay:88},{k:'flame',x:170,w:28,h:48,period:142,on:45,phase:72},{k:'monster',x:365},{k:'crusher',x:545,w:30,h:44,period:144,on:44,phase:74},{k:'spike',x:695,w:32}],night:true},
+ {name:'Storm Wolf Gauntlet',t:[{k:'bird',x1:135,x2:675,y:58,s:1.48,period:118,delay:66},{k:'wolf',x:6,s:3.46,delay:92},{k:'saw',x1:175,x2:280,r:16,s:1.92},{k:'pit',x1:385,x2:480,w:52,s:0.68,period:146,on:46,phase:76},{k:'blade',x1:590,x2:700,y:295,r:21,s:1.92,spin:.33}],night:true},
+ {name:'Double Giant Clock',t:[{k:'ghost',x:2,s:3.46,delay:82},{k:'monster',x:230},{k:'vent',x:405,w:34,h:48,period:142,on:45,phase:72},{k:'monster',x:620}],night:true},
+ {name:'Zero Second Rush',t:[{k:'ghost',x:2,s:3.48,delay:80},{k:'bird',x1:135,x2:675,y:58,s:1.48,period:118,delay:64},{k:'flame',x:165,w:28,h:48,period:140,on:45,phase:70},{k:'crusher',x:305,w:30,h:44,period:142,on:44,phase:70},{k:'saw',x1:435,x2:545,r:16,s:1.94},{k:'pit',x1:610,x2:695,w:50,s:0.68,period:146,on:46,phase:76}],night:true},
+ {name:'Supreme Dawn Crown',t:[{k:'ghost',x:2,s:3.5,delay:78},{k:'wolf',x:6,s:3.5,delay:92},{k:'bird',x1:130,x2:680,y:56,s:1.5,period:116,delay:62},{k:'flame',x:165,w:28,h:48,period:140,on:45,phase:68},{k:'monster',x:380},{k:'blade',x1:535,x2:645,y:295,r:21,s:1.95,spin:.34},{k:'spike',x:700,w:32}],night:true}
 ];
 const CHAPTER_THREE_LEVELS=CHAPTER_THREE_INFO.map((item,idx)=>({
  p:[g(0,800)],
@@ -3257,7 +3277,7 @@ TIPS.timeout='Time ran out! Keep sprinting forward and jump early to reach Home 
 const CHAPTERS=[
  {number:1,title:'Run Home',start:0,end:100,description:'A cheerful trail of traps, coins, and surprises.'},
  {number:2,title:'Midnight Wilds',start:100,end:200,description:'100 moonlit levels: outsmart the wilds, master the new traps, and survive the final gauntlet.'},
- {number:3,title:'Rush Before Dawn',start:200,end:260,description:'60 timed levels! Beat the countdown clock (with +10s bonus time) to reach Home!'}
+ {number:3,title:'Rush Before Dawn',start:200,end:280,description:'80 timed levels! Bonus time tightens every level — sprint fast to beat the clock!'}
 ];
 function chapterForLevel(levelIndex){return CHAPTERS.find(chapter=>levelIndex>=chapter.start&&levelIndex<chapter.end)||CHAPTERS[CHAPTERS.length-1]}
 function chapterUnlocked(chapter){return chapter.start===0||chapter.number===2||chapter.number===3||S.un>chapter.start}
@@ -3270,7 +3290,7 @@ function levelUnlocked(levelIndex){
 function isChapterComplete(chapter){return S.sr.slice(chapter.start,chapter.end).every(stars=>stars>0)}
 function chapterCompletionMessage(chapterOneComplete,chapterTwoComplete,chapterThreeComplete){
  if(chapterOneComplete&&chapterTwoComplete&&chapterThreeComplete)return'Wait for the new update!';
- if(chapterThreeComplete)return'All 60 Chapter 3 timed levels complete! Amazing speed!';
+ if(chapterThreeComplete)return'All 80 Chapter 3 timed levels complete! Amazing speed!';
  if(chapterOneComplete&&chapterTwoComplete)return'Chapters 1 & 2 cleared! Take on Chapter 3 Rush Before Dawn!';
  if(chapterOneComplete)return'Now you are ready to complete Chapter 2!';
  if(chapterTwoComplete)return'All 100 Chapter 2 levels complete! Now you are ready for Chapter 1!';
@@ -3374,7 +3394,7 @@ const HOME_COLORS=[
 ];
 const LT=['Oops! Try again','Ouch! That hurt','So close!','Not this time!','Whoops! Watch your step','Almost had it!'],WT={1:['Level cleared!','You made it!'],2:['Great job!','Well played!'],3:['Perfect run!','Flawless!']};
 const pick=a=>a[Math.random()*a.length|0];
-let P,S={st:'menu',lv:0,tm:0,deaths:0,revives:0,invuln:0,timeLeft:0,timeLimit:0,speedTimer:0,magnetTimer:0,timerFails:{},lastDeathX:40,best:Array(LV.length).fill(0),sr:Array(LV.length).fill(0),un:1,u2:1,u3:1,c2:false,d2:0,sh:0,wallet:0,diamonds:0,unlockedHeroes:['aarav'],unlockedRoads:['road'],character:'aarav',background:'sunset',road:'road',theme:'system',homeColor:'default',lastLv:null,lastWon:false},T=[],PL=[],CO=[],DM=[],PU=[],H0={},PT=[],FW=[],GB=[],TRAFFIC=[],worldW=W,camX=0,playAge=0,coinStreak=0,coinStreakTimer=0,keys={l:0,r:0,j:0},mute=false,K=1,hudRight=W-14,autoPauseTimer=0,pointerAway=false,mobileFullscreenOwned=false;
+let P,S={st:'menu',lv:0,tm:0,deaths:0,revives:0,invuln:0,timeLeft:0,timeLimit:0,speedTimer:0,magnetTimer:0,rocketTimer:0,timerFails:{},levelFails:{},lastDeathX:40,best:Array(LV.length).fill(0),sr:Array(LV.length).fill(0),un:1,u2:1,u3:1,c2:false,d2:0,sh:0,wallet:0,diamonds:0,unlockedHeroes:['aarav'],unlockedRoads:['road'],character:'aarav',background:'sunset',road:'road',theme:'system',homeColor:'default',lastLv:null,lastWon:false},T=[],PL=[],CO=[],DM=[],PU=[],H0={},PT=[],FW=[],GB=[],TRAFFIC=[],worldW=W,camX=0,playAge=0,coinStreak=0,coinStreakTimer=0,keys={l:0,r:0,j:0},mute=false,K=1,hudRight=W-14,autoPauseTimer=0,pointerAway=false,mobileFullscreenOwned=false;
 const keyboardKeys={l:0,r:0,j:0},touchPointers=new Map();
 function syncKeys(){for(const k of ['l','r','j'])keys[k]=Boolean(keyboardKeys[k]||Array.from(touchPointers.values()).includes(k));
  if(typeof padEl!=='undefined')padEl.querySelectorAll('button[data-k]').forEach(b=>b.classList.toggle('down',Boolean(keys[b.dataset.k])))}
@@ -3397,7 +3417,7 @@ function canvasKey(e){
 function setTouchInput(id,k){touchPointers.set(id,k);syncKeys()}
 function releaseTouchInput(id){touchPointers.delete(id);syncKeys()}
 function resetInputs(){keyboardKeys.l=keyboardKeys.r=keyboardKeys.j=0;touchPointers.clear();syncKeys()}
-function applySave(raw){try{const d=JSON.parse(raw||'null');if(d){S.best=d.b||S.best;S.un=d.u||1;S.u2=d.u2||1;S.u3=d.u3||1;S.c2=!!d.c2;S.d2=d.d2===-1||d.d2===1?d.d2:0;S.sr=d.s||S.sr;S.character=d.c||S.character;S.background=d.bg||S.background;S.road=d.rd||'road';S.theme=d.th||S.theme;S.homeColor=d.hc||S.homeColor;mute=!!d.m;S.best=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.best[i])?S.best[i]:0);S.sr=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.sr[i])?S.sr[i]:0);S.wallet=Number.isFinite(d.wl)?Math.max(0,Math.floor(d.wl)):S.best.reduce((a,b)=>a+b,0);S.diamonds=Number.isFinite(d.dm)?Math.max(0,Math.floor(d.dm)):S.sr.reduce((a,b)=>a+b,0);S.unlockedHeroes=Array.isArray(d.uh)?Array.from(new Set(['aarav',...d.uh.filter(id=>HEROES.some(h=>h.id===id))])):['aarav'];S.unlockedRoads=Array.isArray(d.ur)?Array.from(new Set(['road',...d.ur.filter(id=>ROADS.some(r=>r.id===id))])):['road'];S.lastLv=Number.isFinite(d.ll)?Math.max(0,Math.min(LV.length-1,Math.floor(d.ll))):null;S.lastWon=!!d.lw;S.timerFails=d.tf&&typeof d.tf==='object'?d.tf:{}}}catch(e){}}
+function applySave(raw){try{const d=JSON.parse(raw||'null');if(d){S.best=d.b||S.best;S.un=d.u||1;S.u2=d.u2||1;S.u3=d.u3||1;S.c2=!!d.c2;S.d2=d.d2===-1||d.d2===1?d.d2:0;S.sr=d.s||S.sr;S.character=d.c||S.character;S.background=d.bg||S.background;S.road=d.rd||'road';S.theme=d.th||S.theme;S.homeColor=d.hc||S.homeColor;mute=!!d.m;S.best=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.best[i])?S.best[i]:0);S.sr=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.sr[i])?S.sr[i]:0);S.wallet=Number.isFinite(d.wl)?Math.max(0,Math.floor(d.wl)):S.best.reduce((a,b)=>a+b,0);S.diamonds=Number.isFinite(d.dm)?Math.max(0,Math.floor(d.dm)):S.sr.reduce((a,b)=>a+b,0);S.unlockedHeroes=Array.isArray(d.uh)?Array.from(new Set(['aarav',...d.uh.filter(id=>HEROES.some(h=>h.id===id))])):['aarav'];S.unlockedRoads=Array.isArray(d.ur)?Array.from(new Set(['road',...d.ur.filter(id=>ROADS.some(r=>r.id===id))])):['road'];S.lastLv=Number.isFinite(d.ll)?Math.max(0,Math.min(LV.length-1,Math.floor(d.ll))):null;S.lastWon=!!d.lw;S.timerFails=d.tf&&typeof d.tf==='object'?d.tf:{};S.levelFails=d.lf&&typeof d.lf==='object'?d.lf:{}}}catch(e){}}
 try{applySave(localStorage.getItem('gc1'))}catch(e){}
 S.best=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.best[i])?S.best[i]:0);
 S.sr=Array.from({length:LV.length},(_,i)=>Number.isFinite(S.sr[i])?S.sr[i]:0);
@@ -3439,7 +3459,7 @@ function applyHomeColor(){
  ov.style.setProperty('--home-ink',luminance<.42?'#f5f7fa':'#1d2b36');
 }
 applyTheme();
-const save=()=>{const str=JSON.stringify({b:S.best,u:S.un,u2:S.u2,u3:S.u3,c2:S.c2,d2:S.d2,s:S.sr,m:mute,c:S.character,bg:S.background,rd:S.road,th:S.theme,hc:S.homeColor,wl:S.wallet,dm:S.diamonds,uh:S.unlockedHeroes,ur:S.unlockedRoads,ll:S.lastLv,lw:S.lastWon,tf:S.timerFails});try{localStorage.setItem('gc1',str)}catch(e){}CG.saveData(str)};
+const save=()=>{const str=JSON.stringify({b:S.best,u:S.un,u2:S.u2,u3:S.u3,c2:S.c2,d2:S.d2,s:S.sr,m:mute,c:S.character,bg:S.background,rd:S.road,th:S.theme,hc:S.homeColor,wl:S.wallet,dm:S.diamonds,uh:S.unlockedHeroes,ur:S.unlockedRoads,ll:S.lastLv,lw:S.lastWon,tf:S.timerFails,lf:S.levelFails});try{localStorage.setItem('gc1',str)}catch(e){}CG.saveData(str)};
 function getContinueIndex(){
  if(S.lastLv!==null&&Number.isFinite(S.lastLv)){
   return S.lastWon?Math.min(LV.length-1,S.lastLv+1):Math.max(0,Math.min(LV.length-1,S.lastLv));
@@ -3526,9 +3546,9 @@ function buildWorldTraps(d,screens,homeX,i,difficultyScale){
  // Gradual, fair trap budget per chapter!
  // Ch1: L1=2, L2=3, ..., L50=10, L100=17
  // Ch2: L1=5, ..., L50=14, L100=22
- // Ch3 (Timed): L1-L3=2..3 easy, smoothly scaling up to L60=24 traps
+ // Ch3 (Timed): L1-L3=2..3 easy, smoothly scaling up to L80=26 traps
  const maxGroundTraps=isCh3
-  ?Math.min(24,Math.max(2,localLv<3?2+localLv:Math.round(4+localLv*0.35)))
+  ?Math.min(26,Math.max(2,localLv<3?2+localLv:Math.round(4+localLv*0.29)))
   :isCh2
    ?Math.min(22,Math.max(5,Math.round(5+localLv*0.17)))
    :Math.min(17,Math.max(2,2+Math.floor(localLv*0.15)+(localLv>=1?1:0)));
@@ -3574,7 +3594,7 @@ function buildWorldTraps(d,screens,homeX,i,difficultyScale){
     t.k=='loop'?{angle:0}:{},
     t.k=='bird'?{cx:t.x1,d:1,timer:Math.max(115,t.delay||115),bombs:[]}:{},
     t.k=='wolf'?{cx:t.x,timer:Math.max(115,t.delay||115),warning:false,lungeLeft:0,pounced:false}:{},
-    t.k=='ghost'?{cx:t.x,timer:Math.max(120,t.delay||120),warning:false,active:false,attackLeft:0}:{}
+    t.k=='ghost'?{cx:t.x,timer:Math.max(120,t.delay||120),warning:false,active:false,attackLeft:0,life:900,attacks:0,retreating:false,gone:false,fade:1}:{}
    );
    if(t.k=='flame'||t.k=='crusher'){
     trap.phase=((t.phase||0)+seg*41)%(t.period||165);
@@ -3767,9 +3787,9 @@ function generatePowerUps(platforms,traps,coins,diamonds,homeX,screens,lvIdx){
   const fp=trapFootprint(t);
   return bx>=fp.l-24&&bx<=fp.r+24;
  });
- // 1. Sparkling 2x Speed Booster: appears whenever the player has lost this level 10+ times due to timer!
- const fails=(S.timerFails&&Number(S.timerFails[lvIdx]))||0;
- if(fails>=10){
+ // 1. Sparkling 2x Speed Booster: appears right on the ground whenever the player loses ANY level 5+ times in a row!
+ const fails=(S.levelFails&&Number(S.levelFails[lvIdx]))||0;
+ if(fails>=5){
   const targets=screens>=6?[165,Math.round(homeX*0.46)]:[165];
   for(const tx of targets){
    let bx=tx;
@@ -3777,7 +3797,52 @@ function generatePowerUps(platforms,traps,coins,diamonds,homeX,screens,lvIdx){
     const cand=Math.max(105,Math.min(homeX-220,tx+step*32));
     if(!nearTrap(cand)&&findCoinSurface(platforms,cand)){bx=cand;break}
    }
-   list.push({k:'speed',x:bx,y:safeY(bx,false),got:0});
+   const surf=findCoinSurface(platforms,bx);
+   const groundY=Math.round(Math.max(78,Math.min(G-22,(surf?surf.y:G)-22)));
+   list.push({k:'speed',x:bx,y:groundY,got:0});
+  }
+ }
+ // 1b. Subway Surfers-style Flying Rocket / Jetpack: spawns on ANY level (ALL chapters!) after 15+ failed attempts!
+ // Drops the player safely BEFORE the final 1–2 traps so they always finish & win the level themselves!
+ S.rocketDropX=0;
+ if(fails>=15){
+  const groundFps=traps
+   .filter(t=>t.k!=='bird'&&t.k!=='wolf'&&t.k!=='ghost')
+   .map(t=>trapFootprint(t))
+   .filter(fp=>fp.r<homeX-40)
+   .sort((a,b)=>a.l-b.l);
+  let dropX=homeX-240;
+  if(groundFps.length>=2)dropX=Math.min(dropX,groundFps[groundFps.length-2].l-90);
+  else if(groundFps.length===1)dropX=Math.min(dropX,groundFps[0].l-90);
+  dropX=Math.max(220,Math.round(dropX));
+  S.rocketDropX=dropX;
+
+  let bx=115;
+  for(let step=0;step<14;step++){
+   const cand=Math.max(92,Math.min(Math.max(130,dropX-120),115+step*26));
+   if(!nearTrap(cand)&&findCoinSurface(platforms,cand)&&!list.some(p=>Math.abs(p.x-cand)<46)){bx=cand;break}
+  }
+  const surf=findCoinSurface(platforms,bx);
+  const groundY=Math.round(Math.max(78,Math.min(G-24,(surf?surf.y:G)-24)));
+  list.push({k:'rocket',x:bx,y:groundY,got:0});
+
+  // Sky flying path ribbons of Coins, Diamonds, Magnet, AND Speed Booster ending cleanly before the final 1–2 traps!
+  const skyStart=Math.max(bx+70,190);
+  const skyEnd=dropX-20;
+  if(skyEnd>=skyStart){
+   const stepX=52;
+   let kIdx=0;
+   for(let sx=skyStart;sx<=skyEnd;sx+=stepX,kIdx++){
+    const sy=Math.round(132+Math.sin(kIdx*0.55)*22);
+    coins.push({x:sx,y:sy,got:0});
+    if(kIdx>0&&kIdx%7===3)diamonds.push({x:sx,y:sy-22,got:0});
+   }
+   if(skyEnd-skyStart>=120){
+    const skyMagX=Math.round(skyStart+(skyEnd-skyStart)*0.28);
+    const skySpdX=Math.round(skyStart+(skyEnd-skyStart)*0.62);
+    list.push({k:'magnet',x:skyMagX,y:126,got:0});
+    list.push({k:'speed',x:skySpdX,y:126,got:0});
+   }
   }
  }
  // 2. Coin & Diamond Magnet: occasionally appears on levels (~55% chance) so coins/diamonds zip right to the runner!
@@ -3841,7 +3906,7 @@ function start(i,pv){
  camX=0;
  playAge=0;
  coinStreak=0;coinStreakTimer=0;
- S.lv=i;S.c2=i>=CHAPTERS[1].start;S.lastLv=i;S.lastWon=false;S.revives=0;S.invuln=0;S.speedTimer=0;S.magnetTimer=0;save();S.st='play';S.tm=0;PT=[];FW=[];GB=[];S.sh=0;S.door=0;S.returnRun=false;S.returnHomeReached=false;S.returnHomeReveal=0;S.donkey=null;S.pitFall=false;resetInputs();fsB.hidden=false;if(!CG.sdk){document.body.classList.add('mobile-game');requestMobilePlayMode()}
+ S.lv=i;S.c2=i>=CHAPTERS[1].start;S.lastLv=i;S.lastWon=false;S.revives=0;S.invuln=0;S.speedTimer=0;S.magnetTimer=0;S.rocketTimer=0;save();S.st='play';S.tm=0;PT=[];FW=[];GB=[];S.sh=0;S.door=0;S.returnRun=false;S.returnHomeReached=false;S.returnHomeReveal=0;S.donkey=null;S.pitFall=false;resetInputs();fsB.hidden=false;if(!CG.sdk){document.body.classList.add('mobile-game');requestMobilePlayMode()}
  P={x:40,y:G-26,w:16,h:26,vx:0,vy:0,on:true,f:1,ph:0,jp:0,jb:0,coy:0};
  PL=buildWorldPlatforms(d,screens);
  T=buildWorldTraps(d,screens,homeX,i,difficultyScale);
@@ -3849,7 +3914,7 @@ function start(i,pv){
  DM=generateDiamonds(PL,T,CO,homeX,screens);
  PU=generatePowerUps(PL,T,CO,DM,homeX,screens,i);
  TRAFFIC=['highway','desert','bridge','neon','canyon','airport'].includes(road)?initTraffic():[];
- const timeLimit=d.timed?computeLevelTimeLimit(homeX,T):0;
+ const timeLimit=d.timed?computeLevelTimeLimit(homeX,T,i,screens):0;
  S.timeLimit=timeLimit;S.timeLeft=timeLimit;
  H0=Object.assign({},d,{home:homeX,baseHome:d.home||765,worldW,screens,road,timeLimit});
  ov.classList.remove('on');
@@ -3876,7 +3941,7 @@ function monsterHitbox(t){
  const x=t.dir>0?t.x+24:t.x-reach-24;
  return{x,y:t.attack=='kick'?G-40:G-54,w:reach,h:t.attack=='kick'?40:38};
 }
-function computeLevelTimeLimit(homeX,traps){
+function computeLevelTimeLimit(homeX,traps,lvIdx=200,screens=2){
  const walkSpeed=3.3*60; // 198 px/sec
  const straightRunSec=Math.max(4,(homeX-40)/walkSpeed);
  let trapAllowance=0;
@@ -3885,8 +3950,13 @@ function computeLevelTimeLimit(homeX,traps){
   else if(t.k==='wolf'||t.k==='ghost'||t.k==='bird')trapAllowance+=1.0;
   else trapAllowance+=1.6;
  }
- // Exact +10 seconds extra margin as requested so every Ch3 level is fair & winnable
- return Math.ceil(straightRunSec+trapAllowance+10);
+ // Chapter 3 timer tightens as levels advance: +10s extra at L1 smoothly tapering to 0s by L41+
+ const localLv=Math.max(0,(Number.isFinite(lvIdx)?lvIdx:CHAPTERS[2].start)-CHAPTERS[2].start);
+ const extraBonus=Math.max(0,10-localLv*0.25);
+ // On larger levels, shave 1–2s to encourage fast, confident sprinting
+ const sizeCut=screens>=6?2:screens>=4?1:0;
+ const computed=Math.ceil(straightRunSec+trapAllowance+extraBonus-sizeCut);
+ return Math.max(Math.ceil(straightRunSec+1.5),computed);
 }
 function reviveCost(){return (S.revives+1)*5}
 function reviveAtCheckpoint(){
@@ -3902,7 +3972,7 @@ function reviveAtCheckpoint(){
  if(H0.timed&&S.timeLeft<=1)S.timeLeft=15;
  for(const t of T){
   if(t.k==='drop'&&Math.abs(t.x-spawnX)<90){t.s=0;t.y=40;t.vy=0}
-  if(t.k==='wolf'||t.k==='ghost'){t.cx=Math.max(0,spawnX-150);t.active=false;t.warning=false;t.timer=110}
+  if(t.k==='wolf'||t.k==='ghost'){t.cx=Math.max(0,spawnX-150);t.active=false;t.warning=false;t.timer=110;if(t.k==='ghost'){t.life=900;t.attacks=0;t.retreating=false;t.gone=false;t.fade=1}}
  }
  if(S.returnRun&&S.donkey)S.donkey.x=Math.min(worldW-40,spawnX+110);
  updateCamera(true);
@@ -3913,14 +3983,17 @@ function reviveAtCheckpoint(){
 }
 function die(why){
  if(S.st!='play')return;
+ if(S.rocketTimer>0&&why!=='timeout')return;
  if(S.invuln>0&&why!=='fall'&&why!=='pit'&&why!=='timeout')return;
  S.lastDeathX=P.x;
- S.speedTimer=0;S.magnetTimer=0;
+ S.speedTimer=0;S.magnetTimer=0;S.rocketTimer=0;
+ if(!S.levelFails||typeof S.levelFails!=='object')S.levelFails={};
+ S.levelFails[S.lv]=(Number(S.levelFails[S.lv])||0)+1;
  if(why==='timeout'){
   if(!S.timerFails||typeof S.timerFails!=='object')S.timerFails={};
   S.timerFails[S.lv]=(Number(S.timerFails[S.lv])||0)+1;
-  save();
  }
+ save();
  S.st='dead';S.tm=why=='fall'?40:why==='timeout'?45:75;S.deaths++;S.why=why;S.sh=12;SFX.die();mkGibs();
 }
 function circHit(c,r){const nx=Math.max(r.x,Math.min(c.x,r.x+r.w)),ny=Math.max(r.y,Math.min(c.y,r.y+r.h));return (c.x-nx)**2+(c.y-ny)**2<c.r*c.r}
@@ -3952,6 +4025,10 @@ function update(){
  if(S.invuln>0)S.invuln--;
  if(S.speedTimer>0)S.speedTimer--;
  if(S.magnetTimer>0)S.magnetTimer--;
+ if(S.rocketTimer>0){
+  S.rocketTimer--;
+  if(S.rocketTimer===0){S.invuln=Math.max(S.invuln,90);popTxt(P.x+8,P.y-16,'SOFT LANDING!')}
+ }
  if(H0.timed&&S.timeLeft>0){
   S.timeLeft=Math.max(0,S.timeLeft-1/60);
   if(S.timeLeft<=0)return die('timeout');
@@ -3961,23 +4038,47 @@ function update(){
   t.cx+=t.s*t.d;if(t.cx>t.x2){t.cx=t.x2;t.d=-1}if(t.cx<t.x1){t.cx=t.x1;t.d=1}
   t.phase=(t.phase+1)%t.period;t.open=t.phase<t.on;t.warning=!t.open&&t.phase>=t.period-28;
  }
+ const flying=S.rocketTimer>0;
  const speedMult=S.speedTimer>0?2:1;
- const was=P.on,ax=keys.r-keys.l;P.vx=S.pitFall?0:ax*3.3*speedMult;if(ax)P.f=ax;if(ax&&was)P.ph+=.28*(speedMult>1?1.55:1);
- if(keys.j&&!P.jp&&!S.pitFall)P.jb=6;P.jp=keys.j;if(P.jb>0)P.jb--;
- if(was)P.coy=6;else if(P.coy>0)P.coy--;
- if(P.jb>0&&P.coy>0){P.vy=-10.2;P.on=false;P.jb=0;P.coy=0;SFX.jump();burst(P.x+8,P.y+P.h,5,'#c9b99a',1.5)}
- P.vy=Math.min(P.vy+.6,14);const pvy=P.vy;
- const nextX=P.x+P.vx,overPit=T.some(t=>t.k=='pit'&&t.open&&nextX<t.cx+t.w&&nextX+P.w>t.cx);
- if(!S.pitFall&&pvy>=0&&P.y+P.h+pvy>=G&&overPit)S.pitFall=true;
- const sol=PL.filter(q=>!q.fall&&!(S.pitFall&&q.y===G));
- P.x+=P.vx;for(const q of sol)if(hit(P,q)){if(P.vx>0)P.x=q.x-P.w;else if(P.vx<0)P.x=q.x+q.w}
- P.x=Math.max(0,Math.min(worldW-P.w,P.x));
- P.y+=P.vy;P.on=false;
- for(const q of sol)if(hit(P,q)){if(P.vy>0){P.y=q.y-P.h;P.vy=0;P.on=true;if(q.cr&&!q.tm)q.tm=30}else{P.y=q.y+q.h;P.vy=0}}
- if(P.on&&S.pitFall&&P.y+P.h<G-1)S.pitFall=false;
- if(P.on&&!was&&pvy>4)burst(P.x+8,P.y+P.h,6,'#c9b99a',1.5);
+ const was=P.on,ax=keys.r-keys.l;
+ if(flying){
+  // Subway Surfers-style flying rocket cruise along sky lane!
+  const flyVx=ax<0?-2.2:Math.max(4.6,ax*3.3*speedMult)*(speedMult>1?1.35:1);
+  P.vx=flyVx;
+  P.x=Math.max(0,Math.min(worldW-P.w,P.x+P.vx));
+  const targetY=keys.j?102:132;
+  P.y+=(targetY-P.y)*0.14;
+  P.y=Math.max(92,Math.min(168,P.y));
+  P.vy=0;P.on=false;P.f=1;S.pitFall=false;
+  P.ph+=0.1;
+  // Blazing twin jetpack exhaust & smoke trail
+  PT.push({x:P.x-4,y:P.y+18+Math.random()*5,vx:-2.6-Math.random()*2.2,vy:1.2+Math.random()*1.4,l:14+Math.random()*8,c:Math.random()<0.45?'#fef08a':Math.random()<0.7?'#f97316':'#ef4444'});
+  if(playAge%2===0)PT.push({x:P.x-8,y:P.y+22+Math.random()*6,vx:-1.4-Math.random()*1.2,vy:0.4+Math.random()*0.9,l:24+Math.random()*10,c:'rgba(226,232,240,0.68)'});
+  // Drop the player safely BEFORE the final 1–2 traps (never carry straight to Home!)
+  if(S.rocketDropX>0&&P.x>=S.rocketDropX){
+   P.x=S.rocketDropX;
+   S.rocketTimer=0;
+   S.invuln=Math.max(S.invuln,75);
+   popTxt(P.x+8,P.y-16,'FINISH THE RUN!');
+  }
+ }else{
+  P.vx=S.pitFall?0:ax*3.3*speedMult;if(ax)P.f=ax;if(ax&&was)P.ph+=.28*(speedMult>1?1.55:1);
+  if(keys.j&&!P.jp&&!S.pitFall)P.jb=6;P.jp=keys.j;if(P.jb>0)P.jb--;
+  if(was)P.coy=6;else if(P.coy>0)P.coy--;
+  if(P.jb>0&&P.coy>0){P.vy=-10.2;P.on=false;P.jb=0;P.coy=0;SFX.jump();burst(P.x+8,P.y+P.h,5,'#c9b99a',1.5)}
+  P.vy=Math.min(P.vy+.6,14);const pvy=P.vy;
+  const nextX=P.x+P.vx,overPit=T.some(t=>t.k=='pit'&&t.open&&nextX<t.cx+t.w&&nextX+P.w>t.cx);
+  if(!S.pitFall&&pvy>=0&&P.y+P.h+pvy>=G&&overPit)S.pitFall=true;
+  const sol=PL.filter(q=>!q.fall&&!(S.pitFall&&q.y===G));
+  P.x+=P.vx;for(const q of sol)if(hit(P,q)){if(P.vx>0)P.x=q.x-P.w;else if(P.vx<0)P.x=q.x+q.w}
+  P.x=Math.max(0,Math.min(worldW-P.w,P.x));
+  P.y+=P.vy;P.on=false;
+  for(const q of sol)if(hit(P,q)){if(P.vy>0){P.y=q.y-P.h;P.vy=0;P.on=true;if(q.cr&&!q.tm)q.tm=30}else{P.y=q.y+q.h;P.vy=0}}
+  if(P.on&&S.pitFall&&P.y+P.h<G-1)S.pitFall=false;
+  if(P.on&&!was&&pvy>4)burst(P.x+8,P.y+P.h,6,'#c9b99a',1.5);
+ }
  for(const q of PL){if(q.tm&&!q.fall&&--q.tm<=0)q.fall=1;if(q.fall){q.vy+=.6;q.y+=q.vy}}
- if(P.y>H+30)return die(S.pitFall?'pit':'fall');
+ if(!flying&&P.y>H+30)return die(S.pitFall?'pit':'fall');
  for(const t of T){
   if(t.k=='saw'){t.cx+=t.s*t.d;if(t.cx>t.x2)t.d=-1;if(t.cx<t.x1)t.d=1;if(circHit({x:t.cx,y:G-t.r,r:t.r-3},P))return die('saw')}
   else if(t.k=='goose'){t.cx+=t.s*t.d;if(t.cx>t.x2){t.cx=t.x2;t.d=-1}if(t.cx<t.x1){t.cx=t.x1;t.d=1}if(hit(P,{x:t.cx-14,y:G-24,w:28,h:24}))return die('goose')}
@@ -4038,10 +4139,27 @@ function update(){
    }
   }
   else if(t.k=='ghost'){
+   if(t.gone)continue;
+   if(t.retreating){
+    t.cx-=4.8;
+    t.fade=Math.max(0,(t.fade??1)-0.025);
+    if(t.fade<=0||t.cx<camX-90)t.gone=true;
+    continue;
+   }
+   if(typeof t.life!=='number')t.life=900;
+   if(--t.life<=0){
+    t.retreating=true;t.active=false;t.warning=false;
+    continue;
+   }
    if(t.active){
     t.cx+=5.8;
     if(hit(P,{x:t.cx-18,y:G-38,w:36,h:36}))return die('ghost');
-    if(--t.attackLeft<=0){t.active=false;t.timer=150}
+    if(--t.attackLeft<=0){
+     t.active=false;
+     t.attacks=(t.attacks||0)+1;
+     if(t.attacks>=3){t.retreating=true;t.warning=false}
+     else t.timer=150;
+    }
    }else{
     t.cx=Math.min(P.x-46,t.cx+t.s);
     t.warning=t.timer<=32;
@@ -4084,6 +4202,13 @@ function update(){
    burst(pu.x,pu.y,16,'#ef4444',3.6);
    burst(pu.x,pu.y,10,'#38bdf8',3.0);
    popTxt(pu.x,pu.y-16,'MAGNET!');
+  }else if(pu.k==='rocket'){
+   S.rocketTimer=600;
+   S.invuln=Math.max(S.invuln,60);
+   SFX.win();
+   burst(pu.x,pu.y,22,'#f97316',4.8);
+   burst(pu.x,pu.y,14,'#fef08a',3.6);
+   popTxt(pu.x,pu.y-18,'ROCKET FLY!');
   }
  }
  // Active Magnet pulls nearby coins & diamonds straight into the runner!
@@ -4116,7 +4241,7 @@ function update(){
   S.returnHomeReached=true;S.returnHomeReveal=24;popTxt(RETURN_HOME_X,G-76,'HOME RESTORED! KEEP RUNNING LEFT!');return;
  }
  if(S.returnRun&&S.returnHomeReached&&S.returnHomeReveal<=0&&P.x<=24&&P.y+P.h>G-50&&P.y<G)return beginWin();
- if(!H0.chase&&Math.abs(P.x+8-H0.home)<18&&P.y+P.h>G-50&&P.y<G)beginWin();
+ if(!H0.chase&&!flying&&Math.abs(P.x+8-H0.home)<18&&P.y+P.h>G-50&&P.y<G)beginWin();
 }
 function go(){S.st='play'}
 function launchFirework(x,y){
@@ -4156,8 +4281,9 @@ function win(){
  const isNewBest=n>prevBest&&prevBest>0;
  S.best[S.lv]=Math.max(S.best[S.lv],n);S.sr[S.lv]=Math.max(S.sr[S.lv],sn);
  S.lastLv=S.lv;S.lastWon=true;
- S.speedTimer=0;S.magnetTimer=0;
+ S.speedTimer=0;S.magnetTimer=0;S.rocketTimer=0;
  if(S.timerFails&&S.timerFails[S.lv])delete S.timerFails[S.lv];
+ if(S.levelFails&&S.levelFails[S.lv])delete S.levelFails[S.lv];
  S.wallet+=totalCoinsEarned;
  S.diamonds+=dmEarned;
  if(S.lv<CHAPTERS[0].end)S.un=Math.max(S.un,Math.min(CHAPTERS[0].end,S.lv+2));
@@ -4687,7 +4813,7 @@ function chapterScreen(chapterIndex=0){
   const localLevel=offset+1;
   return `<button data-a="lv" data-i="${i}" ${unlocked?'':'disabled'} aria-label="Chapter ${chapter.number}, level ${localLevel}: ${LEVEL_NAMES[i]}, ${unlocked?'unlocked':'locked'}"><span class="level-number">${String(localLevel).padStart(2,'0')}</span><span class="level-name">${LEVEL_NAMES[i]}</span><span class="level-stars">${progress}</span></button>`;
  }).join('');
- show(`<header class="chapter-header"><div><p class="home-eyebrow">CHAPTER ${chapter.number} · ADVENTURE MAP</p><h2>${chapter.title}</h2><p>${chapter.description}</p></div></header><div class="chapter-map-sticky"><div class="chapter-switcher">${tabs}<button class="chapter-close" data-a="home" aria-label="Back to home">×</button></div></div><p class="chapter-stats">${completed} of ${levelCount} levels completed · ${total()} coins collected${chapter.number===3?' · Level 1 is open; beat the clock (+10s extra!) to unlock the next.':chapter.number===2?' · Level 1 is open; complete levels to unlock the next.':unlocked?'':' · Clear Chapter 1 to unlock these levels.'}</p><div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div><div id="grid" class="chapter-grid">${levels}</div>${completionNotice(completionMessage)}`, 'chapter-view');
+ show(`<header class="chapter-header"><div><p class="home-eyebrow">CHAPTER ${chapter.number} · ADVENTURE MAP</p><h2>${chapter.title}</h2><p>${chapter.description}</p></div></header><div class="chapter-map-sticky"><div class="chapter-switcher">${tabs}<button class="chapter-close" data-a="home" aria-label="Back to home">×</button></div></div><p class="chapter-stats">${completed} of ${levelCount} levels completed · ${total()} coins collected${chapter.number===3?' · Level 1 is open; bonus time gradually drops as levels get bigger & tougher!':chapter.number===2?' · Level 1 is open; complete levels to unlock the next.':unlocked?'':' · Clear Chapter 1 to unlock these levels.'}</p><div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div><div id="grid" class="chapter-grid">${levels}</div>${completionNotice(completionMessage)}`, 'chapter-view');
 }
 function helpScreen(){
  S.st='help';settingsOpen=false;
@@ -5027,14 +5153,17 @@ function drawWolf(t){
  if(t.warning||t.lungeLeft>0)label(t.warning?'WOLF POUNCE!':'WATCH OUT!',t.cx,G-46);
 }
 function drawGhost(t){
+ if(t.gone)return;
  const now=Date.now();
  const bob=Math.sin(now/190)*5.5;
  const sway=Math.sin(now/150)*4;
  const x=t.cx,y=G-46+bob;
- const rage=Boolean(t.active||t.warning);
- const tilt=t.active?0.24:t.warning?0.12:0.06;
+ const fade=t.retreating?Math.max(0,t.fade??1):1;
+ const rage=Boolean(!t.retreating&&(t.active||t.warning));
+ const tilt=t.retreating?-0.16:t.active?0.24:t.warning?0.12:0.06;
  // Eerie spectral mist shadow on the road directly underneath
  cx.save();
+ cx.globalAlpha=fade;
  const mg=cx.createRadialGradient(x,G+2,2,x,G+2,rage?36:28);
  mg.addColorStop(0,rage?'rgba(255,60,90,0.44)':'rgba(125,211,252,0.34)');
  mg.addColorStop(1,'rgba(0,0,0,0)');
@@ -5046,8 +5175,9 @@ function drawGhost(t){
  for(const ps of passes){
   cx.save();
   cx.translate(x+ps.dx,y);
+  if(t.retreating)cx.scale(-1,1);
   cx.rotate(tilt);
-  cx.globalAlpha=ps.a;
+  cx.globalAlpha=ps.a*fade;
 
   // Outer supernatural glowing aura (main pass only)
   if(ps.dx===0){
@@ -5138,7 +5268,7 @@ function drawGhost(t){
   }
   cx.restore();
  }
- if(t.warning||t.active)label(t.active?'GHOST SWOOP!':'GHOST AHEAD!',x,y-42);
+ if(!t.retreating&&(t.warning||t.active))label(t.active?'GHOST SWOOP!':'GHOST AHEAD!',x,y-42);
 }
 function drawMonster(t){
  const x=t.x,hitbox=monsterHitbox(t),now=Date.now();
@@ -6964,6 +7094,38 @@ function drawPowerUp(pu){
    const a=t/260+i*2.094;
    cx.fillStyle='#fff';cx.beginPath();cx.arc(Math.cos(a)*17,Math.sin(a)*15,1.8,0,Math.PI*2);cx.fill();
   }
+ }else if(pu.k==='rocket'){
+  // Subway Surfers-style dual-cylinder Flying Rocket / Jetpack pickup!
+  const pulse=1+Math.sin(t/120)*0.11;
+  const glow=cx.createRadialGradient(0,0,2,0,0,30*pulse);
+  glow.addColorStop(0,'rgba(255,244,179,0.92)');
+  glow.addColorStop(0.42,'rgba(249,115,22,0.58)');
+  glow.addColorStop(1,'rgba(239,68,68,0)');
+  cx.fillStyle=glow;cx.beginPath();cx.arc(0,0,30*pulse,0,Math.PI*2);cx.fill();
+  cx.rotate(-0.22);
+  // Flickering twin exhaust flames shooting down
+  const fl=10+Math.sin(t/55)*5;
+  for(const fx of [-6,6]){
+   cx.fillStyle='#ef4444';cx.beginPath();cx.moveTo(fx-3.5,11);cx.lineTo(fx,11+fl+4);cx.lineTo(fx+3.5,11);cx.closePath();cx.fill();
+   cx.fillStyle='#facc15';cx.beginPath();cx.moveTo(fx-2,11);cx.lineTo(fx,11+fl-1);cx.lineTo(fx+2,11);cx.closePath();cx.fill();
+  }
+  // Stabilizer gold fins
+  cx.fillStyle='#f4b400';cx.strokeStyle='#1e293b';cx.lineWidth=1.2;
+  cx.beginPath();cx.moveTo(-10,3);cx.lineTo(-16,12);cx.lineTo(-8,11);cx.closePath();cx.fill();cx.stroke();
+  cx.beginPath();cx.moveTo(10,3);cx.lineTo(16,12);cx.lineTo(8,11);cx.closePath();cx.fill();cx.stroke();
+  // Cross brace & chrome straps
+  cx.fillStyle='#334155';cx.fillRect(-7,-4,14,12);
+  // Dual glossy red/silver rocket cylinders
+  for(const rx of [-6,6]){
+   cx.fillStyle='#dc2626';cx.strokeStyle='#1e293b';cx.lineWidth=1.5;
+   cx.beginPath();cx.roundRect(rx-4.5,-8,9,19,3);cx.fill();cx.stroke();
+   // Specular chrome stripe
+   cx.fillStyle='rgba(255,255,255,0.55)';cx.fillRect(rx-2.5,-6,2.2,14);
+   // Conical metallic silver nosecone
+   cx.fillStyle='#e2e8f0';cx.beginPath();cx.moveTo(rx-4.5,-8);cx.lineTo(rx,-17);cx.lineTo(rx+4.5,-8);cx.closePath();cx.fill();cx.stroke();
+   // Nozzle bell
+   cx.fillStyle='#475569';cx.fillRect(rx-3.5,10,7,3);
+  }
  }else{
   // Crisp U-shaped Horseshoe Coin & Diamond Magnet!
   const pr=(t/450)%1;
@@ -7097,7 +7259,7 @@ function draw(){
   else if(t.k=='drop'){drawStone(t);spikes(t.x,t.y+t.h+8,t.w,8,'#e4572e')}
   else if(t.k=='bird'){if((t.cx>=vMin&&t.cx<=vMax)||t.bombs.length)drawBird(t)}
   else if(t.k=='wolf'){if(t.cx>=vMin&&t.cx<=vMax)drawWolf(t)}
-  else if(t.k=='ghost'){if(t.cx>=vMin&&t.cx<=vMax)drawGhost(t)}
+  else if(t.k=='ghost'){if(!t.gone&&t.cx>=vMin&&t.cx<=vMax)drawGhost(t)}
  }
  for(const dm of DM)if(!dm.got&&dm.x>=camX-30&&dm.x<=camX+W+30)drawDiamond(dm);
  for(const pu of PU)if(!pu.got&&pu.x>=camX-40&&pu.x<=camX+W+40)drawPowerUp(pu);
@@ -7138,6 +7300,25 @@ function draw(){
      cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(lx-P.f*14,ly);cx.stroke();
     }
    }
+   cx.restore();
+  }
+  // Active Subway Surfers-style strapped-on Flying Jetpack behind the runner!
+  if(S.rocketTimer>0){
+   const t=Date.now(),fl=14+Math.sin(t/45)*6;
+   cx.save();
+   cx.translate(P.x+2,P.y+12);
+   cx.rotate(0.28);
+   // Blazing dual exhaust cones
+   for(const dy of [-4,4]){
+    cx.fillStyle='rgba(239,68,68,0.85)';cx.beginPath();cx.moveTo(-6,dy-4);cx.lineTo(-6-fl-10,dy);cx.lineTo(-6,dy+4);cx.closePath();cx.fill();
+    cx.fillStyle='#facc15';cx.beginPath();cx.moveTo(-6,dy-2.5);cx.lineTo(-6-fl,dy);cx.lineTo(-6,dy+2.5);cx.closePath();cx.fill();
+    cx.fillStyle='#fff';cx.beginPath();cx.moveTo(-6,dy-1.2);cx.lineTo(-6-fl*0.55,dy);cx.lineTo(-6,dy+1.2);cx.closePath();cx.fill();
+   }
+   // Jetpack body + chrome nosecones
+   cx.fillStyle='#dc2626';cx.strokeStyle='#1e293b';cx.lineWidth=1.5;
+   cx.beginPath();cx.roundRect(-6,-9,11,18,3);cx.fill();cx.stroke();
+   cx.fillStyle='#e2e8f0';cx.beginPath();cx.moveTo(5,-7);cx.lineTo(11,-3);cx.lineTo(5,1);cx.closePath();cx.fill();cx.stroke();
+   cx.fillStyle='#f4b400';cx.fillRect(-3,-8,3,16);
    cx.restore();
   }
   if(S.invuln>0&&Math.floor(S.invuln/5)%2===0){cx.save();cx.globalAlpha=0.45;human();cx.restore()}
