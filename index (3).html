@@ -3586,7 +3586,7 @@ function buildWorldTraps(d,screens,homeX,i,difficultyScale){
     t.k=='saw'?{cx:initDir===1?t.x1:t.x2,d:initDir}:{},
     t.k=='goose'?{cx:initDir===1?t.x1:t.x2,d:initDir}:{},
     t.k=='vent'?{phase:((t.phase||0)+seg*47)%(t.period||200),active:false,warning:false}:{},
-    t.k=='drop'?{y:40,vy:0,s:0}:{},
+    t.k=='drop'?{y:118,vy:0,s:0}:{},
     t.k=='pop'?{up:0}:{},
     t.k=='monster'?{timer:Math.max(100,t.delay||105),attackIndex:seg%MONSTER_ATTACKS.length,attack:'stomp',dir:1,warning:false,active:false,attackLeft:0}:{},
     t.k=='blade'?{cx:initDir===1?t.x1:t.x2,d:initDir,angle:0}:{},
@@ -3923,7 +3923,7 @@ function bounds(t){
  if(t.k=='saw')return{x:t.x1-t.r,y:G-2*t.r,w:t.x2-t.x1+2*t.r,h:2*t.r};
  if(t.k=='goose')return{x:t.x1,y:G-28,w:t.x2-t.x1+28,h:28};
  if(t.k=='vent')return{x:t.x,y:G-t.h,w:t.w,h:t.h};
- if(t.k=='drop')return{x:t.x,y:40,w:t.w,h:G-40};
+ if(t.k=='drop')return{x:t.x,y:118,w:t.w,h:G-118};
  if(t.k=='monster')return{x:t.x-150,y:G-175,w:300,h:175};
  if(t.k=='blade')return{x:t.x1-t.r,y:t.y-t.r,w:t.x2-t.x1+2*t.r,h:2*t.r};
  if(t.k=='pit')return{x:t.x1,y:G-12,w:t.x2-t.x1+t.w,h:32};
@@ -3971,7 +3971,7 @@ function reviveAtCheckpoint(){
  S.pitFall=false;S.invuln=135;S.sh=0;S.st='play';
  if(H0.timed&&S.timeLeft<=1)S.timeLeft=15;
  for(const t of T){
-  if(t.k==='drop'&&Math.abs(t.x-spawnX)<90){t.s=0;t.y=40;t.vy=0}
+  if(t.k==='drop'&&Math.abs(t.x-spawnX)<90){t.s=0;t.y=118;t.vy=0}
   if(t.k==='wolf'||t.k==='ghost'){t.cx=Math.max(0,spawnX-150);t.active=false;t.warning=false;t.timer=110;if(t.k==='ghost'){t.life=900;t.attacks=0;t.retreating=false;t.gone=false;t.fade=1}}
  }
  if(S.returnRun&&S.donkey)S.donkey.x=Math.min(worldW-40,spawnX+110);
@@ -4089,7 +4089,7 @@ function update(){
   else if(t.k=='pop'){if(!t.up&&Math.abs(P.x+8-(t.x+t.w/2))<70)t.up=.01;if(t.up&&t.up<1)t.up=Math.min(1,t.up+.2);if(t.up>.5&&hit(P,{x:t.x+3,y:G-14,w:t.w-6,h:14}))return die('pop')}
   else if(t.k=='drop'){
    if(!t.s&&P.x+P.w>t.x-35&&P.x<t.x+t.w+35)t.s=1;
-   if(t.s==1){t.vy+=.9;t.y+=t.vy;if(t.y+t.h>=G){t.y=G-t.h;t.s=2;S.sh=4;burst(t.x+t.w/2,G,8,'#c9b99a',2)}}
+   if(t.s==1){t.vy+=.65;t.y+=t.vy;if(t.y+t.h>=G){t.y=G-t.h;t.s=2;S.sh=4;burst(t.x+t.w/2,G,8,'#c9b99a',2)}}
    if(hit(P,{x:t.x,y:t.y,w:t.w,h:t.h}))return die('drop')}
   else if(t.k=='monster'){
    const near=Math.abs(P.x-t.x)<480;
@@ -5067,10 +5067,10 @@ function drawStone(t){
  cx.restore();
  // Steel suspension bracket / cable hint
  if(t.s===0){cx.strokeStyle='#4a5560';cx.lineWidth=2;cx.beginPath();cx.moveTo(t.x+t.w/2,0);cx.lineTo(t.x+t.w/2,t.y);cx.stroke()}
- cx.fillStyle='#7e858c';cx.fillRect(t.x,t.y,t.w,t.h);
- cx.fillStyle='#aeb5bc';cx.fillRect(t.x,t.y,t.w,6);
+ cx.fillStyle='#8c939a';cx.fillRect(t.x,t.y,t.w,t.h);
+ cx.fillStyle='#cbd5e1';cx.fillRect(t.x,t.y,t.w,6);
  cx.fillStyle='#5c6369';cx.fillRect(t.x,t.y+t.h-5,t.w,5);
- cx.strokeStyle='#2f363c';cx.lineWidth=2.6;cx.strokeRect(t.x,t.y,t.w,t.h);
+ cx.strokeStyle=isDarkRoad()||H0.night?'#ffd166':'#2f363c';cx.lineWidth=2.6;cx.strokeRect(t.x,t.y,t.w,t.h);
  const mx=t.x+t.w/2,my=t.y+t.h/2,e=Math.min(t.w,t.h)*.14;
  cx.lineWidth=2.4;cx.beginPath();
  cx.moveTo(mx-e*3,my-e*1.6);cx.lineTo(mx-e,my+e*.2);cx.moveTo(mx-e,my-e*1.6);cx.lineTo(mx-e*3,my+e*.2);
